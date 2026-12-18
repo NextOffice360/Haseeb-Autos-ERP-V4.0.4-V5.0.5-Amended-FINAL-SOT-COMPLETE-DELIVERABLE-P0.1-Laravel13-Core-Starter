@@ -1,0 +1,15 @@
+{
+  "plugin_slug": "plugin-agent-studio",
+  "display_name": "Haseeb AI Agent Studio (Visual + Conversational)",
+  "version": "1.0.0",
+  "plugin_type": "standalone_and_embedded",
+  "trust_tier": "OFFICIAL",
+  "required_scopes": ["catalog:read", "inventory:read", "orders:draft", "rag:query"],
+  "ui_slots": [
+    { "slot": "sidebar.nav", "label_key": "nav.agent_studio", "route": "/app/ai/studio" },
+    { "slot": "settings.gear.section", "section_id": "agent_studio_prefs" }
+  ],
+  "mcp_tools": ["commerce.recommend_and_prepare_order", "ocr.stage_extracted_document"],
+  "dexie_tables": ["plg_agent_studio_drafts"],
+  "non_destructive_uninstall": true
+}

@@ -1,0 +1,64 @@
+# Haseeb Autos ERP v5.0 — Local & Profile 2/3 Development Stack
+# Includes ALL 3 CI Portability Database Engines: MariaDB 11.8 LTS + MySQL 8.4 + PostgreSQL 16
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hbc-erp-php84
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mariadb
+      - redis
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+  mariadb:
+    image: mariadb:11.8
+    container_name: hbc-erp-mariadb118
+    environment:
+      MARIADB_ROOT_PASSWORD: root_dev_password
+      MARIADB_DATABASE: haseeb_erp
+      MARIADB_USER: haseeb_app
+      MARIADB_PASSWORD: change_me_local_only
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - hbc_mariadb_data:/var/lib/mysql
+
+  mysql84:
+    image: mysql:8.4
+    container_name: hbc-erp-mysql84-ci
+    profiles: ["ci-matrix"]
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev_password
+      MYSQL_DATABASE: haseeb_erp_test
+      MYSQL_USER: haseeb_app
+      MYSQL_PASSWORD: change_me_local_only
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+
+  postgres16:
+    image: pgvector/pgvector:pg16
+    container_name: hbc-erp-postgres16-ci
+    profiles: ["ci-matrix"]
+    environment:
+      POSTGRES_DB: haseeb_erp_test
+      POSTGRES_USER: haseeb_app
+      POSTGRES_PASSWORD: change_me_local_only
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: hbc-erp-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  hbc_mariadb_data:

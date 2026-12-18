@@ -1,0 +1,5 @@
+# Base SOT Preservation Anchor — `05-Stage5-Expert-Alignment`
+
+**Protected Unmodified Baseline File:** `Supplements 05–08 (PRD-DEV-001, PRD-ISL-001, PRD-UXV-001, PRD-PLS-001 — ALL RATIFIED Dec 18, 2026)`  
+**Baseline Scope:** Device Capability Governor, Integration Safety Layer (channel_intake_queue), Progressive Disclosure & Voice Capture, Plugin Security Standards (unverified plugins read-only 12 months)  
+**No-Information-Loss Rule:** Per `Architecture-Amendments.md §1` and `DOC-GOV-016 (FIX-7)`, this closed Master SOT baseline is **NEVER overwritten, shortened, or summarized**. Place your unmodified Google Drive copy of `Supplements 05–08 (PRD-DEV-001, PRD-ISL-001, PRD-UXV-001, PRD-PLS-001 — ALL RATIFIED Dec 18, 2026)` directly into this folder beside this anchor so the full ~1.12 MB baseline sits 100% verbatim alongside the ratified **Batch 1–5 Amendments (`AM-01..AM-60`)** and the **6 Full-Length Stage-6 Powerhouse Supplements (`09–14`)** in `../06-Stage6-v5.0-Powerhouse-Suite/`.

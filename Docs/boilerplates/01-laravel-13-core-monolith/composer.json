@@ -1,0 +1,27 @@
+{
+  "name": "haseebautos/erp-core-laravel",
+  "description": "Haseeb Autos ERP v5.0-FINAL-SOT — Primary 15-Module Laravel 13.x Modular Monolith (AM-04 + AM-20 + laravel/mcp + Scramble OpenAPI 3.1)",
+  "type": "project",
+  "require": {
+    "php": "^8.4",
+    "laravel/framework": "^13.0",
+    "laravel/mcp": "^1.0",
+    "laravel/ai": "^1.0",
+    "laravel/sanctum": "^4.0",
+    "laravel/passport": "^13.0",
+    "laravel/reverb": "^1.5",
+    "laravel/horizon": "^5.30",
+    "dedoc/scramble": "^0.12"
+  },
+  "require-dev": {
+    "pestphp/pest": "^4.0",
+    "pestphp/pest-plugin-arch": "^4.0",
+    "phpstan/phpstan": "^2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "Modules\\": "app/Modules/"
+    }
+  }
+}

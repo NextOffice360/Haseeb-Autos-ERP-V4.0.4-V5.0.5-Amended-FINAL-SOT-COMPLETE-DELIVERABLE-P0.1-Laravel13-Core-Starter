@@ -1,0 +1,35 @@
+# 05 — Final Master Lock Sheet (v5.0-FINAL-SOT — OWNER RATIFIED)
+
+**Ratification Date:** December 18, 2026  
+**Ratification Status:** **ALL 37 DECISIONS APPROVED & LOCKED BY BUSINESS OWNER**  
+**Constitutional Override Rule:** Every business policy, visibility toggle, threshold, workflow, provider, model, theme, and role below is **100% Owner-Configurable via the Admin Power Panel / Super Ghost Console** — zero hardcoding, zero rewrite, zero ongoing developer dependency.
+
+---
+
+## Ratified Decision Register (`L-01..L-08`, `C-01..C-05`, `R-1..R-15`, `E-01..E-09`)
+
+| ID | Domain | Ratified Standard | Status |
+| :--- | :--- | :--- | :--- |
+| **L-01** | Version Baseline | Unified conflict-free suite frozen as **`v5.0-FINAL-SOT`** (reconciles v3.1/v3.2/v3.3.5 + v4.0–v4.7 with zero information loss). | **RATIFIED** |
+| **L-02** | Tech Stack | PHP 8.4 + Laravel 13.x (15-module Modular Monolith, `laravel/mcp`, `laravel/ai`, Scramble OpenAPI 3.1.0, Pest 4) · MariaDB 11.8 LTS primary (SQL compatible down to 10.11 for Profile 1) + MySQL 8.4 & PostgreSQL 16 CI + SQL Server adapter · React 19 + TS 5.9 + Vite 8 + Tailwind 4.3 + TanStack Router/Query/Table v9 + `@hey-api/openapi-ts` + Zod 4 + Dexie 4 + Capacitor 8.6 + Tauri 2.12. | **RATIFIED** |
+| **L-03** | Messaging Pivot | Zero-cost **Laravel Reverb** default for internal/dealer/supplier chat; **WhatsApp Cloud API** strictly for metered utility templates + Free Entry Point windows with Owner budget caps. | **RATIFIED** |
+| **L-04** | Multi-DB & MongoDB | ACID SQL engines (MariaDB/MySQL/PostgreSQL/SQL Server) own core GL & inventory; **MongoDB** adapter scoped strictly to Replica-Set / logs / AI cache / KB / analytics / dynamic attributes. | **RATIFIED** |
+| **L-05** | Storefront Default | `haseebautos.com` supports all 3 Owner-switchable modes (`PUBLIC_ANONYMOUS`, `HYBRID_GATED_PRICES`, `PRIVATE_OTP_GATE`); initial default `HYBRID_GATED_PRICES` (switchable anytime in Power Panel without code). | **RATIFIED** |
+| **L-06** | 15-Agent Autonomy | All 15 canonical agents start at **`L1 Suggest / L2 Draft`** (mandatory human approval for all financial/inventory writes; configurable per agent in AI Control Center within One-Way Intelligence Law). | **RATIFIED** |
+| **L-07** | Real POS CSV Rules | 133 `WS > RT` SKUs preserved in flagged Owner Decision Queue (never auto-swapped); 12 zero-price SKUs held until priced; 23 orphan `MSP` rows staged as variants; 335 unbarcoded SKUs get CODE128 labels. | **RATIFIED** |
+| **L-08** | Pakistan Tax Pack | FBR PRAL DI API v1.12 ships in **Sandbox Mode (transmission OFF)** + configurable ATL/Non-ATL Sec 6A, 11th Schedule, PRA/KPRA/SRB & Cash/Card differential tax rules (100% GUI configurable). | **RATIFIED** |
+| **C-01** | Domain & Naming | `https://haseebautos.com` (zero `.pk` hardcoded); clean surface IDs (`WEB-*`, `APP-*`, `PORTAL-*`, `EXT-*`, `SUPER-GHOST`); plain-English localized role names in UI. | **RATIFIED** |
+| **C-02** | Themes & Shells | Enterprise Classic (Frozen Production) + HBC Branded Enterprise + `-HBC-Core-OS` (4 Shells × 19+8 Skins × 3 Affordance Profiles) + new `-HBC-Unified-Enterprise`; Arena proven flows; 16px mobile / 14px desktop typography floors (adjustable in Typography Studio). | **RATIFIED** |
+| **C-03** | POS Keyboard Map | Default Arena `RAW-16` keymap (`F2–F10`, `Alt+1..8`, `3*CODE`), 100% remappable per role/terminal in Power Panel. | **RATIFIED** |
+| **C-04** | REA Scope Boundary | Core includes Candela/myPOS/MintPOS/POS Pro/InstaMsgs must-haves; Full Payroll/HR, Manufacturing, Restaurant/KDS, Tourism parked as optional installable plugins. | **RATIFIED** |
+| **C-05** | Storefront Engine | `WEB-STORE` stays headless React 19 talking to Laravel 13 + MariaDB Core API (no Spree/Saleor/Medusa/Bagisto base). | **RATIFIED** |
+| **R-1..R-15** | Batch 2–4 Amendments | All `AM-04..AM-45`, `PRD-ISL-001` (`channel_intake_queue`), `PRD-DEV-001`, `StockLockService`, `AM-38` tenant UKs, `AM-39` 7-day offline device creds, `AM-40` partial-pause outbox quarantine + ULID resolution, `AM-41` COGS-at-commit + landed-cost split, `AM-42` Hamilton rounding, `AM-43` DR vs tenant restore split, `AM-44` outbox envelope versioning + N-1 upcasters, `AM-45` normalized `lots` + nightly reconciliation. | **RATIFIED** |
+| **E-01** | Dual-Role Stateless MCP | `laravel/mcp` Stateless Streamable HTTP (`2026-07-28`, `server/discover`) + Searchable Tool Catalogs + MCP Apps (`ui://`) + OAuth 2.1 (`RFC 9728`/`8707`) + SHA-256 Canonical Schema Hash Pinning + Offline `stdio` only. Zero arbitrary LLM Python execution (`D-39`). | **RATIFIED** |
+| **E-02** | Hybrid RAG v2.0 | MariaDB 11.8 Native `VECTOR(N)` HNSW (inner top-K subquery rule) + BM25 Full-Text + RRF + Pre-Retrieval Tenant/RBAC Gate + Cross-Encoder Reranker + Citations + 80% Context Cap + Auto-Summarization. | **RATIFIED** |
+| **E-03** | Commercial Agent Studio | `APP-AGENT-STUDIO` (Embedded + Standalone Plugin + Commercial SaaS), Botpress Dual Builder (Visual Canvas + "Build & Fix with AI"), 8 Sub-Agents, `HbcZai` SDK, Urdu/Punjabi Evals, `<HbcWebchat>`, Agentic In-Chat Ordering. | **RATIFIED** |
+| **E-04** | Hardware Auto-Detect & Urdu/Punjabi Models | Online-First AI + `<50ms` Hardware Probe + Live Micro-Benchmark + Hysteresis (`Eco`/`Balanced`/`Performance`) + Shop LAN PC offloading + `LICENSE_AUDIT_GATE` (Apache 2.0/MIT only: `Qwen3.5`, `Qwen3-ASR`, `Omnilingual ASR`, `Whisper Large v3 Turbo Urdu-FT`, `Silero VAD v5`, `Kokoro-82M`). | **RATIFIED** |
+| **E-05** | Voice & OCR Auto-Fill | Zero Silent Ghost Actions: every voice command & OCR scan renders In-Chat Preview + Auto-Filled Form Popup with confidence badges for explicit human verification before DB commit. | **RATIFIED** |
+| **E-06** | 3-Portal & Super Ghost | User/Staff/Customer Panels + Delegated Regular Admin + Owner-Only Cryptographically Stealth **Super Ghost** Control Plane (Zero JS footprint, `404` masking, FIDO2 Passkey + mTLS/VPN) + `SCR-API-MCP-KEYS` Token/MCP Config Center. | **RATIFIED** |
+| **E-07** | Plugin Security | Unverified plugins strictly read-only for 12 months; sandboxed iframe UI slots; zero `eval`/dynamic code execution. | **RATIFIED** |
+| **E-08** | Clean UX & Polyglot | Universal Opt-In Right-Click Context Menus, Google/ChatGPT Settings Gear Overlays with Auto-Save, Zero-Data-Loss Auto-Draft + Background Continuity + URL/Scroll restore, Inline Edit + TanStack v9 DataGrid + Node.js/NestJS & ASP.NET Core boilerplates. | **RATIFIED** |
+| **E-09** | **Real-Time Voice VAD, WebRTC & BVC (LiveKit `SPB2T-eLrOg`)** | **`<500ms` target conversational latency budget** (VAD 15–30ms, STT 200–600ms, LLM streaming, TTS 100–300ms); **WebRTC over UDP + Opus + Jitter Buffering + Adaptive Bitrate (ABR)** eliminating TCP Head-of-Line blocking on 3G/4G; **Silero VAD v5 + Semantic Turn Detection** (prevents mid-thought cutoffs); **Background Noise & Background Voice Cancellation (BVC)** for noisy shop counters; **Hardware AEC + Barge-In Cancellation**; and **GUI Audio Input/Output Device Selector** (zero hardcoded mic/speaker). | **RATIFIED** |

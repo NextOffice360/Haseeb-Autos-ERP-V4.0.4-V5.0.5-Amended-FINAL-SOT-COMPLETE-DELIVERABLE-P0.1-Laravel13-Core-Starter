@@ -1,0 +1,57 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "haseebautos/erp-core-api",
+    "type": "project",
+    "description": "Haseeb Autos ERP v5.0-FINAL-SOT — Phase P0.1 Laravel 13.x Modular Monolith Core Engine",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4",
+        "dedoc/scramble": "^0.12",
+        "laravel/ai": "^1.0",
+        "laravel/framework": "^13.0",
+        "laravel/horizon": "^5.30",
+        "laravel/mcp": "^1.0",
+        "laravel/passport": "^13.0",
+        "laravel/reverb": "^1.5",
+        "laravel/sanctum": "^4.0",
+        "laravel/tinker": "^2.10"
+    },
+    "require-dev": {
+        "deptrac/deptrac": "^2.0",
+        "fakerphp/faker": "^1.24",
+        "laravel/pint": "^1.20",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.6",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-arch": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "phpstan/phpstan": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Modules\\": "app/Modules/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test:arch": "pest tests/Arch",
+        "lint:migrations": "php tools/scripts/lint-migrations-unique.php",
+        "lint:deptrac": "vendor/bin/deptrac analyse --config-file=deptrac.yaml",
+        "openapi:export": "php artisan scramble:export --path=contract/openapi/openapi-v1.yaml",
+        "ci:all": [
+            "@lint:migrations",
+            "@test:arch",
+            "@test"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

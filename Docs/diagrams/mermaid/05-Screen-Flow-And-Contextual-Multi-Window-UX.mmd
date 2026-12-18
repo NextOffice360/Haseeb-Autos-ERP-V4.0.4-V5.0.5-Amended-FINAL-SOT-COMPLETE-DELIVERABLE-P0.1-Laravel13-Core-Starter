@@ -1,0 +1,10 @@
+flowchart LR
+    SCREEN["Clean Operational Screen (<=200px Chrome | TanStack v9 DataGrid | URL Query + Scroll Preserved)"]
+    SCREEN -- "Left-Click <EntityLink>" --> QV["Tabbed QuickViewDrawer (z-230, All 10 Entity Kinds Tabbed, Chained In-Place)"]
+    SCREEN -- "Right-Click / Long-Press / 3-Dot" --> RC["Opt-In Right-Click Context Menu (z-225, Shift+Click Native Fallback)"]
+    SCREEN -- "Click Settings Gear (⚙)" --> SET["Google/ChatGPT Settings Overlay Modal (z-245, Live Search + Instant Auto-Save)"]
+    SCREEN -- "Double-Click Cell" --> INL["Inline Cell Edit (Enter Save + Undo Toast)"]
+    SCREEN -- "Add / Edit / OCR Scan" --> FORM["Tabbed CrudModal / Auto-Fill Popup (z-240, Real Dexie Auto-Draft Every 500ms)"]
+    SCREEN -- "Ask AI (✨) / Mic" --> AI["ContextualAiModal / Voice Bar / Sandboxed MCP App Widget (z-255)"]
+    SCREEN -- "Switch Tabs / Routes" --> BG["Background Process Tray (Uploads, OCR, CSV Import, Sync Keep Running Non-Stop)"]
+    FORM & RC -- "Destructive Action" --> GUARD["ConsequenceConfirmModal / ActionGuardModal (z-260, Before/After Diff + Audit Reason)"]

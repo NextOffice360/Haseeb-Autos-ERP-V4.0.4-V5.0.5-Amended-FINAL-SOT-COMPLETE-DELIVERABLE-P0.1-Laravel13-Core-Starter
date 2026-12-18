@@ -1,0 +1,15 @@
+{
+  "name": "@haseebautos/agent-runtime-nestjs",
+  "version": "5.0.0",
+  "description": "Polyglot Service #2 — Node.js + NestJS + Fastify sharing OAuth 2.1 JWKS, Pure-JSON RBAC & OpenAPI 3.1.0 with Laravel Core Monolith",
+  "scripts": { "dev": "nest start --watch", "build": "nest build", "start:prod": "node dist/main.js" },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-fastify": "^11.0.0",
+    "@nestjs/swagger": "^11.0.0",
+    "@modelcontextprotocol/sdk": "^2.0.0",
+    "jose": "^6.0.0",
+    "zod": "^4.0.0"
+  }
+}

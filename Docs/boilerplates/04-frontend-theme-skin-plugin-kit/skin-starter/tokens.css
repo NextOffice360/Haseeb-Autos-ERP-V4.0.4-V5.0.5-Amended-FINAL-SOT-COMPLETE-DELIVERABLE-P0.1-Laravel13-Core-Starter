@@ -1,0 +1,31 @@
+/* ADR-009 Pure CSS-Token Skin — Zero JS or layout modifications */
+:root[data-skin="hbc-custom-skin"][data-mode="light"] {
+  --hbc-bg-canvas: #f8fafc;
+  --hbc-bg-surface: #ffffff;
+  --hbc-bg-elevated: #ffffff;
+  --hbc-border-default: #e2e8f0;
+  --hbc-text-primary: #0f172a;
+  --hbc-text-secondary: #334155;
+  --hbc-text-muted: #64748b;
+  --hbc-accent-primary: #1d4ed8;
+  --hbc-accent-foreground: #ffffff;
+  --hbc-status-success: #15803d;
+  --hbc-status-warning: #b45309;
+  --hbc-status-danger: #b91c1c;
+  --hbc-status-info: #0369a1;
+}
+:root[data-skin="hbc-custom-skin"][data-mode="dark"] {
+  --hbc-bg-canvas: #0b1120;
+  --hbc-bg-surface: #111827;
+  --hbc-bg-elevated: #1e293b;
+  --hbc-border-default: #1f2937;
+  --hbc-text-primary: #f8fafc;
+  --hbc-text-secondary: #cbd5e1;
+  --hbc-text-muted: #94a3b8;
+  --hbc-accent-primary: #3b82f6;
+  --hbc-accent-foreground: #0b1120;
+  --hbc-status-success: #22c55e;
+  --hbc-status-warning: #f59e0b;
+  --hbc-status-danger: #ef4444;
+  --hbc-status-info: #38bdf8;
+}

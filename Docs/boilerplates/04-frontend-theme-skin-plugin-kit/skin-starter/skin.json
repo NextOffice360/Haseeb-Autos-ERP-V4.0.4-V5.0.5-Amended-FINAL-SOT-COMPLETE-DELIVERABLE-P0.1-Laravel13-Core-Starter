@@ -1,0 +1,12 @@
+{
+  "skin_slug": "hbc-custom-skin",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adr_compliance": "ADR-009",
+  "display_name": "HBC Custom Drop-In Skin",
+  "version": "1.0.0",
+  "supports_modes": ["light", "dark"],
+  "supports_rtl": true,
+  "wcag_aa_verified": true,
+  "typography_floors": { "mobile_body_px": 16, "mobile_input_px": 16, "desktop_body_px": 14, "min_weight_mobile_dark": 450 },
+  "tokens_file": "tokens.css"
+}

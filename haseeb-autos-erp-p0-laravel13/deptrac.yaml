@@ -1,0 +1,61 @@
+# AM-19 & AM-04 Static Module Boundary Enforcement (CI fails on any violation!)
+deptrac:
+  paths:
+    - ./app
+  layers:
+    - name: Core
+      collectors:
+        - type: directory
+          value: app/Core/.*
+    - name: Mcp
+      collectors:
+        - type: directory
+          value: app/Mcp/.*
+    - name: SuperGhost
+      collectors:
+        - type: directory
+          value: app/SuperGhost/.*
+    - name: ModuleIdentity
+      collectors:
+        - type: directory
+          value: app/Modules/Identity/.*
+    - name: ModulePlatform
+      collectors:
+        - type: directory
+          value: app/Modules/Platform/.*
+    - name: ModuleCatalogue
+      collectors:
+        - type: directory
+          value: app/Modules/Catalogue/.*
+    - name: ModuleInventory
+      collectors:
+        - type: directory
+          value: app/Modules/Inventory/.*
+    - name: ModuleSales
+      collectors:
+        - type: directory
+          value: app/Modules/Sales/.*
+    - name: ModuleAI
+      collectors:
+        - type: directory
+          value: app/Modules/AI/.*
+    - name: ModuleContracts
+      collectors:
+        - type: directory
+          value: app/Modules/.*/Contracts/.*
+    - name: ModuleData
+      collectors:
+        - type: directory
+          value: app/Modules/.*/Data/.*
+  ruleset:
+    Core: []
+    ModuleContracts: [ModuleData, Core]
+    ModuleData: [Core]
+    ModuleIdentity: [Core, ModuleContracts, ModuleData]
+    ModulePlatform: [Core, ModuleContracts, ModuleData]
+    ModuleCatalogue: [Core, ModuleContracts, ModuleData]
+    ModuleInventory: [Core, ModuleContracts, ModuleData]
+    ModuleSales: [Core, ModuleContracts, ModuleData]
+    ModuleAI: [Core, ModuleContracts, ModuleData]
+    Mcp: [Core, ModuleContracts, ModuleData]
+    SuperGhost: [Core, ModuleContracts, ModuleData]
