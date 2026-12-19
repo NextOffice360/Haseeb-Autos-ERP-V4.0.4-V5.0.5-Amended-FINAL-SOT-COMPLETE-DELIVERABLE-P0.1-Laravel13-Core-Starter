@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "id": "hbc-aurora-ai",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adrCompliance": [
+    "ADR-009",
+    "ADR-010",
+    "WCAG-2.2-AA"
+  ],
+  "version": "5.0.4",
+  "group": "flagship",
+  "name": "HBC Aurora AI",
+  "tagline": "Refined executive indigo-violet & optical emerald highlights tailored for AI Agent Studio & analytics.",
+  "isDefault": false,
+  "supportsModes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "supportsRtl": true,
+  "wcagVerified": {
+    "textMinRatio": 4.5,
+    "uiMinRatio": 3.0,
+    "status": "PASS_24_OF_24_PAIRS"
+  },
+  "swatches": [
+    "#F5F3FF",
+    "#6D28D9",
+    "#047857",
+    "#047857"
+  ],
+  "light": {
+    "bg": "#F5F3FF",
+    "surface": "#FFFFFF",
+    "surface2": "#EDE9FE",
+    "border": "#6D28D9",
+    "borderSoft": "#DDD6FE",
+    "text": "#1E1B4B",
+    "textSecondary": "#3730A3",
+    "muted": "#4C1D95",
+    "primary": "#6D28D9",
+    "primaryHover": "#5B21B6",
+    "onPrimary": "#FFFFFF",
+    "accent": "#047857",
+    "success": "#047857",
+    "warning": "#B45309",
+    "danger": "#BE123C",
+    "info": "#1D4ED8"
+  },
+  "dark": {
+    "bg": "#0F0D1A",
+    "surface": "#19152B",
+    "surface2": "#241E3D",
+    "border": "#7C6BA8",
+    "borderSoft": "#3B315E",
+    "text": "#F5F3FF",
+    "textSecondary": "#DDD6FE",
+    "muted": "#B8A9E0",
+    "primary": "#A78BFA",
+    "primaryHover": "#C4B5FD",
+    "onPrimary": "#150F29",
+    "accent": "#34D399",
+    "success": "#34D399",
+    "warning": "#FBBF24",
+    "danger": "#FB7185",
+    "info": "#60A5FA"
+  },
+  "rgbTriplets": {
+    "light": {
+      "bg": "245 243 255",
+      "surface": "255 255 255",
+      "surface2": "237 233 254",
+      "border": "109 40 217",
+      "borderSoft": "221 214 254",
+      "text": "30 27 75",
+      "textSecondary": "55 48 163",
+      "muted": "76 29 149",
+      "primary": "109 40 217",
+      "primaryHover": "91 33 182",
+      "onPrimary": "255 255 255",
+      "accent": "4 120 87",
+      "success": "4 120 87",
+      "warning": "180 83 9",
+      "danger": "190 18 60",
+      "info": "29 78 216"
+    },
+    "dark": {
+      "bg": "15 13 26",
+      "surface": "25 21 43",
+      "surface2": "36 30 61",
+      "border": "124 107 168",
+      "borderSoft": "59 49 94",
+      "text": "245 243 255",
+      "textSecondary": "221 214 254",
+      "muted": "184 169 224",
+      "primary": "167 139 250",
+      "primaryHover": "196 181 253",
+      "onPrimary": "21 15 41",
+      "accent": "52 211 153",
+      "success": "52 211 153",
+      "warning": "251 191 36",
+      "danger": "251 113 133",
+      "info": "96 165 250"
+    }
+  }
+}

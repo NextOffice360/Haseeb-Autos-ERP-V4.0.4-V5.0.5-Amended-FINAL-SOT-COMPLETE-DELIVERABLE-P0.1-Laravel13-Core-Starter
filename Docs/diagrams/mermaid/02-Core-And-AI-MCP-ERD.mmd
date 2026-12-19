@@ -6,7 +6,7 @@ erDiagram
     businesses ||--o{ ai_agents : "configures"
     businesses ||--o{ rag_chunks : "indexes (Pre-Retrieval RBAC + VECTOR 1024)"
     businesses ||--o{ mcp_servers_external : "registers"
-    businesses ||--o{ mcp_tool_catalog : "data-driven tools (v5.0.2)"
+    businesses ||--o{ mcp_tool_catalog : "data-driven tools"
     businesses ||--o{ webhook_endpoints : "HMAC signed webhooks"
     businesses ||--o{ dead_letter_events : "DLQ retries"
     businesses ||--o{ audit_events : "SHA-256 prev_hash chained"

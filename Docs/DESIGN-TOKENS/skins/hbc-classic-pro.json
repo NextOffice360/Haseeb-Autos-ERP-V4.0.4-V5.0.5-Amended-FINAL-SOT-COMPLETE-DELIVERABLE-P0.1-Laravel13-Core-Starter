@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "id": "hbc-classic-pro",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adrCompliance": [
+    "ADR-009",
+    "ADR-010",
+    "WCAG-2.2-AA"
+  ],
+  "version": "5.0.4",
+  "group": "enterprise-preserved",
+  "name": "Classic Pro Slate & Indigo",
+  "tagline": "Preserved editorial ledger skin: cool alabaster surfaces with deep indigo primary & mint accents.",
+  "isDefault": false,
+  "supportsModes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "supportsRtl": true,
+  "wcagVerified": {
+    "textMinRatio": 4.5,
+    "uiMinRatio": 3.0,
+    "status": "PASS_24_OF_24_PAIRS"
+  },
+  "swatches": [
+    "#F5F7FA",
+    "#4338CA",
+    "#047857",
+    "#047857"
+  ],
+  "light": {
+    "bg": "#F5F7FA",
+    "surface": "#FFFFFF",
+    "surface2": "#ECEFF4",
+    "border": "#64748B",
+    "borderSoft": "#DCE2EC",
+    "text": "#0F172A",
+    "textSecondary": "#334155",
+    "muted": "#475569",
+    "primary": "#4338CA",
+    "primaryHover": "#3730A3",
+    "onPrimary": "#FFFFFF",
+    "accent": "#047857",
+    "success": "#047857",
+    "warning": "#B45309",
+    "danger": "#BE123C",
+    "info": "#0369A1"
+  },
+  "dark": {
+    "bg": "#0A0E16",
+    "surface": "#141B29",
+    "surface2": "#1D2638",
+    "border": "#64748B",
+    "borderSoft": "#313E57",
+    "text": "#F8FAFC",
+    "textSecondary": "#D5DFEE",
+    "muted": "#9DB0CA",
+    "primary": "#818CF8",
+    "primaryHover": "#A5B4FC",
+    "onPrimary": "#0A0E16",
+    "accent": "#34D399",
+    "success": "#34D399",
+    "warning": "#FBBF24",
+    "danger": "#FB7185",
+    "info": "#38BDF8"
+  },
+  "rgbTriplets": {
+    "light": {
+      "bg": "245 247 250",
+      "surface": "255 255 255",
+      "surface2": "236 239 244",
+      "border": "100 116 139",
+      "borderSoft": "220 226 236",
+      "text": "15 23 42",
+      "textSecondary": "51 65 85",
+      "muted": "71 85 105",
+      "primary": "67 56 202",
+      "primaryHover": "55 48 163",
+      "onPrimary": "255 255 255",
+      "accent": "4 120 87",
+      "success": "4 120 87",
+      "warning": "180 83 9",
+      "danger": "190 18 60",
+      "info": "3 105 161"
+    },
+    "dark": {
+      "bg": "10 14 22",
+      "surface": "20 27 41",
+      "surface2": "29 38 56",
+      "border": "100 116 139",
+      "borderSoft": "49 62 87",
+      "text": "248 250 252",
+      "textSecondary": "213 223 238",
+      "muted": "157 176 202",
+      "primary": "129 140 248",
+      "primaryHover": "165 180 252",
+      "onPrimary": "10 14 22",
+      "accent": "52 211 153",
+      "success": "52 211 153",
+      "warning": "251 191 36",
+      "danger": "251 113 133",
+      "info": "56 189 248"
+    }
+  }
+}

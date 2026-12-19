@@ -223,3 +223,25 @@ test('R-2 / C-2: Anonymous call to /api/v1/api-clients returns 401 and mismatche
         ->assertStatus(403)
         ->assertJsonPath('error.code', 'mcp.client_route_mismatch');
 });
+
+test('R-21 / E-4: erp:api-clients:prune-revoked removes old revoked keys while keeping recent/active keys', function (): void {
+    $this->seed();
+    DB::table('api_clients')->insert([
+        [
+            'business_id' => 1, 'ulid' => '01JOLDREVOKEDKEY0000000001', 'name' => 'Old Revoked',
+            'client_type' => 'rest_client', 'key_prefix' => 'hbc_live_', 'key_hash_sha256' => hash('sha256', 'old'),
+            'scopes_json' => '["catalog:read"]', 'created_by' => 1,
+            'revoked_at' => now('UTC')->subDays(120), 'created_at' => now('UTC')->subDays(150), 'updated_at' => now('UTC')->subDays(120),
+        ],
+        [
+            'business_id' => 1, 'ulid' => '01JACTIVEKEY00000000000002', 'name' => 'Active Key',
+            'client_type' => 'rest_client', 'key_prefix' => 'hbc_live_', 'key_hash_sha256' => hash('sha256', 'active'),
+            'scopes_json' => '["catalog:read"]', 'created_by' => 1,
+            'revoked_at' => null, 'created_at' => now('UTC'), 'updated_at' => now('UTC'),
+        ],
+    ]);
+
+    $this->artisan('erp:api-clients:prune-revoked', ['--days' => 90])->assertSuccessful();
+    expect(DB::table('api_clients')->where('ulid', '01JOLDREVOKEDKEY0000000001')->exists())->toBeFalse();
+    expect(DB::table('api_clients')->where('ulid', '01JACTIVEKEY00000000000002')->exists())->toBeTrue();
+});

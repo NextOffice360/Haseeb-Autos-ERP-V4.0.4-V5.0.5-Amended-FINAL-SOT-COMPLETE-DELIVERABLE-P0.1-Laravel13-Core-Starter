@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "id": "hbc-industrial-steel",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adrCompliance": [
+    "ADR-009",
+    "ADR-010",
+    "WCAG-2.2-AA"
+  ],
+  "version": "5.0.4",
+  "group": "flagship",
+  "name": "HBC Industrial Steel",
+  "tagline": "High-contrast warehouse steel & safety amber visibility built for dusty godowns and bright counter lighting.",
+  "isDefault": false,
+  "supportsModes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "supportsRtl": true,
+  "wcagVerified": {
+    "textMinRatio": 4.5,
+    "uiMinRatio": 3.0,
+    "status": "PASS_24_OF_24_PAIRS"
+  },
+  "swatches": [
+    "#EEF2F6",
+    "#0F4C81",
+    "#B45309",
+    "#047857"
+  ],
+  "light": {
+    "bg": "#EEF2F6",
+    "surface": "#FFFFFF",
+    "surface2": "#E2E8F0",
+    "border": "#475569",
+    "borderSoft": "#CBD5E1",
+    "text": "#0F172A",
+    "textSecondary": "#1E293B",
+    "muted": "#475569",
+    "primary": "#0F4C81",
+    "primaryHover": "#0B3A63",
+    "onPrimary": "#FFFFFF",
+    "accent": "#B45309",
+    "success": "#047857",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0F4C81"
+  },
+  "dark": {
+    "bg": "#0A1017",
+    "surface": "#131C26",
+    "surface2": "#1E2A38",
+    "border": "#64748B",
+    "borderSoft": "#334155",
+    "text": "#F8FAFC",
+    "textSecondary": "#CBD5E1",
+    "muted": "#94A3B8",
+    "primary": "#38BDF8",
+    "primaryHover": "#7DD3FC",
+    "onPrimary": "#081420",
+    "accent": "#FBBF24",
+    "success": "#34D399",
+    "warning": "#FBBF24",
+    "danger": "#F87171",
+    "info": "#38BDF8"
+  },
+  "rgbTriplets": {
+    "light": {
+      "bg": "238 242 246",
+      "surface": "255 255 255",
+      "surface2": "226 232 240",
+      "border": "71 85 105",
+      "borderSoft": "203 213 225",
+      "text": "15 23 42",
+      "textSecondary": "30 41 59",
+      "muted": "71 85 105",
+      "primary": "15 76 129",
+      "primaryHover": "11 58 99",
+      "onPrimary": "255 255 255",
+      "accent": "180 83 9",
+      "success": "4 120 87",
+      "warning": "180 83 9",
+      "danger": "185 28 28",
+      "info": "15 76 129"
+    },
+    "dark": {
+      "bg": "10 16 23",
+      "surface": "19 28 38",
+      "surface2": "30 42 56",
+      "border": "100 116 139",
+      "borderSoft": "51 65 85",
+      "text": "248 250 252",
+      "textSecondary": "203 213 225",
+      "muted": "148 163 184",
+      "primary": "56 189 248",
+      "primaryHover": "125 211 252",
+      "onPrimary": "8 20 32",
+      "accent": "251 191 36",
+      "success": "52 211 153",
+      "warning": "251 191 36",
+      "danger": "248 113 113",
+      "info": "56 189 248"
+    }
+  }
+}

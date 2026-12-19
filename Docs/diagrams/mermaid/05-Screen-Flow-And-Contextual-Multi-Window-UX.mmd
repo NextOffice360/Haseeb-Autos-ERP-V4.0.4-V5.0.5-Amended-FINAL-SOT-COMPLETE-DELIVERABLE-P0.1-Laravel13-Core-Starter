@@ -1,7 +1,7 @@
 flowchart LR
-    SCREEN["Clean Operational Screen (<=200px Chrome | TanStack v9 DataGrid | URL Query + Scroll Preserved)"]
-    SCREEN -- "Left-Click <EntityLink>" --> QV["Tabbed QuickViewDrawer (z-230, All 10 Entity Kinds Tabbed, Chained In-Place)"]
-    SCREEN -- "Right-Click / Long-Press / 3-Dot" --> RC["Opt-In Right-Click Context Menu (z-225, Shift+Click Native Fallback)"]
+    SCREEN["Clean Operational Screen (Desktop <=180px Chrome / Mobile Native PWA <600px | TanStack v9 | URL Query + Scroll Preserved)"]
+    SCREEN -- "Left-Click / Tap <EntityLink>" --> QV["Tabbed QuickViewDrawer (z-230, All 10 Entity Kinds Tabbed, Chained <- Back History; Mobile 3-Detent Sheet)"]
+    SCREEN -- "Right-Click / 450ms Long-Press / 3-Dot" --> RC["Opt-In Right-Click Context Menu (z-225, Shift+Click Native Fallback)"]
     SCREEN -- "Click Settings Gear (⚙)" --> SET["Google/ChatGPT Settings Overlay Modal (z-245, Live Search + Instant Auto-Save)"]
     SCREEN -- "Double-Click Cell" --> INL["Inline Cell Edit (Enter Save + Undo Toast)"]
     SCREEN -- "Add / Edit / OCR Scan" --> FORM["Tabbed CrudModal / Auto-Fill Popup (z-240, Real Dexie Auto-Draft Every 500ms)"]

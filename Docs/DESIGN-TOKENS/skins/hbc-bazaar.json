@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "id": "hbc-bazaar",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adrCompliance": [
+    "ADR-009",
+    "ADR-010",
+    "WCAG-2.2-AA"
+  ],
+  "version": "5.0.4",
+  "group": "enterprise-preserved",
+  "name": "Bazaar Marigold & Peacock",
+  "tagline": "Preserved expressive wholesale skin: warm ivory surfaces with peacock sapphire & saffron accents.",
+  "isDefault": false,
+  "supportsModes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "supportsRtl": true,
+  "wcagVerified": {
+    "textMinRatio": 4.5,
+    "uiMinRatio": 3.0,
+    "status": "PASS_24_OF_24_PAIRS"
+  },
+  "swatches": [
+    "#FFFBF5",
+    "#0369A1",
+    "#C2410C",
+    "#0F766E"
+  ],
+  "light": {
+    "bg": "#FFFBF5",
+    "surface": "#FFFFFF",
+    "surface2": "#FDF3E7",
+    "border": "#78716C",
+    "borderSoft": "#F1DEC9",
+    "text": "#1C1917",
+    "textSecondary": "#44403C",
+    "muted": "#57534E",
+    "primary": "#0369A1",
+    "primaryHover": "#075985",
+    "onPrimary": "#FFFFFF",
+    "accent": "#C2410C",
+    "success": "#0F766E",
+    "warning": "#A16207",
+    "danger": "#BE185D",
+    "info": "#0369A1"
+  },
+  "dark": {
+    "bg": "#110E1A",
+    "surface": "#1C182B",
+    "surface2": "#26213A",
+    "border": "#7C70A3",
+    "borderSoft": "#3E365C",
+    "text": "#FAF7FF",
+    "textSecondary": "#DFD5F5",
+    "muted": "#B3A3D6",
+    "primary": "#38BDF8",
+    "primaryHover": "#7DD3FC",
+    "onPrimary": "#0D111D",
+    "accent": "#FB923C",
+    "success": "#2DD4BF",
+    "warning": "#FACC15",
+    "danger": "#F472B6",
+    "info": "#38BDF8"
+  },
+  "rgbTriplets": {
+    "light": {
+      "bg": "255 251 245",
+      "surface": "255 255 255",
+      "surface2": "253 243 231",
+      "border": "120 113 108",
+      "borderSoft": "241 222 201",
+      "text": "28 25 23",
+      "textSecondary": "68 64 60",
+      "muted": "87 83 78",
+      "primary": "3 105 161",
+      "primaryHover": "7 89 133",
+      "onPrimary": "255 255 255",
+      "accent": "194 65 12",
+      "success": "15 118 110",
+      "warning": "161 98 7",
+      "danger": "190 24 93",
+      "info": "3 105 161"
+    },
+    "dark": {
+      "bg": "17 14 26",
+      "surface": "28 24 43",
+      "surface2": "38 33 58",
+      "border": "124 112 163",
+      "borderSoft": "62 54 92",
+      "text": "250 247 255",
+      "textSecondary": "223 213 245",
+      "muted": "179 163 214",
+      "primary": "56 189 248",
+      "primaryHover": "125 211 252",
+      "onPrimary": "13 17 29",
+      "accent": "251 146 60",
+      "success": "45 212 191",
+      "warning": "250 204 21",
+      "danger": "244 114 182",
+      "info": "56 189 248"
+    }
+  }
+}

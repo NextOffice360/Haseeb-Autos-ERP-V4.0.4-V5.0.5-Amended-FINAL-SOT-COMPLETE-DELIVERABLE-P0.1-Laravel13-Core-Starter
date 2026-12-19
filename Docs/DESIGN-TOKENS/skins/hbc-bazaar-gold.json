@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "id": "hbc-bazaar-gold",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adrCompliance": [
+    "ADR-009",
+    "ADR-010",
+    "WCAG-2.2-AA"
+  ],
+  "version": "5.0.4",
+  "group": "flagship",
+  "name": "HBC Bazaar Gold",
+  "tagline": "Warm trading porcelain with deep sapphire & burnished amber accents for Pakistani wholesale markets.",
+  "isDefault": false,
+  "supportsModes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "supportsRtl": true,
+  "wcagVerified": {
+    "textMinRatio": 4.5,
+    "uiMinRatio": 3.0,
+    "status": "PASS_24_OF_24_PAIRS"
+  },
+  "swatches": [
+    "#FAF7F2",
+    "#0369A1",
+    "#B45309",
+    "#047857"
+  ],
+  "light": {
+    "bg": "#FAF7F2",
+    "surface": "#FFFFFF",
+    "surface2": "#F3ECE1",
+    "border": "#78716C",
+    "borderSoft": "#DDD3C4",
+    "text": "#1C1917",
+    "textSecondary": "#44403C",
+    "muted": "#57534E",
+    "primary": "#0369A1",
+    "primaryHover": "#075985",
+    "onPrimary": "#FFFFFF",
+    "accent": "#B45309",
+    "success": "#047857",
+    "warning": "#A16207",
+    "danger": "#BE123C",
+    "info": "#0369A1"
+  },
+  "dark": {
+    "bg": "#12100E",
+    "surface": "#1C1917",
+    "surface2": "#292524",
+    "border": "#78716C",
+    "borderSoft": "#44403C",
+    "text": "#FAFAF9",
+    "textSecondary": "#D6D3D1",
+    "muted": "#A8A29E",
+    "primary": "#38BDF8",
+    "primaryHover": "#7DD3FC",
+    "onPrimary": "#0C1924",
+    "accent": "#FBBF24",
+    "success": "#34D399",
+    "warning": "#FACC15",
+    "danger": "#FB7185",
+    "info": "#38BDF8"
+  },
+  "rgbTriplets": {
+    "light": {
+      "bg": "250 247 242",
+      "surface": "255 255 255",
+      "surface2": "243 236 225",
+      "border": "120 113 108",
+      "borderSoft": "221 211 196",
+      "text": "28 25 23",
+      "textSecondary": "68 64 60",
+      "muted": "87 83 78",
+      "primary": "3 105 161",
+      "primaryHover": "7 89 133",
+      "onPrimary": "255 255 255",
+      "accent": "180 83 9",
+      "success": "4 120 87",
+      "warning": "161 98 7",
+      "danger": "190 18 60",
+      "info": "3 105 161"
+    },
+    "dark": {
+      "bg": "18 16 14",
+      "surface": "28 25 23",
+      "surface2": "41 37 36",
+      "border": "120 113 108",
+      "borderSoft": "68 64 60",
+      "text": "250 250 249",
+      "textSecondary": "214 211 209",
+      "muted": "168 162 158",
+      "primary": "56 189 248",
+      "primaryHover": "125 211 252",
+      "onPrimary": "12 25 36",
+      "accent": "251 191 36",
+      "success": "52 211 153",
+      "warning": "250 204 21",
+      "danger": "251 113 133",
+      "info": "56 189 248"
+    }
+  }
+}

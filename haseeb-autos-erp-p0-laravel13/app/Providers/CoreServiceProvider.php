@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Console\Commands\ProcessOutboxCommand;
+use App\Console\Commands\PruneRevokedApiClientsCommand;
 use App\Console\Commands\VerifyAuditChainCommand;
 use App\Core\Audit\AuditLogger;
 use App\Core\Numbering\SequenceGeneratorService;
@@ -36,6 +37,7 @@ final class CoreServiceProvider extends ServiceProvider
             $this->commands([
                 ProcessOutboxCommand::class,
                 VerifyAuditChainCommand::class,
+                PruneRevokedApiClientsCommand::class,
             ]);
         }
     }

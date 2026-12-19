@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "id": "hbc-atlas",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adrCompliance": [
+    "ADR-009",
+    "ADR-010",
+    "WCAG-2.2-AA"
+  ],
+  "version": "5.0.4",
+  "group": "enterprise-preserved",
+  "name": "Atlas Daylight Garage",
+  "tagline": "Preserved prototype skin: warm porcelain canvas with electric cobalt & workshop orange accents.",
+  "isDefault": false,
+  "supportsModes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "supportsRtl": true,
+  "wcagVerified": {
+    "textMinRatio": 4.5,
+    "uiMinRatio": 3.0,
+    "status": "PASS_24_OF_24_PAIRS"
+  },
+  "swatches": [
+    "#EDEAE2",
+    "#1D4ED8",
+    "#C2410C",
+    "#047857"
+  ],
+  "light": {
+    "bg": "#EDEAE2",
+    "surface": "#FFFFFF",
+    "surface2": "#F4F1EA",
+    "border": "#78716C",
+    "borderSoft": "#D5CEC0",
+    "text": "#18181B",
+    "textSecondary": "#3F3F46",
+    "muted": "#52525B",
+    "primary": "#1D4ED8",
+    "primaryHover": "#1E40AF",
+    "onPrimary": "#FFFFFF",
+    "accent": "#C2410C",
+    "success": "#047857",
+    "warning": "#B45309",
+    "danger": "#BE123C",
+    "info": "#1D4ED8"
+  },
+  "dark": {
+    "bg": "#0B1120",
+    "surface": "#151F32",
+    "surface2": "#1D2A42",
+    "border": "#64748B",
+    "borderSoft": "#334460",
+    "text": "#F8FAFC",
+    "textSecondary": "#D5DFEE",
+    "muted": "#9DB0CB",
+    "primary": "#60A5FA",
+    "primaryHover": "#93C5FD",
+    "onPrimary": "#0B1120",
+    "accent": "#FB923C",
+    "success": "#34D399",
+    "warning": "#FBBF24",
+    "danger": "#FB7185",
+    "info": "#60A5FA"
+  },
+  "rgbTriplets": {
+    "light": {
+      "bg": "237 234 226",
+      "surface": "255 255 255",
+      "surface2": "244 241 234",
+      "border": "120 113 108",
+      "borderSoft": "213 206 192",
+      "text": "24 24 27",
+      "textSecondary": "63 63 70",
+      "muted": "82 82 91",
+      "primary": "29 78 216",
+      "primaryHover": "30 64 175",
+      "onPrimary": "255 255 255",
+      "accent": "194 65 12",
+      "success": "4 120 87",
+      "warning": "180 83 9",
+      "danger": "190 18 60",
+      "info": "29 78 216"
+    },
+    "dark": {
+      "bg": "11 17 32",
+      "surface": "21 31 50",
+      "surface2": "29 42 66",
+      "border": "100 116 139",
+      "borderSoft": "51 68 96",
+      "text": "248 250 252",
+      "textSecondary": "213 223 238",
+      "muted": "157 176 203",
+      "primary": "96 165 250",
+      "primaryHover": "147 197 253",
+      "onPrimary": "11 17 32",
+      "accent": "251 146 60",
+      "success": "52 211 153",
+      "warning": "251 191 36",
+      "danger": "251 113 133",
+      "info": "96 165 250"
+    }
+  }
+}

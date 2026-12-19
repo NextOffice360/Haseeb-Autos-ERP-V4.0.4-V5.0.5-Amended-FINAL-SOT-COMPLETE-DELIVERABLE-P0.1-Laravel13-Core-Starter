@@ -1,0 +1,203 @@
+/* ============================================================================
+ * HASEEB AUTOS ERP v5.0.4-FINAL-SOT — UNIFIED DESIGN TOKEN ENGINE (Tailwind v4)
+ * W3C DTCG 2025.10 · Material Design 3 Adaptive · Apple iOS HIG · WCAG 2.2 AA
+ * ============================================================================ */
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *, .dark, .dark *));
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+@custom-variant touch (&:where([data-shell="hbc-touch-flow"], [data-shell="hbc-touch-flow"] *));
+
+@theme inline {
+  --color-bg: rgb(var(--hbc-bg));
+  --color-surface: rgb(var(--hbc-surface));
+  --color-surface-2: rgb(var(--hbc-surface-2));
+  --color-border-strong: rgb(var(--hbc-border));
+  --color-border-soft: rgb(var(--hbc-border-soft));
+  --color-ink: rgb(var(--hbc-text));
+  --color-ink-secondary: rgb(var(--hbc-text-secondary));
+  --color-muted: rgb(var(--hbc-muted));
+  --color-primary: rgb(var(--hbc-primary));
+  --color-primary-hover: rgb(var(--hbc-primary-hover));
+  --color-on-primary: rgb(var(--hbc-on-primary));
+  --color-accent: rgb(var(--hbc-accent));
+  --color-success: rgb(var(--hbc-success));
+  --color-warning: rgb(var(--hbc-warning));
+  --color-danger: rgb(var(--hbc-danger));
+  --color-info: rgb(var(--hbc-info));
+
+  --radius-card: var(--hbc-radius-card);
+  --radius-control: var(--hbc-radius-control);
+  --radius-pill: 9999px;
+  --shadow-card: var(--hbc-shadow-card);
+  --shadow-elevated: var(--hbc-shadow-elevated);
+
+  --spacing-tap-ios: 44px;
+  --spacing-tap-android: 48px;
+  --spacing-row: var(--hbc-row-h);
+  --spacing-rail: var(--hbc-rail-w);
+
+  --font-display: var(--hbc-font-display);
+  --font-sans: var(--hbc-font-body);
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --font-mono: var(--hbc-font-mono);
+}
+
+/* First-paint defaults: HBC Core Slate (Light) — overwritten dynamically by applyHbcTokensToDom() */
+:root {
+  color-scheme: light;
+
+  /* Canonical --hbc-* RGB Triplets (enables bg-primary/15 Tailwind opacity modifiers!) */
+  --hbc-bg: 241 245 249;
+  --hbc-surface: 255 255 255;
+  --hbc-surface-2: 226 232 240;
+  --hbc-border: 100 116 139;
+  --hbc-border-soft: 203 213 225;
+  --hbc-text: 15 23 42;
+  --hbc-text-secondary: 51 65 85;
+  --hbc-muted: 71 85 105;
+  --hbc-primary: 29 78 216;
+  --hbc-primary-hover: 30 64 175;
+  --hbc-on-primary: 255 255 255;
+  --hbc-accent: 3 105 161;
+  --hbc-success: 4 120 87;
+  --hbc-warning: 180 83 9;
+  --hbc-danger: 190 18 60;
+  --hbc-info: 3 105 161;
+
+  /* Shell Geometry Defaults (-HBC-Core-OS) */
+  --hbc-radius-card: 12px;
+  --hbc-radius-control: 10px;
+  --hbc-row-h: 42px;
+  --hbc-tap: 44px;
+  --hbc-rail-w: 240px;
+  --hbc-shadow-card: 0 1px 3px rgb(15 23 42 / 0.08), 0 1px 2px rgb(15 23 42 / 0.04);
+  --hbc-shadow-elevated: 0 16px 40px -12px rgb(15 23 42 / 0.22);
+
+  /* Typography & Legibility Floors (D-99 & AM-11 — ZERO <12px, ZERO <400 weight!) */
+  --hbc-font-display: "Outfit", "Inter Variable", system-ui, sans-serif;
+  --hbc-font-body: "Inter Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --hbc-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --hbc-font-weight-body: 400;
+  --hbc-font-weight-label: 600;
+  --hbc-type-body: 14.5px;          /* Clamped >=14px desktop, >=16px mobile */
+  --hbc-type-table: 13.5px;         /* Clamped >=13px, tabular-nums */
+  --hbc-type-label: 13.5px;
+  --hbc-type-micro: 12px;           /* Hard floor 12px desktop / 13px mobile */
+  --hbc-urdu-scale: 1.12;
+  --hbc-urdu-lh: 2.15;
+
+  /* Motion & Activity-Aware Policy Defaults (Owner Slider Overridable) */
+  --hbc-anim-intensity: 0.55;
+  --hbc-anim-speed: 1;
+  --hbc-dur-menu: 140ms;
+  --hbc-dur-panel: 180ms;
+  --hbc-dur-modal: 200ms;
+  --hbc-dur-drawer: 220ms;
+  --hbc-dur-sheet: 240ms;
+
+  /* iOS / Android Safe-Area Insets (Dynamic Island, Notch, Home Indicator, Cutouts) */
+  --hbc-safe-top: env(safe-area-inset-top, 0px);
+  --hbc-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --hbc-safe-left: env(safe-area-inset-left, 0px);
+  --hbc-safe-right: env(safe-area-inset-right, 0px);
+
+  /* Backwards-Compatibility Alias Bridge (Zero breakage for legacy --surface-* / --brand-* refs) */
+  --surface-canvas: rgb(var(--hbc-bg));
+  --surface-card: rgb(var(--hbc-surface));
+  --surface-subtle: rgb(var(--hbc-surface-2));
+  --border-soft: rgb(var(--hbc-border-soft));
+  --border-strong: rgb(var(--hbc-border));
+  --text-ink: rgb(var(--hbc-text));
+  --text-primary: rgb(var(--hbc-text));
+  --text-secondary: rgb(var(--hbc-text-secondary));
+  --text-muted: rgb(var(--hbc-muted));
+  --brand-primary: rgb(var(--hbc-primary));
+  --brand-emerald: rgb(var(--hbc-success));
+  --brand-amber: rgb(var(--hbc-warning));
+  --brand-rose: rgb(var(--hbc-danger));
+}
+
+:root[data-mode="dark"],
+.dark {
+  color-scheme: dark;
+  --hbc-bg: 11 17 32;
+  --hbc-surface: 17 24 39;
+  --hbc-surface-2: 30 41 59;
+  --hbc-border: 100 116 139;
+  --hbc-border-soft: 51 65 85;
+  --hbc-text: 248 250 252;
+  --hbc-text-secondary: 203 213 225;
+  --hbc-muted: 148 163 184;
+  --hbc-primary: 96 165 250;
+  --hbc-primary-hover: 147 197 253;
+  --hbc-on-primary: 11 17 32;
+  --hbc-accent: 56 189 248;
+  --hbc-success: 52 211 153;
+  --hbc-warning: 251 191 36;
+  --hbc-danger: 251 113 133;
+  --hbc-info: 56 189 248;
+  --hbc-font-weight-body: 450; /* Dark-mode optical legibility lift (D-99) */
+  --hbc-shadow-card: 0 2px 10px -2px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(148 163 184 / 0.12);
+  --hbc-shadow-elevated: 0 22px 48px -12px rgb(0 0 0 / 0.78), 0 0 0 1px rgb(148 163 184 / 0.22);
+}
+
+/* Native Mobile Typography & Touch Guards (< 768px — Prevents iOS Auto-Zoom & Shrunk-Desktop!) */
+@media (max-width: 767px) {
+  :root {
+    --hbc-type-body: 16px;
+    --hbc-type-micro: 13px;
+    --hbc-font-weight-body: 450;
+    --hbc-tap: 48px;
+  }
+  input, textarea, select, [role="combobox"] {
+    font-size: max(16px, var(--hbc-type-body)) !important;
+  }
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--hbc-font-body);
+    font-size: var(--hbc-type-body);
+    font-weight: var(--hbc-font-weight-body);
+    line-height: 1.5;
+    background-color: rgb(var(--hbc-bg));
+    color: rgb(var(--hbc-text));
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--hbc-primary));
+    outline-offset: 2px;
+  }
+}
+
+/* Urdu Nastaliq RTL & LTR-Isolated Tabular Numerals (<BdiCode>) */
+.font-urdu,
+[dir="rtl"] .hbc-urdu-text {
+  font-family: var(--font-urdu);
+  font-size: calc(1em * var(--hbc-urdu-scale));
+  line-height: var(--hbc-urdu-lh);
+}
+.hbc-num,
+bdi[dir="ltr"] {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
+/* Reduced Motion Respect (WCAG 2.2 + Apple HIG + M3) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hbc-anim-intensity: 0;
+    --hbc-dur-menu: 0ms;
+    --hbc-dur-panel: 0ms;
+    --hbc-dur-modal: 0ms;
+    --hbc-dur-drawer: 0ms;
+    --hbc-dur-sheet: 0ms;
+  }
+}

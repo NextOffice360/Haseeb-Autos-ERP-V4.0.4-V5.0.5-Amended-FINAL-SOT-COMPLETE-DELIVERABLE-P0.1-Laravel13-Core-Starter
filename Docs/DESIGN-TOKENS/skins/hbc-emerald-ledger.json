@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "id": "hbc-emerald-ledger",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adrCompliance": [
+    "ADR-009",
+    "ADR-010",
+    "WCAG-2.2-AA"
+  ],
+  "version": "5.0.4",
+  "group": "flagship",
+  "name": "HBC Emerald Ledger",
+  "tagline": "Calm mineral alabaster & deep spruce surfaces engineered for long accounting & Khata reconciliation sessions.",
+  "isDefault": false,
+  "supportsModes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "supportsRtl": true,
+  "wcagVerified": {
+    "textMinRatio": 4.5,
+    "uiMinRatio": 3.0,
+    "status": "PASS_24_OF_24_PAIRS"
+  },
+  "swatches": [
+    "#F2F6F4",
+    "#047857",
+    "#0369A1",
+    "#047857"
+  ],
+  "light": {
+    "bg": "#F2F6F4",
+    "surface": "#FFFFFF",
+    "surface2": "#E4EFEA",
+    "border": "#4B6B60",
+    "borderSoft": "#CBE0D7",
+    "text": "#0B1F18",
+    "textSecondary": "#1E4035",
+    "muted": "#3B594F",
+    "primary": "#047857",
+    "primaryHover": "#065F46",
+    "onPrimary": "#FFFFFF",
+    "accent": "#0369A1",
+    "success": "#047857",
+    "warning": "#B45309",
+    "danger": "#BE123C",
+    "info": "#0369A1"
+  },
+  "dark": {
+    "bg": "#071410",
+    "surface": "#0F221C",
+    "surface2": "#173229",
+    "border": "#527D6F",
+    "borderSoft": "#26473C",
+    "text": "#ECFDF5",
+    "textSecondary": "#C6F0DF",
+    "muted": "#8EC2AE",
+    "primary": "#34D399",
+    "primaryHover": "#6EE7B7",
+    "onPrimary": "#062118",
+    "accent": "#38BDF8",
+    "success": "#34D399",
+    "warning": "#FBBF24",
+    "danger": "#FB7185",
+    "info": "#38BDF8"
+  },
+  "rgbTriplets": {
+    "light": {
+      "bg": "242 246 244",
+      "surface": "255 255 255",
+      "surface2": "228 239 234",
+      "border": "75 107 96",
+      "borderSoft": "203 224 215",
+      "text": "11 31 24",
+      "textSecondary": "30 64 53",
+      "muted": "59 89 79",
+      "primary": "4 120 87",
+      "primaryHover": "6 95 70",
+      "onPrimary": "255 255 255",
+      "accent": "3 105 161",
+      "success": "4 120 87",
+      "warning": "180 83 9",
+      "danger": "190 18 60",
+      "info": "3 105 161"
+    },
+    "dark": {
+      "bg": "7 20 16",
+      "surface": "15 34 28",
+      "surface2": "23 50 41",
+      "border": "82 125 111",
+      "borderSoft": "38 71 60",
+      "text": "236 253 245",
+      "textSecondary": "198 240 223",
+      "muted": "142 194 174",
+      "primary": "52 211 153",
+      "primaryHover": "110 231 183",
+      "onPrimary": "6 33 24",
+      "accent": "56 189 248",
+      "success": "52 211 153",
+      "warning": "251 191 36",
+      "danger": "251 113 133",
+      "info": "56 189 248"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "id": "hbc-core-slate",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adrCompliance": [
+    "ADR-009",
+    "ADR-010",
+    "WCAG-2.2-AA"
+  ],
+  "version": "5.0.4",
+  "group": "flagship",
+  "name": "HBC Core Slate",
+  "tagline": "Crisp neutral slate surfaces with trustworthy cobalt primary & calm enterprise balance.",
+  "isDefault": true,
+  "supportsModes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "supportsRtl": true,
+  "wcagVerified": {
+    "textMinRatio": 4.5,
+    "uiMinRatio": 3.0,
+    "status": "PASS_24_OF_24_PAIRS"
+  },
+  "swatches": [
+    "#F1F5F9",
+    "#1D4ED8",
+    "#0369A1",
+    "#047857"
+  ],
+  "light": {
+    "bg": "#F1F5F9",
+    "surface": "#FFFFFF",
+    "surface2": "#E2E8F0",
+    "border": "#64748B",
+    "borderSoft": "#CBD5E1",
+    "text": "#0F172A",
+    "textSecondary": "#334155",
+    "muted": "#475569",
+    "primary": "#1D4ED8",
+    "primaryHover": "#1E40AF",
+    "onPrimary": "#FFFFFF",
+    "accent": "#0369A1",
+    "success": "#047857",
+    "warning": "#B45309",
+    "danger": "#BE123C",
+    "info": "#0369A1"
+  },
+  "dark": {
+    "bg": "#0B1120",
+    "surface": "#111827",
+    "surface2": "#1E293B",
+    "border": "#64748B",
+    "borderSoft": "#334155",
+    "text": "#F8FAFC",
+    "textSecondary": "#CBD5E1",
+    "muted": "#94A3B8",
+    "primary": "#60A5FA",
+    "primaryHover": "#93C5FD",
+    "onPrimary": "#0B1120",
+    "accent": "#38BDF8",
+    "success": "#34D399",
+    "warning": "#FBBF24",
+    "danger": "#FB7185",
+    "info": "#38BDF8"
+  },
+  "rgbTriplets": {
+    "light": {
+      "bg": "241 245 249",
+      "surface": "255 255 255",
+      "surface2": "226 232 240",
+      "border": "100 116 139",
+      "borderSoft": "203 213 225",
+      "text": "15 23 42",
+      "textSecondary": "51 65 85",
+      "muted": "71 85 105",
+      "primary": "29 78 216",
+      "primaryHover": "30 64 175",
+      "onPrimary": "255 255 255",
+      "accent": "3 105 161",
+      "success": "4 120 87",
+      "warning": "180 83 9",
+      "danger": "190 18 60",
+      "info": "3 105 161"
+    },
+    "dark": {
+      "bg": "11 17 32",
+      "surface": "17 24 39",
+      "surface2": "30 41 59",
+      "border": "100 116 139",
+      "borderSoft": "51 65 85",
+      "text": "248 250 252",
+      "textSecondary": "203 213 225",
+      "muted": "148 163 184",
+      "primary": "96 165 250",
+      "primaryHover": "147 197 253",
+      "onPrimary": "11 17 32",
+      "accent": "56 189 248",
+      "success": "52 211 153",
+      "warning": "251 191 36",
+      "danger": "251 113 133",
+      "info": "56 189 248"
+    }
+  }
+}

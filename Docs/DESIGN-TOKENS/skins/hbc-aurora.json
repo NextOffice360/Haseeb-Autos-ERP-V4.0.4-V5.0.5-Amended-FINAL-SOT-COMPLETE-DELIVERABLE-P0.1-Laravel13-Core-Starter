@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "id": "hbc-aurora",
+  "layer": "SKIN_PURE_CSS_TOKENS_ONLY",
+  "adrCompliance": [
+    "ADR-009",
+    "ADR-010",
+    "WCAG-2.2-AA"
+  ],
+  "version": "5.0.4",
+  "group": "enterprise-preserved",
+  "name": "Aurora Emerald & Brass",
+  "tagline": "Preserved architectural atelier skin: mineral alabaster & deep spruce with emerald jade & brass.",
+  "isDefault": false,
+  "supportsModes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "supportsRtl": true,
+  "wcagVerified": {
+    "textMinRatio": 4.5,
+    "uiMinRatio": 3.0,
+    "status": "PASS_24_OF_24_PAIRS"
+  },
+  "swatches": [
+    "#F2F6F4",
+    "#047857",
+    "#B45309",
+    "#047857"
+  ],
+  "light": {
+    "bg": "#F2F6F4",
+    "surface": "#FFFFFF",
+    "surface2": "#E6EFEA",
+    "border": "#526D63",
+    "borderSoft": "#D4E2DA",
+    "text": "#0B1F18",
+    "textSecondary": "#26463B",
+    "muted": "#3B594F",
+    "primary": "#047857",
+    "primaryHover": "#065F46",
+    "onPrimary": "#FFFFFF",
+    "accent": "#B45309",
+    "success": "#047857",
+    "warning": "#B45309",
+    "danger": "#BE123C",
+    "info": "#0369A1"
+  },
+  "dark": {
+    "bg": "#081310",
+    "surface": "#10221D",
+    "surface2": "#183029",
+    "border": "#558273",
+    "borderSoft": "#294D41",
+    "text": "#F0FDF4",
+    "textSecondary": "#C8F0D8",
+    "muted": "#92C7AC",
+    "primary": "#34D399",
+    "primaryHover": "#6EE7B7",
+    "onPrimary": "#061A14",
+    "accent": "#FBBF24",
+    "success": "#34D399",
+    "warning": "#FBBF24",
+    "danger": "#FB7185",
+    "info": "#38BDF8"
+  },
+  "rgbTriplets": {
+    "light": {
+      "bg": "242 246 244",
+      "surface": "255 255 255",
+      "surface2": "230 239 234",
+      "border": "82 109 99",
+      "borderSoft": "212 226 218",
+      "text": "11 31 24",
+      "textSecondary": "38 70 59",
+      "muted": "59 89 79",
+      "primary": "4 120 87",
+      "primaryHover": "6 95 70",
+      "onPrimary": "255 255 255",
+      "accent": "180 83 9",
+      "success": "4 120 87",
+      "warning": "180 83 9",
+      "danger": "190 18 60",
+      "info": "3 105 161"
+    },
+    "dark": {
+      "bg": "8 19 16",
+      "surface": "16 34 29",
+      "surface2": "24 48 41",
+      "border": "85 130 115",
+      "borderSoft": "41 77 65",
+      "text": "240 253 244",
+      "textSecondary": "200 240 216",
+      "muted": "146 199 172",
+      "primary": "52 211 153",
+      "primaryHover": "110 231 183",
+      "onPrimary": "6 26 20",
+      "accent": "251 191 36",
+      "success": "52 211 153",
+      "warning": "251 191 36",
+      "danger": "251 113 133",
+      "info": "56 189 248"
+    }
+  }
+}
