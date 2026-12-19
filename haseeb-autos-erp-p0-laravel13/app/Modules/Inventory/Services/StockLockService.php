@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Inventory\Services;
 
+use App\Core\Tenancy\TenantDb;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
-/**
- * AM-26 Canonical Ascending-Order Stock Locking + Bounded Deadlock Retry.
- * Prevents InnoDB/PostgreSQL deadlocks on concurrent POS + Marketplace + Van writes.
- */
 final class StockLockService
 {
     /**
@@ -26,8 +23,7 @@ final class StockLockService
             try {
                 return DB::transaction(static function () use ($businessId, $targets, $callback): mixed {
                     foreach ($targets as $t) {
-                        DB::table('stock_levels')
-                            ->where('business_id', $businessId)
+                        TenantDb::table('stock_levels', $businessId)
                             ->where('product_id', $t['product_id'])
                             ->where('location_id', $t['location_id'])
                             ->lockForUpdate()

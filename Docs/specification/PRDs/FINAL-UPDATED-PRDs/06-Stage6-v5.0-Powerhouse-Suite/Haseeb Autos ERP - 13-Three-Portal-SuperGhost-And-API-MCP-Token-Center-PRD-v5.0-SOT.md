@@ -12,7 +12,7 @@
 | **Requirement IDs** | `PRD-GHOST-001` through `PRD-GHOST-005`, `PRD-KEY-001` through `PRD-KEY-004` |
 | **Decisions & Amendments** | `D-124`, `D-125`, `AM-52`, `AM-53`, `E-06`, `ADR-029` |
 | **Amends / Extends** | `Security-Architecture.md`, `RBAC.md`, `Backend PRD §5, §11`, `Master PRD §7.24, §7.28` |
-| **Security Baseline** | **OWASP ASVS 5.0.0 Level 2** · **Sanctum `__Host-` Cookie Core Auth + Offline PAT (`AM-39`)** · **OAuth 2.1 (`RFC 9728`/`8707`)** · **FIDO2/WebAuthn + mTLS** |
+| **Security Baseline** | **OWASP ASVS 5.0.0 Level 2** · **Sanctum `__Host-` Cookie Core Auth + Offline PAT (`AM-39`)** · **OAuth 2.1 (`RFC 9700`) + OAuth 2.0 (`RFC 9728`/`8707`)** · **FIDO2/WebAuthn + mTLS** |
 | **Official Reference URLs** | https://asvs.owasp.org/ · https://laravel.com/docs/sanctum · https://laravel.com/docs/passport · https://datatracker.ietf.org/doc/html/rfc9728 · https://datatracker.ietf.org/doc/html/rfc8707 |
 | **Configuration Law** | Every delegated Regular Admin right, API key scope, MCP tool whitelist, IP allowlist, rate limit, session timeout, and kill switch is dynamically managed in GUI without editing code. |
 

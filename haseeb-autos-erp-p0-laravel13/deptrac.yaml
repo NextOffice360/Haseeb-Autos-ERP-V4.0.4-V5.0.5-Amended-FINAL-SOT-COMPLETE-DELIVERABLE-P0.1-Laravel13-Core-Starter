@@ -1,4 +1,4 @@
-# AM-19 & AM-04 Static Module Boundary Enforcement (CI fails on any violation!)
+# AM-04, AM-19 & R-19 Complete 15-Module Deptrac Boundary Enforcement
 deptrac:
   paths:
     - ./app
@@ -15,30 +15,6 @@ deptrac:
       collectors:
         - type: directory
           value: app/SuperGhost/.*
-    - name: ModuleIdentity
-      collectors:
-        - type: directory
-          value: app/Modules/Identity/.*
-    - name: ModulePlatform
-      collectors:
-        - type: directory
-          value: app/Modules/Platform/.*
-    - name: ModuleCatalogue
-      collectors:
-        - type: directory
-          value: app/Modules/Catalogue/.*
-    - name: ModuleInventory
-      collectors:
-        - type: directory
-          value: app/Modules/Inventory/.*
-    - name: ModuleSales
-      collectors:
-        - type: directory
-          value: app/Modules/Sales/.*
-    - name: ModuleAI
-      collectors:
-        - type: directory
-          value: app/Modules/AI/.*
     - name: ModuleContracts
       collectors:
         - type: directory
@@ -47,15 +23,84 @@ deptrac:
       collectors:
         - type: directory
           value: app/Modules/.*/Data/.*
+    - name: ModuleIdentity
+      collectors:
+        - type: directory
+          value: app/Modules/Identity/.*
+    - name: ModuleCatalogue
+      collectors:
+        - type: directory
+          value: app/Modules/Catalogue/.*
+    - name: ModulePricing
+      collectors:
+        - type: directory
+          value: app/Modules/Pricing/.*
+    - name: ModuleInventory
+      collectors:
+        - type: directory
+          value: app/Modules/Inventory/.*
+    - name: ModulePurchasing
+      collectors:
+        - type: directory
+          value: app/Modules/Purchasing/.*
+    - name: ModuleSales
+      collectors:
+        - type: directory
+          value: app/Modules/Sales/.*
+    - name: ModuleCustomers
+      collectors:
+        - type: directory
+          value: app/Modules/Customers/.*
+    - name: ModuleField
+      collectors:
+        - type: directory
+          value: app/Modules/Field/.*
+    - name: ModuleFinance
+      collectors:
+        - type: directory
+          value: app/Modules/Finance/.*
+    - name: ModuleGrowth
+      collectors:
+        - type: directory
+          value: app/Modules/Growth/.*
+    - name: ModuleMessaging
+      collectors:
+        - type: directory
+          value: app/Modules/Messaging/.*
+    - name: ModuleAI
+      collectors:
+        - type: directory
+          value: app/Modules/AI/.*
+    - name: ModulePlatform
+      collectors:
+        - type: directory
+          value: app/Modules/Platform/.*
+    - name: ModuleIntegrations
+      collectors:
+        - type: directory
+          value: app/Modules/Integrations/.*
+    - name: ModuleVendor
+      collectors:
+        - type: directory
+          value: app/Modules/Vendor/.*
   ruleset:
     Core: []
     ModuleContracts: [ModuleData, Core]
     ModuleData: [Core]
-    ModuleIdentity: [Core, ModuleContracts, ModuleData]
-    ModulePlatform: [Core, ModuleContracts, ModuleData]
-    ModuleCatalogue: [Core, ModuleContracts, ModuleData]
-    ModuleInventory: [Core, ModuleContracts, ModuleData]
-    ModuleSales: [Core, ModuleContracts, ModuleData]
-    ModuleAI: [Core, ModuleContracts, ModuleData]
     Mcp: [Core, ModuleContracts, ModuleData]
     SuperGhost: [Core, ModuleContracts, ModuleData]
+    ModuleIdentity: [Core, ModuleContracts, ModuleData]
+    ModuleCatalogue: [Core, ModuleContracts, ModuleData]
+    ModulePricing: [Core, ModuleContracts, ModuleData]
+    ModuleInventory: [Core, ModuleContracts, ModuleData]
+    ModulePurchasing: [Core, ModuleContracts, ModuleData]
+    ModuleSales: [Core, ModuleContracts, ModuleData]
+    ModuleCustomers: [Core, ModuleContracts, ModuleData]
+    ModuleField: [Core, ModuleContracts, ModuleData]
+    ModuleFinance: [Core, ModuleContracts, ModuleData]
+    ModuleGrowth: [Core, ModuleContracts, ModuleData]
+    ModuleMessaging: [Core, ModuleContracts, ModuleData]
+    ModuleAI: [Core, ModuleContracts, ModuleData]
+    ModulePlatform: [Core, ModuleContracts, ModuleData]
+    ModuleIntegrations: [Core, ModuleContracts, ModuleData]
+    ModuleVendor: [Core, ModuleContracts, ModuleData]

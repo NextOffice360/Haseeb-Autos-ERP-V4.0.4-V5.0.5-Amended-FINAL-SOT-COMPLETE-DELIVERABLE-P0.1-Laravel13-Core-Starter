@@ -21,7 +21,7 @@
 | Tool Name | Domain | Input Schema Summary | Output & Server Guard |
 | :--- | :--- | :--- | :--- |
 | `erp.discover_tools` | Meta | `{ query: string, domain?: string }` | Progressive disclosure: returns only matching RBAC-authorized tools for the active user/client (prevents 150k token bloat). |
-| `inventory.search_parts` | Inventory | `{ query, vehicle_make?, model?, year?, branch_id?, limit? }` | Hybrid RAG (BM25+Vector RRF) + live 3-state availability; **cost_minor masked for non-owners (`D-93`)**. |
+| `inventory.search_parts` | Inventory | `{ query, vehicle_make?, model?, year?, branch_id?, limit? }` | Hybrid RAG (BM25+Vector RRF) + live 3-state availability; **cost_amount masked for non-owners (`D-93`)**. |
 | `inventory.check_fitment` | Catalogue | `{ sku_or_oem, vehicle_make, model, year }` | Returns guaranteed-fit verification + interchangeable alternate OEM substitutes. |
 | `inventory.get_stock_matrix` | Inventory | `{ product_id }` | Returns On-Hand, Reserved, Available, Incoming PO across all 5 logical locations. |
 | `sales.get_customer_360` | Customers | `{ customer_id_or_phone }` | Returns Khata balance, credit limit, aging, last-sold prices, open `#CD` demands, recent invoices. |

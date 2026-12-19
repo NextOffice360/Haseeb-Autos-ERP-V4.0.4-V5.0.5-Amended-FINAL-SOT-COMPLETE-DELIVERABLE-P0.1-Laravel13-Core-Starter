@@ -9,7 +9,7 @@
 1. **Tenant Scoping (`AM-38`):** Every business-owned table MUST carry `business_id BIGINT UNSIGNED NOT NULL` as the leading column of every business unique index (`UNIQUE(business_id, ...)`). Raw standalone `UNIQUE` constraints on tenant fields are banned by CI lint.
 2. **Hybrid Identifier Keys (`D-ULID`):** Surrogate `BIGINT UNSIGNED` PK for fast relational joins + `ulid CHAR(26) NOT NULL` (client-generatable offline) with `UNIQUE(business_id, ulid)` for global correlation, offline resolution (`AM-40`), and tenant logical restore (`AM-43`).
 3. **Sync & Optimistic Concurrency Columns:** `version INT UNSIGNED NOT NULL DEFAULT 1`, `writer_epoch BIGINT UNSIGNED NOT NULL DEFAULT 1`, `created_at TIMESTAMP`, `updated_at TIMESTAMP`, `deleted_at TIMESTAMP NULL`.
-4. **ANSI-Portable Column Types (Zero Lock-In):** `BIGINT`, `INT`, `DECIMAL(18,4)` / `BIGINT` minor units for money, `VARCHAR(n)` for enums/states (NEVER database `ENUM(...)`), `TEXT`, `JSON` (or `JSONB` via adapter on PostgreSQL), `BOOLEAN`, `TIMESTAMP` (UTC).
+4. **ANSI-Portable Column Types (Zero Lock-In):** `BIGINT`, `INT`, `DECIMAL(18,4)` in SQL storage (`AM-05`; minor-unit integer conversion strictly at payment-gateway transport adapters), `VARCHAR(n)` for enums/states (NEVER database `ENUM(...)`), `TEXT`, `JSON` (or `JSONB` via adapter on PostgreSQL), `BOOLEAN`, `TIMESTAMP` (UTC).
 
 ---
 
@@ -34,14 +34,14 @@
 | **15** | **Reporting, Data Quality & Imports** | 12 | `saved_views`, `dashboards`, `report_definitions`, `report_schedules`, `report_exports`, `import_jobs`, `import_rows`, `import_decision_queue`, `setup_runs`, `data_quality_checks`, `backup_runs`, `tenant_restore_jobs` |
 | **16** | **Themes, UX Drafts & White-Label** | 6 | `themes`, `theme_revisions`, `whitelabel_configs`, `user_form_drafts`, `user_workspace_tabs`, `right_click_policies` |
 | **17** | **Domain Routing, SLA & Workflow Engine** | 8 | `domains`, `domain_dns_records`, `ssl_certificates`, `domain_health_checks`, `sla_policies`, `sla_timers`, `workflow_definitions`, `workflow_instances` |
-| **18** | **Channels, Webhooks & Safety Queue** | 8 | `channels`, `channel_sync_runs`, `channel_orders`, `channel_intake_queue` *(PRD-ISL-001)*, `integrations`, `webhook_endpoints`, `webhook_deliveries`, `domain_outbox_events` |
+| **18** | **Channels, Webhooks & Safety Queue** | 9 | `channels`, `channel_sync_runs`, `channel_orders`, `channel_intake_queue` *(PRD-ISL-001)*, `integrations`, `webhook_endpoints`, `webhook_deliveries`, `domain_outbox_events`, `dead_letter_events` *(P0.2 R-7)* |
 | **19** | **Offline Sync, Quarantine & Failover** | 6 | `idempotency_keys` *(AM-44)*, `sync_change_feed`, `sync_tombstones`, `sync_shared_keys`, `sync_outbox_quarantine` *(AM-40)*, `quarantine_disputes` |
 | **20** | **Vendor Commerce Ecosystem (VCE)** | 12 | `vendors`, `vendor_plans`, `vendor_commission_rules`, `vendor_products`, `vendor_listings`, `vendor_settlements`, `vendor_settlement_lines`, `vendor_performance`, `vendor_compliance`, `vendor_fulfilment_rules`, `vendor_inventory_ownership`, `vendor_disputes` |
 | **21** | **FX, Extension, PWA, ACR & RMA** | 6 | `fx_rates`, `extension_sessions`, `pwa_installations`, `abandoned_carts`, `rma_inspections`, `rma_dispositions` |
-| **22** | **API Keys, OAuth 2.1 & MCP Fortress** *(NEW)* | 7 | `api_clients`, `api_client_logs`, `mcp_servers_external`, `mcp_tool_hash_pins`, `mcp_invocation_audits`, `mcp_resource_subscriptions`, `mcp_apps_registry` |
+| **22** | **API Keys, OAuth 2.1/2.0 & MCP Fortress** *(NEW)* | 8 | `api_clients`, `api_client_logs`, `mcp_tool_catalog` *(P0.2 R-8)*, `mcp_servers_external`, `mcp_tool_hash_pins`, `mcp_invocation_audits`, `mcp_resource_subscriptions`, `mcp_apps_registry` |
 | **23** | **Enterprise Hybrid RAG v2.0** *(NEW)* | 5 | `rag_knowledge_sources`, `rag_chunks` *(MariaDB 11.8 `VECTOR(1024)` + `FULLTEXT`)*, `rag_ingestion_jobs`, `rag_eval_runs`, `rag_feedback_queue` |
 | **24** | **Commercial AI Agent Studio** *(NEW)* | 7 | `agent_studio_workspaces`, `ai_agents`, `agent_workflow_graphs`, `agent_node_executions`, `agent_eval_suites`, `agent_eval_results`, `webchat_embeds` |
 | **25** | **Voice AI, Hardware Profiles & OCR Auto-Fill** *(NEW)* | 7 | `ai_model_catalog` *(`LICENSE_AUDIT_GATE`)*, `device_hardware_profiles`, `device_installed_models`, `voice_sessions`, `voice_transcripts` *(raw + normalized)*, `custom_voice_dictionaries`, `ocr_extraction_jobs` |
 | **26** | **Immutable Audit & System Telemetry** | 2 | `audit_events` *(hash-chained ULID)*, `system_logs` |
 
-*(Total = **220 Tables** — Every table owns a single authoritative module; zero cross-module direct writes.)*
+*(Total = **222 Authoritative Tables** — adds `dead_letter_events` & `mcp_tool_catalog` from Phase P0.2 audit hardening; Note: `audit_events` now carries `chain_seq` + `prev_hash_sha256` per `R-6`)* *(Legacy ref: **220 Tables** — Every table owns a single authoritative module; zero cross-module direct writes.)*

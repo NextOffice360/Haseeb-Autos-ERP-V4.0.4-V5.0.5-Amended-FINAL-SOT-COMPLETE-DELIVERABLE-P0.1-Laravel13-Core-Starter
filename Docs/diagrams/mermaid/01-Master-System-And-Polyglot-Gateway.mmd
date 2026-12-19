@@ -13,21 +13,21 @@ flowchart TB
         SG["apps/super-ghost-console (FIDO2 Passkey + mTLS + Zero-Enum 404 Masking)"]
     end
 
-    subgraph GATEWAY["API & MCP EDGE GATEWAY (Caddy/Nginx + WAF + Sanctum Web + OAuth 2.1 RFC9728/8707)"]
-        GW["https://api.haseebautos.com/v1/*  |  /mcp/{domain}  |  /.well-known/oauth-protected-resource"]
+    subgraph GATEWAY["API & MCP EDGE GATEWAY (Caddy/Nginx + WAF + Sanctum Web + OAuth 2.1 RFC9700 / RFC9728/8707)"]
+        GW["https://api.haseebautos.com/v1/*  |  /mcp/erp & /mcp/client/{ulid}  |  /.well-known/oauth-protected-resource"]
     end
 
-    subgraph BACKENDS["LAYER 1–2: MODULAR MONOLITH CORE + OPTIONAL POLYGLOT SERVICES"]
+    subgraph BACKENDS["LAYER 1–2: MODULAR MONOLITH CORE (core-api) + OPTIONAL POLYGLOT SERVICES"]
         LAR["PRIMARY CORE ENGINE: app/Modules/* (PHP 8.4 + Laravel 13.x — 15 Canonical AM-04 Modules + laravel/mcp)"]
         NODE["OPTIONAL POLYGLOT #2: services/agent-runtime-nestjs (Node.js/TS — Agent Canvas / MCP Aggregator)"]
         DOTNET["OPTIONAL POLYGLOT #3: services/enterprise-engine-dotnet (ASP.NET Core C# — SQL Server / BI)"]
-        VOICE["OPTIONAL VOICE/OCR SIDECAR: LiveKit WebRTC UDP (Opus+ABR) + Silero VAD v5 + BVC + Qwen3.5 + PaddleOCR"]
+        VOICE["OPTIONAL VOICE/OCR SIDECAR: LiveKit WebRTC UDP (Opus+ABR) + Silero VAD v6.2.3 + Namo Turn + BVC + Qwen3.5 + PaddleOCR"]
     end
 
     subgraph DATA["PORTABLE MULTI-DB (AM-05 DECIMAL(18,4) + AM-38 business_id) & REALTIME"]
         MDB["MariaDB 11.8 LTS (ACID Core + Native VECTOR(1024) HNSW + FULLTEXT BM25 RRF)"]
-        ALTDB["Pluggable Adapters: MySQL 8.4 · PostgreSQL 16 · SQL Server · Scoped MongoDB Replica-Set"]
-        RT["Laravel Reverb (Zero-Cost Chat) · Redis/Horizon · S3/Drive · Signed HMAC Webhooks"]
+        ALTDB["Pluggable Adapters: MySQL 8.4 · PostgreSQL 16 (TLS require) · SQL Server · Scoped MongoDB Replica-Set"]
+        RT["Laravel Reverb (Zero-Cost Chat) · Redis/Horizon (Profile 2+) · DB Queue/Cron (Profile 1) · HMAC Webhooks"]
     end
 
     C1 & C2 & C3 & C4 & C5 & C6 & C7 --> GW

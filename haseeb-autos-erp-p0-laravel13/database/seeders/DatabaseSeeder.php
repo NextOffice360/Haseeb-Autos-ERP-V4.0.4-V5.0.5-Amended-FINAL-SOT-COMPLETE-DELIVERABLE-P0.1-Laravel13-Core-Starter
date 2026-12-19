@@ -9,14 +9,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
-/**
- * Phase P0.1 Baseline Seeder:
- * - SaaS Plan (Self-Hosted Full Enterprise)
- * - Default Business (business_id = 1: Haseeb Autos HQ) + Mian Channun & Multan Branches
- * - Default Owner & Cashier Roles (with D-93 field masking on Cashier)
- * - Core EN / Urdu / Roman Urdu Localization Keys (Part 16)
- * - Default Document Numbering Patterns (#INV, #PO, #GRN, #CD, #SO)
- */
 final class DatabaseSeeder extends Seeder
 {
     public function run(): void
@@ -30,7 +22,7 @@ final class DatabaseSeeder extends Seeder
             'entitlements_json' => json_encode(['*']),
             'quotas_json' => json_encode(['max_branches' => 999, 'max_users' => 999]),
             'monthly_price_amount' => '0.0000',
-            'currency_code' => 'PKR',
+            'currency_code' => (string) config('erp.default_currency', 'PKR'),
             'is_active' => true,
             'created_at' => $now,
             'updated_at' => $now,
@@ -42,9 +34,9 @@ final class DatabaseSeeder extends Seeder
             'trade_name' => 'Haseeb Autos',
             'slug' => 'haseeb-autos',
             'industry_preset' => 'auto_parts',
-            'default_currency' => 'PKR',
-            'default_locale' => 'en',
-            'display_mode' => 'en_ur_bilingual',
+            'default_currency' => (string) config('erp.default_currency', 'PKR'),
+            'default_locale' => (string) config('erp.default_locale', 'en'),
+            'display_mode' => (string) config('erp.default_display_mode', 'en_ur_bilingual'),
             'db_connection_name' => 'shared_primary',
             'plan_id' => $planId,
             'is_active' => true,
@@ -93,6 +85,7 @@ final class DatabaseSeeder extends Seeder
             'ulid' => (string) Str::ulid(),
             'full_name' => 'Business Owner',
             'identifier' => 'owner@haseebautos.com',
+            'role_code' => 'owner',
             'password_hash' => Hash::make('ChangeMeImmediately!2026'),
             'preferred_locale' => 'en',
             'is_active' => true,
@@ -100,39 +93,47 @@ final class DatabaseSeeder extends Seeder
             'updated_at' => $now,
         ]);
 
-        foreach ([['en', 'English', 'ltr'], ['ur', 'اردو', 'rtl'], ['ur-Latn', 'Roman Urdu', 'ltr']] as [$c, $n, $dir]) {
-            DB::table('locales')->insert([
-                'code' => $c,
-                'display_name' => $n,
-                'direction' => $dir,
-                'is_active' => true,
+        // Seed Data-Driven MCP Tool Catalog (R-8 / B-2 Fix — zero hardcoded arrays!)
+        foreach ([
+            ['inventory.search_parts', 'inventory', 'TIER_1_READ', 'Hybrid RAG spare-part search with 3-state stock (D-93 masked).'],
+            ['inventory.check_fitment', 'catalogue', 'TIER_1_READ', 'Verify vehicle fitment and interchangeable OEM substitutes.'],
+            ['sales.get_customer_360', 'customers', 'TIER_1_READ', 'Inspect customer Khata balance, open demands and recent invoices.'],
+            ['commerce.recommend_and_prepare_order', 'growth', 'TIER_2_DRAFT_CONFIRM', 'Prepare interactive order confirmation card (human verify required).'],
+            ['ocr.stage_extracted_document', 'ai', 'TIER_2_DRAFT_CONFIRM', 'Stage OCR invoice fields into Auto-Fill Verification Popup.'],
+        ] as [$tName, $dom, $tier, $desc]) {
+            DB::table('mcp_tool_catalog')->insert([
+                'business_id' => 0,
+                'tool_name' => $tName,
+                'domain' => $dom,
+                'security_tier' => $tier,
+                'description' => $desc,
+                'is_enabled' => true,
                 'created_at' => $now,
                 'updated_at' => $now,
             ]);
         }
 
-        $keys = [
+        foreach ([['en', 'English', 'ltr'], ['ur', 'اردو', 'rtl'], ['ur-Latn', 'Roman Urdu', 'ltr'], ['pnb', 'پنجابی', 'rtl']] as [$c, $n, $dir]) {
+            DB::table('locales')->insert([
+                'code' => $c, 'display_name' => $n, 'direction' => $dir,
+                'is_active' => true, 'created_at' => $now, 'updated_at' => $now,
+            ]);
+        }
+
+        foreach ([
             ['pos.cart.complete_sale', 'pos', 'Complete Sale', 'فروخت مکمل کریں', 'Sale Mukammal Karein'],
             ['pos.errors.shift_closed', 'pos', 'Shift is closed. Open a cash session first.', 'شفٹ بند ہے۔ پہلے کیش سیشن کھولیں۔', 'Shift band hai. Pehlay cash session kholein.'],
             ['ocr.verify.confirm_button', 'ocr', 'Verify & Save', 'تصدیق کریں اور محفوظ کریں', 'Tasdeeq Karein aur Save Karein'],
-        ];
-        foreach ($keys as [$kName, $ns, $en, $ur, $rom]) {
+        ] as [$kName, $ns, $en, $ur, $rom]) {
             $kId = DB::table('translation_keys')->insertGetId([
-                'key_name' => $kName,
-                'namespace' => $ns,
-                'default_en' => $en,
-                'created_at' => $now,
-                'updated_at' => $now,
+                'key_name' => $kName, 'namespace' => $ns, 'default_en' => $en,
+                'created_at' => $now, 'updated_at' => $now,
             ], 'key_id');
             foreach ([['en', $en], ['ur', $ur], ['ur-Latn', $rom]] as [$lc, $txt]) {
                 DB::table('translation_values')->insert([
-                    'business_id' => 0,
-                    'key_id' => $kId,
-                    'locale_code' => $lc,
-                    'translated_text' => $txt,
-                    'release_version' => 1,
-                    'created_at' => $now,
-                    'updated_at' => $now,
+                    'business_id' => 0, 'key_id' => $kId, 'locale_code' => $lc,
+                    'translated_text' => $txt, 'release_version' => 1,
+                    'created_at' => $now, 'updated_at' => $now,
                 ]);
             }
         }
@@ -148,7 +149,7 @@ final class DatabaseSeeder extends Seeder
                 'business_id' => $businessId,
                 'entity_type' => $ent,
                 'prefix' => $pref,
-                'pattern' => '{PREFIX}-{BRANCH}-{FY}-{SEQ:5}',
+                'pattern' => (string) config('erp.default_numbering_pattern', '{PREFIX}-{BRANCH}-{FY}-{SEQ:5}'),
                 'entry_mode' => $mode,
                 'reset_policy' => 'YEARLY',
                 'created_at' => $now,

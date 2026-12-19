@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Http\Middleware\PropagateUlidTrace;
+use App\Http\Middleware\ResolveLocaleAndDisplayMode;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 /**
- * Auto-mounts routes.php from all 15 Canonical AM-04 Modules (AM-20)
- * + conditionally mounts isolated Super Ghost routes ONLY when enabled.
+ * R-9 / M-4 Fix: Automatically attaches PropagateUlidTrace + ResolveLocaleAndDisplayMode
+ * to ALL 15 canonical module API route groups.
  */
 final class ModulesServiceProvider extends ServiceProvider
 {
@@ -18,7 +20,9 @@ final class ModulesServiceProvider extends ServiceProvider
         foreach ((array) config('erp.canonical_modules', []) as $module) {
             $routeFile = app_path("Modules/{$module}/routes.php");
             if (is_file($routeFile)) {
-                Route::middleware('api')->prefix('api')->group($routeFile);
+                Route::middleware(['api', PropagateUlidTrace::class, ResolveLocaleAndDisplayMode::class])
+                    ->prefix('api')
+                    ->group($routeFile);
             }
         }
 

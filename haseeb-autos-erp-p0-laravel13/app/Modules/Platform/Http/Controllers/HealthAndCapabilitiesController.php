@@ -24,10 +24,7 @@ final class HealthAndCapabilitiesController
             'status' => $dbOk ? 'ok' : 'degraded',
             'version' => config('erp.version'),
             'profile' => config('erp.deployment_profile'),
-            'database' => [
-                'driver' => $driver,
-                'connected' => $dbOk,
-            ],
+            'database' => ['driver' => $driver, 'connected' => $dbOk],
             'modules' => config('erp.canonical_modules'),
             'mcp_protocol' => config('erp.mcp.protocol_version'),
         ], $dbOk ? 200 : 503);

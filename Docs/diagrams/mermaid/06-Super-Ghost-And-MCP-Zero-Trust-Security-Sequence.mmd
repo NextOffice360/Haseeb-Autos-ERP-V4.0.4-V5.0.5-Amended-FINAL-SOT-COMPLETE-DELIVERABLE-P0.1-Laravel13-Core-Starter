@@ -3,20 +3,18 @@ sequenceDiagram
     participant Ext as External Client / AI Host / Attacker
     participant Edge as Edge Gateway (Caddy/Nginx + WAF + mTLS)
     participant Ghost as Super Ghost Origin (Isolated Build)
-    participant Mcp as Laravel MCP Server (/mcp/*)
+    participant Mcp as Laravel MCP Server (/mcp/erp & /mcp/client/{ulid})
     participant Mod as Canonical AM-04 Module Service + MariaDB 11.8
-
     Note over Ext,Ghost: Scenario A — Super Ghost Stealth Access
     Ext->>Edge: Unauthorized GET /masked-ghost-path (missing mTLS cert)
     Edge-->>Ext: 404 Not Found (Zero-Enumeration, Identical Timing, No Login Reveal)
     Ext->>Edge: Owner Request (Valid mTLS Cert + VPN + FIDO2 Hardware Passkey)
     Edge->>Ghost: Route to Isolated Super Ghost Build
     Ghost-->>Ext: Hardware-Locked Owner Control Plane + WORM Audit
-
     Note over Ext,Mod: Scenario B — Authorized External MCP Tool Call
-    Ext->>Edge: POST /mcp/sales (OAuth 2.1 RFC8707 Token + Origin Check)
-    Edge->>Mcp: Forward Verified Request (business_id & scopes from Token)
-    Mcp->>Mcp: Verify Tool Whitelist + SHA-256 Pin + Pre-Retrieval RBAC
+    Ext->>Edge: POST /mcp/client/{ulid} (OAuth 2.1/2.0 RFC9700/8707 Token + ValidateMcpOrigin 403)
+    Edge->>Mcp: Forward Verified Request (business_id, IP CIDR 403, RateLimit 429, Client ULID match 403)
+    Mcp->>Mcp: Verify Tool Whitelist (mcp_tool_catalog) + SHA-256 Pin + Pre-Retrieval RBAC
     Mcp->>Mod: Invoke Module Action + FormRequest Validation (NO Raw SQL)
-    Mod-->>Mcp: Field-Masked Result / AI_DRAFT + ULID Audit Logged
+    Mod-->>Mcp: Field-Masked Result / AI_DRAFT + Hash-Chained ULID Audit Logged
     Mcp-->>Ext: Safe JSON / Sandboxed MCP App Widget (ui://)

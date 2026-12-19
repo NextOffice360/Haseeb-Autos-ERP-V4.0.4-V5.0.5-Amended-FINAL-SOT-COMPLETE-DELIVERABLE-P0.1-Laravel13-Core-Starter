@@ -6,23 +6,22 @@ erDiagram
     businesses ||--o{ ai_agents : "configures"
     businesses ||--o{ rag_chunks : "indexes (Pre-Retrieval RBAC + VECTOR 1024)"
     businesses ||--o{ mcp_servers_external : "registers"
-
+    businesses ||--o{ mcp_tool_catalog : "data-driven tools (v5.0.2)"
+    businesses ||--o{ webhook_endpoints : "HMAC signed webhooks"
+    businesses ||--o{ dead_letter_events : "DLQ retries"
+    businesses ||--o{ audit_events : "SHA-256 prev_hash chained"
     products ||--o{ barcodes : "identifies"
     products ||--o{ lots : "tracks FEFO (AM-45)"
     products ||--o{ stock_levels : "stocked across 5 logical locations"
     stock_levels ||--o{ stock_movements : "immutable ledger"
-
     customers ||--o{ customer_demands : "raises #CD"
     customers ||--o{ sales_invoices : "billed #INV (AM-05 DECIMAL 18,4)"
     sales_invoices ||--o{ sales_invoice_lines : "AM-41 COGS + AM-42 Hamilton rounding"
     sales_invoices ||--o{ payments : "settled via"
-
     purchase_orders ||--o{ goods_receipts : "8-stage #GRN"
     goods_receipts ||--o{ supplier_invoices : "3-way match #SI"
-
     devices ||--o{ device_operator_verifiers : "offline PIN switch (AM-39)"
     devices ||--o{ sync_outbox_quarantine : "partial-pause ops (AM-40)"
-
     mcp_servers_external ||--o{ mcp_tool_hash_pins : "SHA-256 anti-rug-pull"
     ai_agents ||--o{ ocr_extraction_jobs : "stages verify-before-save"
     users ||--o{ voice_transcripts : "raw + normalized"

@@ -416,7 +416,7 @@
 | **`FR-VOC-01`** | Online-First + Seamless Offline Auto-Switch Voice Architecture: Instant Day-1 operation online (zero forced downloads) with automatic switch to LAN PC or local models offline. |
 | **`FR-VOC-02`** | Sub-500ms Cascaded Streaming Pipeline (LiveKit SPB2T-eLrOg): Modular VAD (15–30ms) -> Streaming STT -> Streaming LLM -> Sentence-Streamed TTS with parallel non-blocking I/O. |
 | **`FR-VOC-03`** | WebRTC over UDP Transport (Opus + Jitter Buffer + ABR): Eliminates TCP Head-of-Line blocking (unlike HTTP/WebSockets) for crisp voice even on shaky Pakistani 3G/4G. |
-| **`FR-VOC-04`** | Silero VAD v5 (MIT) + Semantic End-of-Turn Detection: Strips silence (<1ms/chunk) to save tokens AND predicts semantic utterance completion so operators aren't cut off mid-thought. |
+| **`FR-VOC-04`** | Silero VAD v6.2.3 (MIT) + Semantic End-of-Turn Detection: Strips silence (<1ms/chunk) to save tokens AND predicts semantic utterance completion so operators aren't cut off mid-thought. |
 | **`FR-VOC-05`** | Background Noise & Background Voice Cancellation (BVC): Filters workshop/traffic noise and surrounding shop chatter so only the active speaker triggers transcription. |
 | **`FR-VOC-06`** | Full-Duplex Hardware AEC & Instant Barge-In Cancellation: Enforces WebRTC AEC3 / Android AcousticEchoCanceler / iOS VoiceProcessingIO + instant cancellation tokens on user interrupt. |
 | **`FR-VOC-07`** | Tool-Token & Reasoning Filter (SpeechOnlyGraph): Strips intermediate LLM tool JSON and chain-of-thought from TTS stream so users only hear clean spoken responses. |
@@ -428,7 +428,7 @@
 | **`FR-HW-01`** | Sub-50ms Cross-Platform Hardware Auto-Detector: Probes CPU/AVX2, RAM, WebGPU/CUDA/Metal/ANE VRAM, disk quota, battery, and thermals across PWA, Capacitor 8, and Tauri 2. |
 | **`FR-HW-02`** | 5-Tier Auto-Model Suggestion & Live Micro-Benchmark + Hysteresis: Benchmarks full ASR+LLM+TTS+UI footprint (Eco/Balanced/Performance) with cooldown hysteresis to stop oscillation. |
 | **`FR-HW-03`** | Shop LAN Branch-PC AI Offloading (Remote-Client Pattern): Low-end 3–4 GB shop phones automatically offload Urdu/Punjabi voice & LLM to 1 T3/T4 Branch PC over local Wi-Fi at PKR 0. |
-| **`FR-HW-04`** | Verified Commercial-Safe Urdu/Punjabi Model Catalog (LICENSE_AUDIT_GATE): Blocks CC-BY-NC weights (e.g. SPRING_F5) and unusable Urdu models (whisper-tiny/base); ships Apache 2.0/MIT Qwen3.5, Qwen3-ASR, Omnilingual ASR, Whisper Large v3 Turbo Urdu-FT, Silero VAD v5, Kokoro-82M + resumable downloads. |
+| **`FR-HW-04`** | Verified Commercial-Safe Urdu/Punjabi Model Catalog (LICENSE_AUDIT_GATE): Blocks CC-BY-NC weights (e.g. SPRING_F5) and unusable Urdu models (whisper-tiny/base); ships Apache 2.0/MIT Qwen3.5, Qwen3-ASR, Omnilingual ASR, Whisper Large v3 Turbo Urdu-FT, Silero VAD v6.2.3, Kokoro-82M + resumable downloads. |
 | **`FR-HW-05`** | iOS Safari PWA vs Native Capacitor iOS Parity: Protects Safari tabs from WebLLM OOM crashes while unlocking WhisperKit CoreML/ANE + Native AEC in Capacitor iOS. |
 | **`FR-OCR-01`** | 3-Tier Self-Owned Invoice & Bill OCR Pipeline: Client Tesseract.js WASM -> Branch/VPS PaddleOCR PP-StructureV3 -> Local Qwen3.5-4B Vision (zero mandatory per-page cloud cost). |
 | **`FR-OCR-02`** | In-Chat Preview + Auto-Filled Popup Form (Zero Silent Ghost Actions): Scanning a bill or dictating an order renders a chat preview AND pops up the pre-filled ERP form with color-coded confidence badges (Green >=90%, Amber 70-89%, Red <70%) beside the original image. |

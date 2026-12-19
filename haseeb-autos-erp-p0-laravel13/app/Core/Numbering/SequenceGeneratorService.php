@@ -7,10 +7,6 @@ namespace App\Core\Numbering;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-/**
- * Unified Gapless Auto-Numbering Engine (SELECT ... FOR UPDATE).
- * Supports {PREFIX}-{BRANCH}-{FY}-{SEQ:5} and offline TMP- reconciliation.
- */
 final class SequenceGeneratorService
 {
     public function nextNumber(
@@ -27,7 +23,7 @@ final class SequenceGeneratorService
                 ->where('entity_type', $entityType)
                 ->first();
 
-            $pattern = $seq->pattern ?? '{PREFIX}-{BRANCH}-{FY}-{SEQ:5}';
+            $pattern = $seq->pattern ?? (string) config('erp.default_numbering_pattern', '{PREFIX}-{BRANCH}-{FY}-{SEQ:5}');
             $prefix = $seq->prefix ?? strtoupper(substr($entityType, 0, 3));
             $resetPolicy = $seq->reset_policy ?? 'YEARLY';
             $periodKey = match ($resetPolicy) {
@@ -59,22 +55,12 @@ final class SequenceGeneratorService
                 $nextVal = ((int) $counter->current_value) + 1;
                 DB::table('numbering_counters')
                     ->where('counter_id', $counter->counter_id)
-                    ->update([
-                        'current_value' => $nextVal,
-                        'updated_at' => now('UTC'),
-                    ]);
+                    ->update(['current_value' => $nextVal, 'updated_at' => now('UTC')]);
             }
 
-            return $this->formatPattern($pattern, $prefix, $branchCode, $fy, $nextVal);
+            $out = str_replace(['{PREFIX}', '{BRANCH}', '{FY}'], [$prefix, $branchCode, $fy], $pattern);
+
+            return (string) preg_replace_callback('/\{SEQ:(\d+)\}/', static fn (array $m): string => Str::padLeft((string) $nextVal, (int) $m[1], '0'), $out);
         });
-    }
-
-    private function formatPattern(string $pattern, string $prefix, string $branch, string $fy, int $seq): string
-    {
-        $out = str_replace(['{PREFIX}', '{BRANCH}', '{FY}'], [$prefix, $branch, $fy], $pattern);
-
-        return (string) preg_replace_callback('/\{SEQ:(\d+)\}/', static function (array $m) use ($seq): string {
-            return Str::padLeft((string) $seq, (int) $m[1], '0');
-        }, $out);
     }
 }

@@ -23,12 +23,12 @@ This file preserves the Business Owner's unedited architectural, operational, co
 ---
 
 ## 3. Advanced AI, MCP, Hybrid RAG, Voice & Commercial SaaS Vision
-1. **Dual-Role Bulletproof MCP:** ERP acts as both a **Stateless Streamable HTTP MCP Server** (exposing governed ERP tools/resources/interactive MCP Apps `ui://`) AND a secure **MCP Client** (connecting to external MCP servers with SHA-256 canonical schema hash pinning, OAuth 2.1 RFC 9728/8707, and offline POS `stdio`-only bridge).
+1. **Dual-Role Bulletproof MCP:** ERP acts as both a **Stateless Streamable HTTP MCP Server** (exposing governed ERP tools/resources/interactive MCP Apps `ui://`) AND a secure **MCP Client** (connecting to external MCP servers with SHA-256 canonical schema hash pinning, OAuth 2.1 RFC 9700 + OAuth 2.0 RFC 9728/8707, and offline POS `stdio`-only bridge).
 2. **Enterprise Hybrid RAG v2.0:** Zero-hallucination retrieval over MariaDB 11.8 Native `VECTOR(N)` HNSW + BM25 Keyword + RRF + Pre-Retrieval Tenant/RBAC isolation + Cross-Encoder Reranking + Mandatory Citations + 80% Context Window Cap.
 3. **Dedicated Commercializable Visual Node-Based AI Agent Studio (`APP-AGENT-STUDIO`):** Runs both embedded inside ERP AND as a standalone plugin / commercial SaaS where public subscribers build custom multi-agent workflows (Visual Canvas + Conversational "Build & Fix with AI" builder).
 4. **Agentic Commerce:** AI agents & chatbots recommend products with live 3-state stock/fitment/pricing inside interactive chat cards and allow users to confirm and place orders directly from chat into the ERP.
 5. **Voice Translation, Dictation & Auto-OCR -> Auto-Fill Form Popup -> Human Verify:** Native Pakistani Urdu, Shahmukhi Punjabi, Roman Urdu, and English dictation/translation + self-owned invoice OCR MUST render an in-chat preview AND auto-fill a popup form for explicit human verification before saving — **ZERO silent ghost actions**.
-6. **Online-First AI + Hardware Auto-Detect Model Advisor:** Instant launch online with zero forced downloads, paired with <50ms hardware probing + live micro-benchmarking to suggest commercial-safe downloadable local model packs (`Qwen3.5`, `Qwen3-ASR`, `Omnilingual ASR`, `Silero VAD v5`) + Shop LAN PC offloading for low-end phones.
+6. **Online-First AI + Hardware Auto-Detect Model Advisor:** Instant launch online with zero forced downloads, paired with <50ms hardware probing + live micro-benchmarking to suggest commercial-safe downloadable local model packs (`Qwen3.5`, `Qwen3-ASR`, `Omnilingual ASR`, `Silero VAD v6.2.3`) + Shop LAN PC offloading for low-end phones.
 
 ---
 

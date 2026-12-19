@@ -10,9 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Part 16 Database-Driven Localization Bundle Endpoint (with ETag & 304 caching).
- */
 final class LocaleBundleController
 {
     public function show(Request $request, string $locale): JsonResponse
@@ -30,12 +27,7 @@ final class LocaleBundleController
                     ->where('v_biz.business_id', '=', $businessId)
                     ->where('v_biz.locale_code', '=', $locale);
             })
-            ->select([
-                'k.key_name',
-                'k.default_en',
-                'v_sys.translated_text as sys_text',
-                'v_biz.translated_text as biz_text',
-            ])
+            ->select(['k.key_name', 'k.default_en', 'v_sys.translated_text as sys_text', 'v_biz.translated_text as biz_text'])
             ->orderBy('k.key_name')
             ->get();
 
@@ -54,7 +46,6 @@ final class LocaleBundleController
             'direction' => in_array($locale, ['ur', 'pnb', 'ar'], true) ? 'rtl' : 'ltr',
             'messages' => $messages,
         ]);
-
         $response->headers->set('ETag', $etag);
         $response->headers->set('Cache-Control', 'public, max-age=300');
 

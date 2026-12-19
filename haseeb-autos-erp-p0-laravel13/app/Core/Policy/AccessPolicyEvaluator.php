@@ -4,15 +4,8 @@ declare(strict_types=1);
 
 namespace App\Core\Policy;
 
-/**
- * Pure-JSON RBAC/ABAC Policy Evaluator (ADR-012 / AM-10).
- * Operates identically in Laravel 13, NestJS, ASP.NET Core, and React client preview.
- */
 final class AccessPolicyEvaluator
 {
-    /**
-     * @param  array<string, mixed>  $policy
-     */
     public function allows(array $policy, string $permission): bool
     {
         $denied = $policy['deny'] ?? [];
@@ -25,7 +18,6 @@ final class AccessPolicyEvaluator
             return true;
         }
 
-        // Prefix wildcard check e.g. "catalogue.*"
         $parts = explode('.', $permission);
         if (count($parts) >= 2 && in_array($parts[0] . '.*', $allowed, true)) {
             return true;
@@ -35,7 +27,6 @@ final class AccessPolicyEvaluator
     }
 
     /**
-     * @param  array<string, mixed>  $policy
      * @return list<string>
      */
     public function hiddenFields(array $policy): array

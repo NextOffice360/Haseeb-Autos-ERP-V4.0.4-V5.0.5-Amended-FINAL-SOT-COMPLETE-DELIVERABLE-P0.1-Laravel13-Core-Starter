@@ -77,6 +77,7 @@ CREATE TABLE users (
     full_name            VARCHAR(160) NOT NULL,
     identifier           VARCHAR(160) NOT NULL,
     phone                VARCHAR(40) NULL,
+    role_code            VARCHAR(60) NOT NULL DEFAULT 'cashier',
     password_hash        VARCHAR(255) NOT NULL,
     preferred_locale     VARCHAR(20) NOT NULL DEFAULT 'en',
     is_active            BOOLEAN NOT NULL DEFAULT TRUE,
@@ -523,4 +524,48 @@ CREATE TABLE rag_chunks (
     KEY idx_rag_source_rec (business_id, source_record_type, source_record_id),
     FULLTEXT KEY ft_rag_bm25 (content_text, bilingual_aliases),
     VECTOR INDEX idx_rag_hnsw (embedding) M=8 DISTANCE=cosine
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- 7. PHASE P0.2 AUDIT-HARDENING ADDITIONS (DOC-GOV-017: R-6, R-7, R-8)
+CREATE TABLE mcp_tool_catalog (
+    catalog_id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    business_id          BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    tool_name            VARCHAR(140) NOT NULL,
+    domain               VARCHAR(60) NOT NULL,
+    security_tier        VARCHAR(40) NOT NULL,
+    description          VARCHAR(500) NOT NULL,
+    is_enabled           BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (catalog_id),
+    UNIQUE KEY uk_mcp_catalog_biz_tool (business_id, tool_name)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE webhook_endpoints (
+    endpoint_id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    business_id          BIGINT UNSIGNED NOT NULL,
+    ulid                 CHAR(26) NOT NULL,
+    name                 VARCHAR(120) NOT NULL,
+    target_url           VARCHAR(500) NOT NULL,
+    signing_secret       VARCHAR(128) NOT NULL,
+    events_json          JSON NOT NULL,
+    is_active            BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (endpoint_id),
+    UNIQUE KEY uk_webhooks_biz_ulid (business_id, ulid)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE dead_letter_events (
+    dlq_id               BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    business_id          BIGINT UNSIGNED NOT NULL,
+    ulid                 CHAR(26) NOT NULL,
+    source_outbox_ulid   CHAR(26) NOT NULL,
+    event_type           VARCHAR(120) NOT NULL,
+    payload_json         JSON NOT NULL,
+    failure_reason       TEXT NOT NULL,
+    attempts             INT UNSIGNED NOT NULL,
+    dead_lettered_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (dlq_id),
+    UNIQUE KEY uk_dlq_biz_ulid (business_id, ulid)
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

@@ -54,7 +54,7 @@ In `v3.2-SOT`, `Backend PRD §0.8` listed a different 15-folder list than `Modul
 | **09** | `app/Modules/Finance/` | `Modules\Finance\Contracts` | 4-Level Chart of Accounts, Balanced Double-Entry Journals (`#JE`), Authoritative COGS & Variance Journals (`AM-41`), Payments & Allocations, Post-Dated Cheques (`PDC` bounce reversal), Petty Cash & Staff Advances, Bank Reconciliation, Fiscal Period Locking, Multi-Jurisdiction Tax Engine & Pakistan FBR PRAL DI v1.12 Adapter |
 | **10** | `app/Modules/Growth/` | `Modules\Growth\Contracts` | Headless Storefront (`WEB-STORE`) API, Promotions & Campaigns, Loyalty Points, PKR Gift Cards, Referral Agents / Mechanic Cards & Commission Clawback, Abandoned Cart Recovery (`ACR`) |
 | **11** | `app/Modules/Messaging/` | `Modules\Messaging\Contracts` | 3-Mode Contextual Messenger (`APP-CHAT`), Laravel Reverb Real-Time Core, Metered WhatsApp Cloud API Templates, Amber Private Internal Team Notes, Unified HITL Support Desk, Notification Center & Escalation Rules, SLA Policies & Timers |
-| **12** | `app/Modules/AI/` | `Modules\AI\Contracts` | Enterprise Hybrid RAG v2.0 (MariaDB 11.8 Native `VECTOR` + BM25 + RRF + Pre-Retrieval RBAC), 15 Canonical Specialist Agents, Commercial Visual + Vibe `APP-AGENT-STUDIO`, Embeddable `<HbcWebchat>`, Agentic In-Chat Ordering, Real-Time Voice (LiveKit WebRTC UDP + `Silero VAD v5` + BVC + AEC), 3-Tier Self-Owned OCR -> Auto-Fill Popup, Hardware Auto-Detect & `LICENSE_AUDIT_GATE` Model Catalog |
+| **12** | `app/Modules/AI/` | `Modules\AI\Contracts` | Enterprise Hybrid RAG v2.0 (MariaDB 11.8 Native `VECTOR` + BM25 + RRF + Pre-Retrieval RBAC), 15 Canonical Specialist Agents, Commercial Visual + Vibe `APP-AGENT-STUDIO`, Embeddable `<HbcWebchat>`, Agentic In-Chat Ordering, Real-Time Voice (LiveKit WebRTC UDP + `Silero VAD v6.2.3` + BVC + AEC), 3-Tier Self-Owned OCR -> Auto-Fill Popup, Hardware Auto-Detect & `LICENSE_AUDIT_GATE` Model Catalog |
 | **13** | `app/Modules/Platform/` | `Modules\Platform\Contracts` | Tenancy (`businesses`, `branches`), Module #1 `SaaS-Control` (Hybrid Free/Paid Plans, Quotas, Hybrid DB Router), 3-Way Multi-DB Abstraction + Schema Intelligence + 9-Step Migration Engine, 7-Level Settings Precedence & 10-Scope Policy Engine (`AM-10`), Configuration Trace (`AM-03`), Unified Auto-Numbering, Database-Driven 9-Table Localization (Part 16), Plugin/Theme/Skin Registry, Custom Domains & SSL, White-Label, Workflow Engine, Sync Outbox/Quarantine (`AM-40/44`), Sagas (`AM-02`), Reporting & 12-Output Visual Studios, Document Hub, Bulk Import Decision Queue, Audit Trail, Tenant Logical Backup/Restore (`AM-43`) |
 | **14** | `app/Modules/Integrations/` | `Modules\Integrations\Contracts` | Provider Registry, `channel_intake_queue` (`PRD-ISL-001`), Daraz/Shopify/Meta/OLX/eBay Connectors, Payment Gateways (RAAST/JazzCash/EasyPaisa), MapLibre/Google Maps Adapters, Signed Outbound Webhooks, External MCP Client Registry & SHA-256 Hash Pinning, Browser Extension (`EXT-PRICE`) API, Optional Google Sheets/Drive Fallback (`D-33`) |
 | **15** | `app/Modules/Vendor/` | `Modules\Vendor\Contracts` | Complete Vendor Commerce Ecosystem (`VCE`): Policy-Driven `PORTAL-VENDOR`, Vendor Permissions, Three-Way Inventory Ownership, 8 Fulfilment Models (`MV/CV/FBP/FBV/DS/WS/FR/HY`), Vendor Product Governance, Split Order Routing, Automated Settlements & Payouts, KYC Compliance, Performance & Control Tower |
@@ -197,7 +197,7 @@ app/
 │   ├── Prompts/                               # Bilingual Urdu/Punjabi/EN prompt templates
 │   ├── Apps/                                  # Interactive MCP Apps (ui:// SEP-1865: product carousel, order confirm, OCR auto-fill verify)
 │   ├── Clients/                               # Outbound MCP Client Manager + SHA-256 Canonical Schema Hash Pinning
-│   └── Security/                              # OAuth 2.1 RFC 9728/8707 Validator, Origin Check, Cross-Server Tool-Shadowing Isolator
+│   └── Security/                              # OAuth 2.1 RFC 9700 + OAuth 2.0 RFC 9728/8707 Validator, Origin Check, Cross-Server Tool-Shadowing Isolator
 │
 ├── SuperGhost/                                # STRICTLY ISOLATED OWNER-ONLY CONTROL PLANE (Zero tenant routes, Zero public refs!)
 │   ├── Middleware/                            # ZeroEnumeration404Middleware, VerifyMtlsCert, RequireFido2Passkey
@@ -256,7 +256,7 @@ packages/                                      # Shared internal workspace packa
 ├── forms/                                     # Schema-driven form runtime, field-error placement, auto-draft recovery banner
 ├── charts/                                    # Dual-mode charts with accessible data-table toggle
 ├── permissions/                               # Pure-JSON client policy evaluator + disabled-with-reason pattern (mirrors D-93)
-├── voice-ocr-sdk/                             # LiveKit WebRTC UDP client, Silero VAD v5, Hardware AEC, FluidVoice 3-Mode Bar, Audio Device Picker, 3-Tier OCR -> Auto-Fill Form Binder
+├── voice-ocr-sdk/                             # LiveKit WebRTC UDP client, Silero VAD v6.2.3, Hardware AEC, FluidVoice 3-Mode Bar, Audio Device Picker, 3-Tier OCR -> Auto-Fill Form Binder
 ├── webchat-sdk/                               # Embeddable <HbcWebchat> + 1-line <script> + Bi-Directional Host Events + Sandboxed MCP Apps (ui://) Renderer
 ├── testing/                                   # Fixtures, MSW mock handlers, 6-width responsive & RTL visual regression helpers
 └── config/                                    # Shared ESLint, TypeScript 5.9, Tailwind 4.3 & Vite 8 presets
@@ -369,5 +369,5 @@ specification/
 | **Plugin Slug & Dexie Tables** | `plugin-<kebab>` or `pack-<kebab>`; Dexie tables strictly `plg_<slug>_<table>` | `plugin-agent-studio` -> `plg_agent_studio_drafts`; `/api/v1/plugins/{slug}/*` |
 | **API Key Prefix** | `hbc_live_` (production) / `hbc_test_` (sandbox) / `hbc_mcp_` (MCP-scoped) | `hbc_mcp_9f3a...` (stored ONLY as SHA-256 hash) |
 | **Auto-Save Draft Key** | `t:{businessId}:u:{userId}:form:{formId}:{recordId\|new}` | `t:1:u:14:form:product-edit:01J...` |
-| **Voice & Model IDs** | `<family>-<variant>-<quant>` with verified license tag | `qwen3.5-4b-q4_k_m` (`Apache-2.0`), `silero-vad-v5` (`MIT`) |
+| **Voice & Model IDs** | `<family>-<variant>-<quant>` with verified license tag | `qwen3.5-4b-q4_k_m` (`Apache-2.0`), `silero-vad-v6.2.3` (`MIT`) |
 | **Super Ghost Tables** | `ghost_*` prefix in isolated schema/guard, NEVER joined from tenant queries | `ghost_principals`, `ghost_delegations`, `ghost_audit_worm` |

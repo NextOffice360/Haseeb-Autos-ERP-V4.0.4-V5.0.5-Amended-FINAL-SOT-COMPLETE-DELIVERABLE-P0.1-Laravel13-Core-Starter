@@ -6,11 +6,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Phase P0 Migration #2 — Settings, Auto-Numbering, Audit, Outbox, Idempotency v2 (AM-25/44),
- * Outbox Quarantine (AM-40), Channel Intake Queue (PRD-ISL-001), Cash Sessions (HTTP 423 Gate),
- * and Database-Driven Localization (Part 16).
- */
 return new class extends Migration
 {
     public function up(): void
@@ -139,11 +134,13 @@ return new class extends Migration
             $table->unique(['business_id', 'provider', 'topic', 'external_event_id', 'payload_hash'], 'uk_channel_intake_dedup');
         });
 
+        // R-6 / H-3 Fix: Truly hash-chained audit_events with chain_seq + prev_hash_sha256
         Schema::create('audit_events', function (Blueprint $table): void {
             $table->charset = 'utf8mb4';
             $table->collation = 'utf8mb4_unicode_ci';
             $table->id('audit_id');
             $table->foreignId('business_id')->constrained('businesses', 'business_id');
+            $table->unsignedBigInteger('chain_seq');
             $table->char('ulid', 26);
             $table->char('request_ulid', 26);
             $table->unsignedBigInteger('actor_user_id')->nullable();
@@ -152,13 +149,16 @@ return new class extends Migration
             $table->string('entity_type', 80);
             $table->char('entity_ulid', 26);
             $table->json('payload_json');
+            $table->char('prev_hash_sha256', 64);
             $table->char('record_hash_sha256', 64);
             $table->timestamp('occurred_at')->useCurrent();
 
             $table->unique(['business_id', 'ulid'], 'uk_audit_biz_ulid');
+            $table->unique(['business_id', 'chain_seq'], 'uk_audit_biz_chain_seq');
             $table->index(['business_id', 'entity_type', 'occurred_at'], 'idx_audit_entity_time');
         });
 
+        // R-7 / M-1 Fix: Outbox with retry/backoff/delivery tracking + webhooks + dead_letter_events
         Schema::create('domain_outbox_events', function (Blueprint $table): void {
             $table->charset = 'utf8mb4';
             $table->collation = 'utf8mb4_unicode_ci';
@@ -172,13 +172,49 @@ return new class extends Migration
             $table->unsignedBigInteger('actor_user_id')->nullable();
             $table->json('payload_json');
             $table->string('status', 20)->default('PENDING');
+            $table->unsignedInteger('attempts')->default(0);
+            $table->unsignedInteger('max_attempts')->default(5);
+            $table->timestamp('next_attempt_at')->useCurrent();
+            $table->timestamp('delivered_at')->nullable();
+            $table->text('last_error')->nullable();
             $table->timestamp('occurred_at')->useCurrent();
 
             $table->unique(['business_id', 'ulid'], 'uk_outbox_biz_ulid');
-            $table->index(['business_id', 'status', 'occurred_at'], 'idx_outbox_drain');
+            $table->index(['business_id', 'status', 'next_attempt_at'], 'idx_outbox_drain');
         });
 
-        // Database-Driven Localization Foundation (Part 16, L-01..L-40)
+        Schema::create('webhook_endpoints', function (Blueprint $table): void {
+            $table->charset = 'utf8mb4';
+            $table->collation = 'utf8mb4_unicode_ci';
+            $table->id('endpoint_id');
+            $table->foreignId('business_id')->constrained('businesses', 'business_id');
+            $table->char('ulid', 26);
+            $table->string('name', 120);
+            $table->string('target_url', 500);
+            $table->string('signing_secret', 128);
+            $table->json('events_json');
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+
+            $table->unique(['business_id', 'ulid'], 'uk_webhooks_biz_ulid');
+        });
+
+        Schema::create('dead_letter_events', function (Blueprint $table): void {
+            $table->charset = 'utf8mb4';
+            $table->collation = 'utf8mb4_unicode_ci';
+            $table->id('dlq_id');
+            $table->foreignId('business_id')->constrained('businesses', 'business_id');
+            $table->char('ulid', 26);
+            $table->char('source_outbox_ulid', 26);
+            $table->string('event_type', 120);
+            $table->json('payload_json');
+            $table->text('failure_reason');
+            $table->unsignedInteger('attempts');
+            $table->timestamp('dead_lettered_at')->useCurrent();
+
+            $table->unique(['business_id', 'ulid'], 'uk_dlq_biz_ulid');
+        });
+
         Schema::create('locales', function (Blueprint $table): void {
             $table->charset = 'utf8mb4';
             $table->collation = 'utf8mb4_unicode_ci';
@@ -220,6 +256,8 @@ return new class extends Migration
         Schema::dropIfExists('translation_values');
         Schema::dropIfExists('translation_keys');
         Schema::dropIfExists('locales');
+        Schema::dropIfExists('dead_letter_events');
+        Schema::dropIfExists('webhook_endpoints');
         Schema::dropIfExists('domain_outbox_events');
         Schema::dropIfExists('audit_events');
         Schema::dropIfExists('channel_intake_queue');

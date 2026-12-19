@@ -23,7 +23,7 @@
       "next_cursor": "eyJ...",
       "has_more": true,
       "tenant_epoch": 42,
-      "masked_fields": ["cost_minor", "profit_margin"]
+      "masked_fields": ["cost_amount", "profit_margin"]
     },
     "warnings": []
   }

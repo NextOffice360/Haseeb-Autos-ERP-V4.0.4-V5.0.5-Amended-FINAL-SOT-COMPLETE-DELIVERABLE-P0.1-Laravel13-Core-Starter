@@ -6,10 +6,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Phase P0 Migration #3 — SCR-API-MCP-KEYS Vault (AM-53), Dual-Role MCP Pinning & Audits (AM-46),
- * and Isolated Super Ghost Owner Control Plane Tables (AM-52).
- */
 return new class extends Migration
 {
     public function up(): void
@@ -35,6 +31,22 @@ return new class extends Migration
 
             $table->unique(['business_id', 'ulid'], 'uk_api_clients_biz_ulid');
             $table->unique(['business_id', 'key_hash_sha256'], 'uk_api_clients_biz_hash');
+        });
+
+        // R-8 / B-2 Fix: Data-driven owner-configurable MCP Tool Catalog (zero hardcoded arrays!)
+        Schema::create('mcp_tool_catalog', function (Blueprint $table): void {
+            $table->charset = 'utf8mb4';
+            $table->collation = 'utf8mb4_unicode_ci';
+            $table->id('catalog_id');
+            $table->unsignedBigInteger('business_id')->default(0); // 0 = platform default
+            $table->string('tool_name', 140);
+            $table->string('domain', 60);
+            $table->string('security_tier', 40);
+            $table->string('description', 500);
+            $table->boolean('is_enabled')->default(true);
+            $table->timestamps();
+
+            $table->unique(['business_id', 'tool_name'], 'uk_mcp_catalog_biz_tool');
         });
 
         Schema::create('mcp_servers_external', function (Blueprint $table): void {
@@ -153,6 +165,7 @@ return new class extends Migration
         Schema::dropIfExists('mcp_invocation_audits');
         Schema::dropIfExists('mcp_tool_hash_pins');
         Schema::dropIfExists('mcp_servers_external');
+        Schema::dropIfExists('mcp_tool_catalog');
         Schema::dropIfExists('api_clients');
     }
 };

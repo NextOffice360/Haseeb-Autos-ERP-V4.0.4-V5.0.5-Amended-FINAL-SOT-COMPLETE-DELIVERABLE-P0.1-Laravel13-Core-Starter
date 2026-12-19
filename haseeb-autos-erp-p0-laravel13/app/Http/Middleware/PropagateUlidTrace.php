@@ -10,9 +10,6 @@ use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * End-to-End ULID Trace Middleware (ADOPT-01).
- */
 final class PropagateUlidTrace
 {
     public function handle(Request $request, Closure $next): Response

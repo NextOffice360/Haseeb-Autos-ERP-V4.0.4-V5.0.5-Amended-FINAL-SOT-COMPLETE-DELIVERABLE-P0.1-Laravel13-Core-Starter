@@ -8,7 +8,7 @@
 * **Context:** AI integrations require deterministic security, low token overhead, horizontal scaling, and zero-hallucination retrieval across Pakistani auto-parts SKUs/OEM codes and Urdu/Punjabi queries without introducing an extra mandatory vector database server on Profile 2 VPS.
 * **Decision:**
   1. Adopt official first-party **`laravel/mcp`** speaking **Stateless Streamable HTTP (`2026-07-28`)** remotely and **OS `stdio` ONLY** offline on POS/Desktop (banning legacy `HTTP+SSE` and local HTTP ports).
-  2. Enforce **3-Tier Tool Governance** (Tier-1 Read, Tier-2 Draft-Only with mandatory Human Verification, Tier-3 Hard-Blocked), **OAuth 2.1 (`RFC 9728`/`8707`)**, **Canonical SHA-256 Schema Hash Pinning** on outbound external MCP clients, and **explicit rejection of arbitrary LLM Python code execution (`D-39`/`AM-59`)** in favor of Domain-Scoped Virtual Endpoints + Searchable Tool Catalogs.
+  2. Enforce **3-Tier Tool Governance** (Tier-1 Read, Tier-2 Draft-Only with mandatory Human Verification, Tier-3 Hard-Blocked), **OAuth 2.1 (`RFC 9700`) + OAuth 2.0 (`RFC 9728`/`8707`)**, **Canonical SHA-256 Schema Hash Pinning** on outbound external MCP clients, and **explicit rejection of arbitrary LLM Python code execution (`D-39`/`AM-59`)** in favor of Domain-Scoped Virtual Endpoints + Searchable Tool Catalogs.
   3. Adopt **MariaDB 11.8 LTS Native `VECTOR(1024)` HNSW + `FULLTEXT` BM25 + Reciprocal Rank Fusion (`k=60`)** behind `VectorStoreContract` with mandatory **Inner Top-K Subquery SQL** and **Hard Pre-Retrieval Multi-Tenant & RBAC Filtering** + Cross-Encoder Reranking + `<=80%` Context Window Cap.
 * **Consequences:** Zero extra vector infrastructure on Profile 2; pluggable Qdrant/pgvector scale path on Profile 3; provable zero cross-tenant leaks and anti-rug-pull protection.
 
@@ -21,11 +21,11 @@
 
 ---
 
-## `ADR-028` — Real-Time Voice Pipeline (LiveKit WebRTC UDP / `Silero VAD v5` / BVC / AEC), Commercial Urdu/Punjabi Models & Auto-OCR Auto-Fill Popup
+## `ADR-028` — Real-Time Voice Pipeline (LiveKit WebRTC UDP / `Silero VAD v6.2.3` / BVC / AEC), Commercial Urdu/Punjabi Models & Auto-OCR Auto-Fill Popup
 * **Context:** HTTP/WebSocket voice suffers TCP Head-of-Line blocking on Pakistani 3G/4G; silence wastes STT tokens; noisy spare-parts shops break naive VAD; vanilla `whisper-tiny/base` fail conversational Urdu (163% WER); `SPRING_F5` uses non-commercial `CC-BY-NC` weights; and operators cannot tolerate silent AI database writes.
 * **Decision:**
   1. Lock **Online-First AI** with automatic fallback to **Shop LAN Branch-PC Offloading** or **Local Commercial-Safe Models (`LICENSE_AUDIT_GATE`)**.
-  2. Enforce **LiveKit WebRTC over UDP (Opus + Jitter + ABR, `<=500ms` target)**, **`Silero VAD v5` (`MIT`) + Semantic End-of-Turn Detection**, **BVC Noise Cancellation**, **Platform Hardware AEC + Barge-In Cancellation Tokens**, **`SpeechOnlyGraph`**, FluidVoice 3-Mode Bar, and GUI Audio Device Selection.
+  2. Enforce **LiveKit WebRTC over UDP (Opus + Jitter + ABR, `<=500ms` target)**, **`Silero VAD v6.2.3` (`MIT`) + Semantic End-of-Turn Detection**, **BVC Noise Cancellation**, **Platform Hardware AEC + Barge-In Cancellation Tokens**, **`SpeechOnlyGraph`**, FluidVoice 3-Mode Bar, and GUI Audio Device Selection.
   3. Enforce **Live Local Micro-Benchmark + Hysteresis** and hard-block `CC-BY-NC` weights and `whisper-tiny/base` Urdu; ship Apache 2.0 / MIT `Qwen3.5`, `Qwen3-ASR`, `Omnilingual ASR` (Urdu + Shahmukhi Punjabi `pnb`), `Whisper Large v3 Turbo Urdu-FT`, and `Kokoro-82M`.
   4. Enforce **Zero Silent Ghost Actions**: every OCR scan and voice command renders an In-Chat Preview + **Auto-Filled Editable Form Popup** with Green/Amber/Red confidence badges beside the original image/transcript requiring explicit human Verify & Save.
 

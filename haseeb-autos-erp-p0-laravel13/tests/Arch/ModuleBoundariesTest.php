@@ -2,16 +2,8 @@
 
 declare(strict_types=1);
 
-/**
- * Pest 4 Architecture Gate (AM-04, AM-19, AM-20, AM-59).
- * CI fails immediately if any architectural law is broken.
- */
-arch('strict types enforced across entire app')
-    ->expect('App')
-    ->toUseStrictTypes();
-
-arch('strict types enforced across all 15 canonical modules')
-    ->expect('Modules')
+arch('strict types enforced across App and Modules')
+    ->expect(['App', 'Modules'])
     ->toUseStrictTypes();
 
 arch('AM-46: MCP thin adapters NEVER import raw DB facade or Eloquent Models')

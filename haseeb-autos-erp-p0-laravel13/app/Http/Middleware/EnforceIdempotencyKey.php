@@ -13,13 +13,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * AM-25 & AM-44 INSERT-First Atomic Idempotency Middleware.
- * - First request atomically INSERTs status='in_progress'
- * - Duplicate while in_progress -> 409 idempotency.in_progress + Retry-After
- * - Duplicate with different payload hash -> 409 idempotency.key_reused_with_different_payload
- * - Duplicate after completed -> exact stored JSON response replayed
- */
 final class EnforceIdempotencyKey
 {
     public function handle(Request $request, Closure $next): Response

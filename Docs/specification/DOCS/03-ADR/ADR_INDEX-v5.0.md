@@ -31,6 +31,6 @@
 | `ADR-025` | Plugin Security Standards: Trust Tiers (`OFFICIAL`/`VERIFIED`/`UNVERIFIED`), Read-Only Sandbox & UI Slots (`PRD-PLS-001`) | Stage 5 | Ratified |
 | **`ADR-026`** | **Dual-Role Stateless MCP (`2026-07-28`, `laravel/mcp`), SHA-256 Hash Pinning, Offline `stdio` & MariaDB 11.8 Native Vector Hybrid RAG v2.0** | **Stage 6 (v5.0)** | **Ratified** |
 | **`ADR-027`** | **Commercial 3-in-1 Visual + Conversational AI Agent Studio (`APP-AGENT-STUDIO`), `<HbcWebchat>` & Agentic In-Chat Commerce** | **Stage 6 (v5.0)** | **Ratified** |
-| **`ADR-028`** | **Real-Time Voice Pipeline (LiveKit WebRTC UDP `<=500ms`, `Silero VAD v5`, BVC, Hardware AEC, Barge-In), `LICENSE_AUDIT_GATE` Urdu/Punjabi Models, Shop LAN Offload & Auto-OCR Auto-Fill Form Popup** | **Stage 6 (v5.0)** | **Ratified** |
+| **`ADR-028`** | **Real-Time Voice Pipeline (LiveKit WebRTC UDP `<=500ms`, `Silero VAD v6.2.3`, BVC, Hardware AEC, Barge-In), `LICENSE_AUDIT_GATE` Urdu/Punjabi Models, Shop LAN Offload & Auto-OCR Auto-Fill Form Popup** | **Stage 6 (v5.0)** | **Ratified** |
 | **`ADR-029`** | **3-Portal Security Governance, Owner-Only Stealth "Super Ghost" Control Plane (`404` Masking + mTLS + FIDO2) & `SCR-API-MCP-KEYS` Admin Token Center** | **Stage 6 (v5.0)** | **Ratified** |
 | **`ADR-030`** | **Clean Feature-Rich UX Engine (`packages/ux-engine/`: Right-Click, Settings Gear Auto-Save, Real Dexie Auto-Draft, Background Tray, Inline Edit), 5 UX Audit Closures & 9-Step Controlled DB Migration** | **Stage 6 (v5.0)** | **Ratified** |

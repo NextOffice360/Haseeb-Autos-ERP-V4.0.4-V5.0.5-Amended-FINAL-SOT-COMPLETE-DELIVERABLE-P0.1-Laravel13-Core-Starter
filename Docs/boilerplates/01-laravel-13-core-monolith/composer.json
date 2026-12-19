@@ -11,7 +11,7 @@
     "laravel/passport": "^13.0",
     "laravel/reverb": "^1.5",
     "laravel/horizon": "^5.30",
-    "dedoc/scramble": "^0.12"
+    "dedoc/scramble": "^0.13"
   },
   "require-dev": {
     "pestphp/pest": "^4.0",

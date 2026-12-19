@@ -26,7 +26,7 @@ Direct speech-to-speech models suffer unpredictable latency, poor deterministic 
 ```text
 Mic (GUI Selected Device)
   ──► Hardware AEC + Background Noise & Background Voice Cancellation (BVC)
-  ──► Silero VAD v5 (15–30ms, MIT) + Semantic End-of-Turn Detector
+  ──► Silero VAD v6.2.3 (15–30ms, MIT) + Semantic End-of-Turn Detector
   ──► Streaming Multilingual STT (200–600ms: Online Cloud / Shop LAN PC / Local T1–T4)
   ──► Stage-2 Qwen3.5 Cleanup + Custom Auto-Parts Dictionary -> Dual Raw + Normalized Transcript
   ──► Streaming LLM + RBAC-Scoped MCP Tools (Zero execution on partial ASR!)
@@ -36,7 +36,7 @@ Mic (GUI Selected Device)
 ```
 
 ### 1.2 Target Conversational Latency Budget (`<= 500ms` End-to-End Target)
-* **VAD Detection:** `15–30 ms` (`Silero VAD v5` runs `<1 ms` per 30ms chunk on 1 CPU thread).
+* **VAD Detection:** `15–30 ms` (`Silero VAD v6.2.3` runs `<1 ms` per 30ms chunk on 1 CPU thread).
 * **Streaming STT Endpointing:** `200–600 ms`.
 * **LLM First-Token (TTFT):** `100–400 ms` (streaming sentence boundaries immediately to TTS).
 * **TTS First-Audio (TTFA):** `100–300 ms`.
@@ -50,9 +50,9 @@ Mic (GUI Selected Device)
   * **Jitter Buffer** smoothing uneven network packet arrival.
   * **Adaptive Bitrate (ABR)** dynamically adjusting audio bitrate to live cellular/Wi-Fi signal quality, cleanly skipping a lost frame instead of stalling speech.
 
-### 1.4 Silero VAD v5 + Semantic Turn Detection + Background Voice Cancellation (BVC)
-1. **Silero VAD v5 (`MIT` License, ~2 MB, 6,000+ languages):** Runs locally on Web (ONNX Runtime Web), Android/iOS (Capacitor Native ONNX/C++), and Desktop (Tauri Rust/C++). Strips silence before STT to eliminate wasted transcription tokens and cost.
-2. **Semantic End-of-Turn Detection:** Silence-only timers cut operators off when they pause mid-thought (*"Corolla 2014 ke... [pause] ...10 brake pads"*). Configurable endpointing (`min_endpointing_delay` default `0.5s`, `max_delay` default `6.0s`) combined with semantic completeness detection waits gracefully until the thought is complete.
+### 1.4 Silero VAD v6.2.3 + Semantic Turn Detection + Background Voice Cancellation (BVC)
+1. **Silero VAD v6.2.3 (`MIT` License, ~2 MB, 6,000+ languages):** Runs locally on Web (ONNX Runtime Web), Android/iOS (Capacitor Native ONNX/C++), and Desktop (Tauri Rust/C++). Strips silence before STT to eliminate wasted transcription tokens and cost.
+2. **Semantic End-of-Turn Detection (OSI default: `Silero VAD v6.2.3` + `Namo Turn Detector` Apache-2.0; proprietary LiveKit turn-detector model is optional/LiveKit-bound):** Silence-only timers cut operators off when they pause mid-thought (*"Corolla 2014 ke... [pause] ...10 brake pads"*). Configurable endpointing (`min_endpointing_delay` default `0.5s`, `max_delay` default `6.0s`) combined with semantic completeness detection waits gracefully until the thought is complete.
 3. **Background Noise & Background Voice Cancellation (BVC):** LiveKit noise-cancellation / native DSP strips loud Pakistani spare-parts bazaar traffic, workshop air compressors, and nearby customers talking so ONLY the active operator's voice triggers VAD.
 
 ### 1.5 Full-Duplex Hardware AEC, Instant Barge-In & GUI Audio Device Picker
@@ -115,9 +115,9 @@ If a shop deploys **1 capable Branch PC / Mac Mini (`T3`/`T4`)** alongside **5 b
 
 | Tier | Hardware Profile | Default Mode | 100% Commercial-Safe Model Stack (Apache 2.0 / MIT / Native OS / Commercial Cloud) |
 | :--- | :--- | :--- | :--- |
-| **T0** | `<3 GB` Android / Legacy iPhone / **iOS Safari PWA** | **Online-First** (Cloud: `Qwen3.5-Omni` / `Gemini Native Audio` / `Uplift AI` / `Azure ur-PK`) OR **Shop LAN PC** | Optional `Silero VAD v5` (**MIT**, 2 MB) + `Tesseract.js WASM` (**Apache 2.0**) + Dexie offline search only |
-| **T1** | `4–6 GB` Capacitor Mobile / `4–8 GB` CPU Laptop | Online-First + Light Offline Auto-Switch | **VAD:** `Silero VAD v5` (**MIT**) · **ASR:** Native OS `ur-PK` offline pack OR `Meta Omnilingual ASR 300M` (**Apache 2.0**, ~350MB — Urdu + Shahmukhi Punjabi `pnb` + Sindhi/Pashto) · **LLM/Translate:** `Qwen3.5-0.8B / 2B` (**Apache 2.0**, Q4) or `NLLB-200-600M` · **TTS:** Native OS TTS (0 MB, commercial-safe) |
-| **T2** | `8–12 GB` Flagship Android / iPhone 15–17 Pro / Laptop | Hybrid Smart Switch | **VAD:** `Silero VAD v5` · **ASR:** `Qwen3-ASR 0.6B` (**Apache 2.0**, ~1 GB, 52 langs incl. Urdu & Punjabi) OR `Whisper Large v3 Turbo Urdu-FT` (**MIT**, CoreML/WhisperKit/Q4 ~800 MB) · **Unified LLM + Local Vision OCR + Cleanup:** **`Qwen3.5-4B`** (**Apache 2.0**, Gated DeltaNet 262K context, text+image!) · **TTS:** Native OS TTS + `Kokoro-82M` (**Apache 2.0**, EN) |
+| **T0** | `<3 GB` Android / Legacy iPhone / **iOS Safari PWA** | **Online-First** (Cloud: `Qwen3.5-Omni` / `Gemini Native Audio` / `Uplift AI` / `Azure ur-PK`) OR **Shop LAN PC** | Optional `Silero VAD v6.2.3` (**MIT**, 2 MB) + `Tesseract.js WASM` (**Apache 2.0**) + Dexie offline search only |
+| **T1** | `4–6 GB` Capacitor Mobile / `4–8 GB` CPU Laptop | Online-First + Light Offline Auto-Switch | **VAD:** `Silero VAD v6.2.3` (**MIT**) · **ASR:** Native OS `ur-PK` offline pack OR `Meta Omnilingual ASR 300M` (**Apache 2.0 weights; CC-BY 4.0 corpus attribution in NOTICE.md**, ~350MB — Urdu + Shahmukhi Punjabi `pnb` + Sindhi/Pashto) · **LLM/Translate:** `Qwen3.5-0.8B / 2B` (**Apache 2.0**, Q4) *(NLLB-200-distilled-600M HARD-BLOCKED: CC-BY-NC-4.0 — use Apache-2.0 Qwen3.5)* · **TTS:** Native OS TTS (0 MB, commercial-safe) |
+| **T2** | `8–12 GB` Flagship Android / iPhone 15–17 Pro / Laptop | Hybrid Smart Switch | **VAD:** `Silero VAD v6.2.3` · **ASR:** `Qwen3-ASR 0.6B` (**Apache 2.0**, ~1 GB, 52 langs incl. Urdu & Punjabi) OR `Whisper Large v3 Turbo Urdu-FT` (**MIT**, CoreML/WhisperKit/Q4 ~800 MB) · **Unified LLM + Local Vision OCR + Cleanup:** **`Qwen3.5-4B`** (**Apache 2.0**, Gated DeltaNet 262K context, text+image!) · **TTS:** Native OS TTS + `Kokoro-82M` (**Apache 2.0**, EN) |
 | **T3** | `16 GB` Branch PC / Apple Silicon Mac (M1–M5) / `6–8 GB` VRAM GPU | **Local-First + Shop LAN AI Server** | **ASR:** `Qwen3-ASR 1.7B` (**Apache 2.0**) + `Whisper Large v3 Urdu-FT` (**MIT**, 17.86% conv. Urdu WER) · **LLM/OCR:** `Qwen3.5-4B / 9B` (**Apache 2.0**) + `PaddleOCR PP-StructureV3` (**Apache 2.0**) · **Voice:** Self-hosted LiveKit + BVC |
 | **T4** | `24–64+ GB` RAM + `12–24+ GB` VRAM GPU / VPS | **Full Self-Hosted Enterprise Voice + Multi-Agent Stack** | **ASR:** `SeamlessM4T-v2 Large Urdu-FT` + `Qwen3-ASR 1.7B` + `Omnilingual ASR 7B` (**Apache 2.0**) · **LLM:** **`Qwen3.5-27B`** / **`Qwen3.5-35B-A3B` MoE** (**Apache 2.0**) · **Voice:** LiveKit Cluster + Hybrid RAG |
 
@@ -147,7 +147,7 @@ If a shop deploys **1 capable Branch PC / Mac Mini (`T3`/`T4`)** alongside **5 b
 | `PRD-VOC-001` | Online-First voice architecture with automatic seamless fallback to Shop LAN PC or local downloaded models when offline | P0 | Disconnect Wi-Fi mid-shift -> voice dictation auto-switches to LAN/local with honest badge |
 | `PRD-VOC-002` | Cascaded streaming pipeline (`VAD -> STT -> LLM -> TTS`) targets `<=500ms` first-audio via parallel non-blocking streaming | P0 | Benchmark logs p95 time-to-first-audio across LiveKit sessions |
 | `PRD-VOC-003` | Live conversational voice runs over **LiveKit WebRTC UDP** (Opus + Jitter Buffer + ABR), zero TCP Head-of-Line blocking | P0 | 5% simulated packet-loss test continues smooth voice without 200ms+ TCP stalls |
-| `PRD-VOC-004` | `Silero VAD v5` (MIT) + Semantic End-of-Turn Detector strip silence & prevent mid-sentence cutoffs | P0 | Silence audio sends 0 STT tokens; mid-sentence 1.5s pause does not cut off speaker |
+| `PRD-VOC-004` | `Silero VAD v6.2.3` (MIT) + Semantic End-of-Turn Detector strip silence & prevent mid-sentence cutoffs | P0 | Silence audio sends 0 STT tokens; mid-sentence 1.5s pause does not cut off speaker |
 | `PRD-VOC-005` | Background Noise & Background Voice Cancellation (BVC) suppresses workshop/bazaar chatter | P1 | Noisy shop audio test isolates primary speaker accurately |
 | `PRD-VOC-006` | Hardware AEC (WebRTC AEC3 / Android `AcousticEchoCanceler` / iOS `VoiceProcessingIO`) + Barge-In Cancellation Tokens | P0 | Speaking over TTS stops playback `<200ms` and cancels obsolete LLM stream with zero echo loop |
 | `PRD-VOC-007` | `SpeechOnlyGraph` strips intermediate LLM tool JSON & reasoning tokens from TTS output | P0 | Multi-tool voice query speaks clean final answer only (0 raw JSON spoken) |

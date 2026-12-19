@@ -13,8 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Octane-Safe Request-Scoped Tenant Resolver (AM-16, AM-28, AM-38, FIX-1).
- * Resolves business_id STRICTLY from authenticated principal (Sanctum session,
- * Offline Device PAT, OAuth 2.1 token, or SCR-API-MCP-KEYS client) — NEVER from client body.
+ * NEVER trusts client-supplied business_id headers — derives strictly from authenticated principal.
  */
 final class ResolveTenantContext
 {
@@ -23,7 +22,7 @@ final class ResolveTenantContext
         $user = $request->user();
         $apiClientBusinessId = $request->attributes->get('api_client.business_id');
 
-        $businessId = $user?->business_id ?? $apiClientBusinessId;
+        $businessId = $apiClientBusinessId ?? $user?->business_id;
         if ($businessId === null) {
             return ApiEnvelope::error(
                 code: 'auth.tenant_context_missing',

@@ -9,24 +9,27 @@ use App\Core\Support\ApiEnvelope;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Context;
-use Illuminate\Support\Facades\DB;
 use Modules\Identity\Actions\IssueApiClientKeyAction;
+use Modules\Identity\Models\ApiClient;
 
-/**
- * AM-20 Per-Module Controller for SCR-API-MCP-KEYS (AM-53).
- */
 final class ApiClientController
 {
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        $businessId = (int) Context::get('business_id');
-        $clients = DB::table('api_clients')
-            ->where('business_id', $businessId)
-            ->select(['ulid', 'name', 'client_type', 'key_prefix', 'scopes_json', 'mcp_tool_whitelist', 'rate_limit_per_min', 'expires_at', 'revoked_at', 'created_at'])
-            ->orderByDesc('client_id')
-            ->get();
+        $maxLimit = (int) config('erp.max_pagination_limit', 100);
+        $perPage = min(max(1, (int) $request->query('per_page', 25)), $maxLimit);
 
-        return ApiEnvelope::ok($clients);
+        // Automatically scoped to Context::get('business_id') via BelongsToTenant!
+        $page = ApiClient::query()
+            ->select(['ulid', 'name', 'client_type', 'key_prefix', 'scopes_json', 'mcp_tool_whitelist', 'ip_allowlist_json', 'rate_limit_per_min', 'expires_at', 'revoked_at', 'created_at'])
+            ->orderByDesc('client_id')
+            ->cursorPaginate($perPage);
+
+        return ApiEnvelope::ok($page->items(), 200, [
+            'per_page' => $perPage,
+            'next_cursor' => $page->nextCursor()?->encode(),
+            'has_more' => $page->hasMorePages(),
+        ]);
     }
 
     public function store(Request $request, IssueApiClientKeyAction $action): JsonResponse
@@ -38,7 +41,9 @@ final class ApiClientController
             'scopes.*' => ['string', 'max:80'],
             'mcp_tool_whitelist' => ['sometimes', 'array'],
             'mcp_tool_whitelist.*' => ['string', 'max:140'],
-            'rate_limit_per_min' => ['sometimes', 'integer', 'min:10', 'max:5000'],
+            'ip_allowlist' => ['sometimes', 'array'],
+            'ip_allowlist.*' => ['string', 'max:45'],
+            'rate_limit_per_min' => ['sometimes', 'integer', 'min:1', 'max:5000'],
             'expires_in_days' => ['sometimes', 'integer', 'min:1', 'max:730'],
         ]);
 
@@ -50,18 +55,15 @@ final class ApiClientController
 
     public function revoke(string $ulid, AuditLogger $audit): JsonResponse
     {
-        $businessId = (int) Context::get('business_id');
-        $updated = DB::table('api_clients')
-            ->where('business_id', $businessId)
-            ->where('ulid', $ulid)
-            ->whereNull('revoked_at')
-            ->update(['revoked_at' => now('UTC'), 'updated_at' => now('UTC')]);
-
-        if ($updated === 0) {
+        $client = ApiClient::query()->where('ulid', $ulid)->whereNull('revoked_at')->first();
+        if ($client === null) {
             return ApiEnvelope::error('api_client.not_found', 'security.errors.key_not_found', 'API key not found.', 404);
         }
 
-        $audit->record($businessId, 'security.api_key.revoked', 'api_client', $ulid);
+        $client->revoked_at = now('UTC');
+        $client->save();
+
+        $audit->record((int) Context::get('business_id'), 'security.api_key.revoked', 'api_client', $ulid);
 
         return ApiEnvelope::ok(['ulid' => $ulid, 'revoked' => true]);
     }

@@ -6,10 +6,6 @@ namespace Modules\Platform\Services;
 
 use Illuminate\Support\Facades\DB;
 
-/**
- * Module #1: SaaS-Control — Conditional Free Self-Hosted vs Commercial Paid SaaS Gate.
- * Free self-hosted runs cleanly as business_id = 1 with zero license barriers.
- */
 final class SaasEntitlementService
 {
     public function hasCapability(int $businessId, string $capability): bool

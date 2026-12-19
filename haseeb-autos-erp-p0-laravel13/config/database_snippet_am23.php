@@ -1,8 +1,10 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * AM-23 Mandatory Database Connection Collation Pin
- * Merge these exact charset/collation defaults into your fresh Laravel 13 config/database.php
- * so MariaDB 11.8, MySQL 8.4, and MariaDB 10.11 NEVER diverge silently!
+ * AM-23 Mandatory Database Connection Collation Pin + R-10 Production Postgres TLS (sslmode=require).
+ * Merge into your fresh Laravel 13 config/database.php connections array.
  */
 return [
     'mariadb' => [
@@ -41,6 +43,7 @@ return [
         'charset' => 'utf8',
         'prefix' => '',
         'search_path' => 'public',
-        'sslmode' => 'prefer',
+        // R-10 Fix: require TLS by default; override DB_PGSQL_SSLMODE=prefer only in local dev
+        'sslmode' => env('DB_PGSQL_SSLMODE', 'require'),
     ],
 ];

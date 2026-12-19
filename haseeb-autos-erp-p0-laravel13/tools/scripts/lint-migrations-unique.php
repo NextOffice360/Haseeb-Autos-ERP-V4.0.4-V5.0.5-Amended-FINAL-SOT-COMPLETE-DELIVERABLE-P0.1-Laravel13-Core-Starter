@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-/**
- * CI Gate: Enforces AM-38 (no standalone ->unique() on tenant-owned tables),
- * Zero SQL ENUM(...) portability rule, and AM-23 utf8mb4_unicode_ci collation pin.
- */
 $dir = dirname(__DIR__, 2) . '/database/migrations';
-$globalTables = ['saas_plans', 'businesses', 'locales', 'translation_keys', 'ghost_principals', 'ghost_kill_switches', 'ghost_audit_worm'];
+$globalTables = [
+    'saas_plans', 'businesses', 'locales', 'translation_keys',
+    'ghost_principals', 'ghost_kill_switches', 'ghost_audit_worm',
+    'password_reset_tokens', 'sessions', 'personal_access_tokens',
+    'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs',
+];
 $errors = [];
 
 foreach (glob($dir . '/*.php') ?: [] as $file) {
@@ -15,7 +16,7 @@ foreach (glob($dir . '/*.php') ?: [] as $file) {
     $base = basename($file);
 
     if (preg_match('/->enum\s*\(/i', $code)) {
-        $errors[] = "{$base}: BANNED ->enum() found. Use ->string(..., 40) + PHP Enum for multi-DB portability.";
+        $errors[] = "{$base}: BANNED ->enum() found. Use ->string(..., 40) + PHP Enum.";
     }
     if (! str_contains($code, 'utf8mb4_unicode_ci')) {
         $errors[] = "{$base}: Missing AM-23 explicit utf8mb4_unicode_ci collation pin.";
@@ -31,7 +32,7 @@ foreach (glob($dir . '/*.php') ?: [] as $file) {
                 $errors[] = "{$base} ({$table}): Missing business_id column (AM-28 / AM-38).";
             }
             if (preg_match('/->unique\s*\(\s*\)/', $body)) {
-                $errors[] = "{$base} ({$table}): Standalone ->unique() forbidden on tenant table! Use composite unique(['business_id', ...]) per AM-38.";
+                $errors[] = "{$base} ({$table}): Standalone ->unique() forbidden on tenant table! Use composite unique(['business_id', ...]).";
             }
         }
     }
@@ -42,4 +43,4 @@ if ($errors !== []) {
     exit(1);
 }
 
-echo "PASS: All migrations obey AM-23 (utf8mb4_unicode_ci), AM-38 (tenant-scoped UKs) & Portable SQL (zero ENUM).\n";
+echo "PASS: All migrations obey AM-23, AM-38 & Portable SQL.\n";

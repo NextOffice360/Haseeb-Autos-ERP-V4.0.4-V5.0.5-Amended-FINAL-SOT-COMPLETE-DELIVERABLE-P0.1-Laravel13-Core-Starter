@@ -1,6 +1,6 @@
 # Haseeb Autos ERP — Plugin Security Standards & Permission Tiers PRD
 
-> Version 3.3.5-SOT-Stage5 · Supplement 08 · **Proposed — pending Owner ratification**
+> Version 3.3.5-SOT-Stage5 · Supplement 08 · **Ratified Dec 18, 2026 (`AM-58`, `E-07`: UNVERIFIED plugins strictly read-only for first 12 months)**
 
 ---
 
@@ -9,25 +9,22 @@
 | Field | Value |
 | --- | --- |
 | Document | Plugin Security Standards: Trust Tiers, Permission Scopes, Sandboxing, Verification Pipeline |
-| Requirement IDs | `PRD-PLS-001` … `PRD-PLS-0xx` |
-| Status | Proposed (Stage 5 Expert Alignment) — extends `FRZ-21` (declarative plugin.json + 4-stage lifecycle) and `D-39` (no arbitrary code execution) |
-| Date | 2026-12-11 |
+| Requirement IDs | `PRD-PLS-001` … `PRD-PLS-010` |
+| Status | Ratified (Stage 5 Expert Alignment) — extends `FRZ-21` (declarative plugin.json + 4-stage lifecycle) and `D-39` (no arbitrary code execution) |
+| Date | 2026-12-11 (Ratified 2026-12-18) |
 | Traceability | Expert Panel Area 4 (Security & Plugin Architecture) → `ADR-025` → `FRZ-31`; composition invariants per `ADR-008/009` |
 | Audience | platform engineers, security reviewer, future marketplace operators |
 
 ## 1. Problem statement
 
-A public marketplace invites third-party code into a system that holds multi-tenant financial data. The existing
-controls (signed manifests, scoped tokens, namespaced data, no PHP/JS upload) define *what* plugins are; this PRD
-defines *how much they may do*, enforced twice (API scope + UI sandbox), so unverified plugins are structurally
-read-only viewers with slot-rendered UI only.
+A public marketplace invites third-party code into a system that holds multi-tenant financial data. The existing controls (signed manifests, scoped tokens, namespaced data, no PHP/JS upload) define *what* plugins are; this PRD defines *how much they may do*, enforced twice (API scope + UI sandbox), so unverified plugins are structurally read-only viewers with slot-rendered UI only.
 
 ## 2. Trust tiers
 
 | Tier | Meaning | Default scopes | UI |
 | --- | --- | --- | --- |
 | **VERIFIED** | identified vendor, Ed25519-signed release, marketplace security review passed | read + approved write scopes | badge + scope list visible |
-| **UNVERIFIED** | community plugin | **read-only scopes only**; any write scope additionally requires Owner step-up approval at install | "Unverified" badge, read-only notice |
+| **UNVERIFIED** | community plugin | **read-only scopes only** (locked first 12 months per E-07); no write scopes | "Unverified" badge, read-only notice |
 
 ## 3. Functional requirements
 
@@ -46,19 +43,16 @@ read-only viewers with slot-rendered UI only.
 
 ## 4. Acceptance criteria
 
-1. An UNVERIFIED plugin with only `catalogue:read` cannot create an order even with a forged UI state; the write
-   attempt is rejected server-side and logged.
+1. An UNVERIFIED plugin with only `catalogue:read` cannot create an order even with a forged UI state; the write attempt is rejected server-side and logged.
 2. A plugin bundle containing `eval` or a dynamic import is rejected in CI before signing.
-3. The revocation of a signed release disables the plugin at next boot without data loss; uninstall remains
-   non-destructive (unsynced offline transactions preserved).
+3. The revocation of a signed release disables the plugin at next boot without data loss; uninstall remains non-destructive (unsynced offline transactions preserved).
 4. The sandboxed iframe cannot reach `window.top`, cannot navigate the host, and cannot read core Dexie stores.
 
 ## 5. Open Owner decisions
 
 - Marketplace review SLA and reviewer identity (internal vs contracted security review).
-- Whether UNVERIFIED plugins may obtain write scopes at all (recommend: no, first 12 months).
+- UNVERIFIED plugins write scopes: **Ratified `E-07` — strictly read-only for first 12 months**.
 
 ## 6. Research citations (verified 2026-12-11)
 
-shopify.dev Admin UI Extensions (declarative extension API surface; host-controlled mounting) · Shopify community
-documentation on the remote-DOM sandbox (arbitrary CSS/DOM stripped) · OWASP iframe-sandbox/CSP guidance.
+shopify.dev Admin UI Extensions (declarative extension API surface; host-controlled mounting) · Shopify community documentation on the remote-DOM sandbox (arbitrary CSS/DOM stripped) · OWASP iframe-sandbox/CSP guidance.

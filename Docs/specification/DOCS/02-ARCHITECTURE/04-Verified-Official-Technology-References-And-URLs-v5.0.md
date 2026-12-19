@@ -83,16 +83,16 @@ Every framework, database engine, protocol specification, voice/VAD runtime, AI 
 | Technology / Model | License & Role | Official Verified URL |
 | :--- | :--- | :--- |
 | **LiveKit Agents (v1.3+)** | **Apache 2.0** — Real-Time WebRTC over UDP (Opus, Jitter Buffer, ABR), `<500ms` Cascaded Voice Pipeline, Turn Detector & Noise Cancellation | https://docs.livekit.io/agents/ |
-| **LiveKit VAD & Turn Detection** | Silero VAD + Semantic End-of-Turn Detector + Background Voice Cancellation (BVC) | https://docs.livekit.io/agents/logic/turns/vad/ |
+| **LiveKit VAD & Turn Detection** | `Silero VAD v6.2.3` (MIT) + Apache-2.0 `Namo Turn Detector` OSI default *(Note: LiveKit's own turn-detector model uses proprietary LiveKit Model License — optional only)* + BVC | https://docs.livekit.io/agents/logic/turns/vad/ |
 | **LiveKit Workshop Video (`SPB2T-eLrOg`)** | Voice Agent Pipeline Explained: VAD (15–30ms), STT (200–600ms), LLM, TTS, WebRTC UDP vs TCP HoL Blocking | https://www.youtube.com/watch?v=SPB2T-eLrOg |
-| **Silero VAD v5** | **MIT** — ~2 MB Multilingual VAD (<1ms/chunk, 6,000+ langs, ONNX/WASM/C++/Android/iOS) | https://github.com/snakers4/silero-vad |
+| **Silero VAD v6.2.3** | **MIT** — ~2 MB Multilingual VAD (<1ms/chunk, 6,000+ langs, ONNX/WASM/C++/Android/iOS) | https://github.com/snakers4/silero-vad |
 | **Qwen3.5 Family (`0.8B–35B-A3B`)** | **Apache 2.0** — Unified Multimodal LLM + Local Vision OCR + Pakistani Urdu/Punjabi Cleanup | https://huggingface.co/Qwen/Qwen3.5-0.8B |
 | **Qwen3-ASR (`0.6B / 1.7B`)** | **Apache 2.0** — Local Multilingual ASR (52 languages incl. Urdu & Punjabi + auto language ID) | https://huggingface.co/Qwen |
-| **Meta Omnilingual ASR (`300M–7B`)** | **Apache 2.0** — 1,600+ Languages incl. Urdu, Shahmukhi Punjabi (`pnb`), Sindhi, Pashto, Balochi | https://github.com/facebookresearch/omnilingual-asr |
+| **Meta Omnilingual ASR (`300M–7B`)** | **Apache 2.0 weights** *(CC-BY 4.0 corpus — include attribution in `NOTICE.md`)* — 1,600+ Languages incl. Urdu, Shahmukhi Punjabi (`pnb`), Sindhi, Pashto, Balochi | https://github.com/facebookresearch/omnilingual-asr |
 | **Whisper / `whisper.cpp` / `WhisperKit`** | **MIT** — Urdu Fine-Tuned Large v3 Turbo + Apple CoreML/ANE Execution | https://github.com/ggml-org/whisper.cpp |
 | **`llama.cpp` (GGUF)** | **MIT** — Cross-Platform Quantized Local LLM/VLM Inference | https://github.com/ggml-org/llama.cpp |
 | **ShayneP/local-voice-ai** | Hardware Auto-Profiler (`--profile auto`) & LAN Remote-Client Pattern | https://github.com/ShayneP/local-voice-ai |
 | **altic-dev/FluidVoice** | 2-Stage Cleanup, 3-Mode Voice Bar, Hold-to-Mute & Custom Dictionary UX | https://github.com/altic-dev/FluidVoice |
 | **PaddleOCR (PP-StructureV3)** | **Apache 2.0** — Self-Owned Table/Invoice OCR Engine | https://github.com/PaddlePaddle/PaddleOCR |
-| **Meta NLLB-200-distilled-600M** | Offline 200-Language Neural Translation (`urd_Arab` & Punjabi) | https://huggingface.co/facebook/nllb-200-distilled-600M |
+| **Meta NLLB-200-distilled-600M** | **EXCLUDED / HARD-BLOCKED (`CC-BY-NC-4.0`)** — Replaced by Apache-2.0 `Qwen3.5` for commercial offline translation | https://huggingface.co/facebook/nllb-200-distilled-600M |
 | **Kokoro-82M TTS** | **Apache 2.0** — Fast Offline CPU English TTS | https://huggingface.co/hexgrad/Kokoro-82M |

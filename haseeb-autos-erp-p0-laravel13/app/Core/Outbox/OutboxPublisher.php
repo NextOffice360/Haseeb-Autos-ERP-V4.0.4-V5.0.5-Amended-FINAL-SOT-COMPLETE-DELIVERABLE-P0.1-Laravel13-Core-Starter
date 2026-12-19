@@ -8,10 +8,6 @@ use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-/**
- * Transactional Outbox Event Publisher (Backend PRD Part 7 + AM-44).
- * MUST be invoked inside the exact same DB transaction as the business mutation.
- */
 final class OutboxPublisher
 {
     public function publish(int $businessId, string $eventType, array $payload, string $schemaVersion = '1.0'): string
@@ -28,6 +24,9 @@ final class OutboxPublisher
             'actor_user_id' => Context::get('actor_user_id'),
             'payload_json' => json_encode($payload, JSON_THROW_ON_ERROR),
             'status' => 'PENDING',
+            'attempts' => 0,
+            'max_attempts' => 5,
+            'next_attempt_at' => now('UTC'),
             'occurred_at' => now('UTC'),
         ]);
 

@@ -2,11 +2,11 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "haseebautos/erp-core-api",
     "type": "project",
-    "description": "Haseeb Autos ERP v5.0-FINAL-SOT — Phase P0.1 Laravel 13.x Modular Monolith Core Engine",
+    "description": "Haseeb Autos ERP v5.0-FINAL-SOT — Phase P0.2 Audit-Hardened Laravel 13.x Modular Monolith Core Engine",
     "license": "proprietary",
     "require": {
         "php": "^8.4",
-        "dedoc/scramble": "^0.12",
+        "dedoc/scramble": "^0.13",
         "laravel/ai": "^1.0",
         "laravel/framework": "^13.0",
         "laravel/horizon": "^5.30",
@@ -44,10 +44,12 @@
         "test": "pest",
         "test:arch": "pest tests/Arch",
         "lint:migrations": "php tools/scripts/lint-migrations-unique.php",
+        "lint:tenant-queries": "php tools/scripts/lint-tenant-queries.php",
         "lint:deptrac": "vendor/bin/deptrac analyse --config-file=deptrac.yaml",
         "openapi:export": "php artisan scramble:export --path=contract/openapi/openapi-v1.yaml",
         "ci:all": [
             "@lint:migrations",
+            "@lint:tenant-queries",
             "@test:arch",
             "@test"
         ]

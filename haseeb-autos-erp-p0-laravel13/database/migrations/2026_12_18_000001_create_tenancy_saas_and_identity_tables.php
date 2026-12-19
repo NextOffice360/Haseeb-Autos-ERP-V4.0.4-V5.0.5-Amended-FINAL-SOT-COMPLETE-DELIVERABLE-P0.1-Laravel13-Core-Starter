@@ -6,11 +6,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Phase P0 Migration #1 — Layer 1 Tenancy, Module #1 SaaS-Control, Branches, Users, Roles & Devices.
- * Strictly obeys AM-05 (DECIMAL 18,4), AM-06 (BIGINT PK + CHAR(26) ULID), AM-23 (utf8mb4_unicode_ci),
- * AM-38 (business_id leading in EVERY tenant UK), and AM-39 (offline device operator verifiers).
- */
 return new class extends Migration
 {
     public function up(): void
@@ -81,6 +76,7 @@ return new class extends Migration
             $table->string('full_name', 160);
             $table->string('identifier', 160);
             $table->string('phone', 40)->nullable();
+            $table->string('role_code', 60)->default('cashier');
             $table->string('password_hash', 255);
             $table->string('preferred_locale', 20)->default('en');
             $table->boolean('is_active')->default(true);

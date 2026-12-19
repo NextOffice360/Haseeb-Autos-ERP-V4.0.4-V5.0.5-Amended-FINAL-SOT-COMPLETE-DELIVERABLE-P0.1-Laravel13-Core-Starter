@@ -1,3 +1,4 @@
+# OPTIONAL local / CI / VPS container — NOT required for Profile 1 Shared PHP Hosting!
 FROM php:8.4-cli-alpine
 
 RUN apk add --no-cache \

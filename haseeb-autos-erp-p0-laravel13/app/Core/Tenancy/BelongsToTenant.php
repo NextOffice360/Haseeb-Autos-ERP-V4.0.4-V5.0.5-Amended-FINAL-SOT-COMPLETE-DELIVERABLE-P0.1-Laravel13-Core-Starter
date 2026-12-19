@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Context;
 use RuntimeException;
 
 /**
- * Mandatory Row-Level Tenant Scope (ADR-002, AM-28, AM-38).
- * Every business-owned Eloquent Model MUST use this trait so unscoped queries fail closed.
+ * Mandatory Row-Level Tenant Scope (ADR-002, AM-28, AM-38, R-3).
+ * Used by all business-owned Eloquent Models; fails closed if Context lacks business_id on write.
  */
 trait BelongsToTenant
 {

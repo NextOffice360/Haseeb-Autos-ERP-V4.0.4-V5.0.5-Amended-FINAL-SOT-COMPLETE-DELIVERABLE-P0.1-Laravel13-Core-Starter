@@ -1,30 +1,26 @@
 flowchart TB
     START["User Speaks (Urdu / Shahmukhi Punjabi / Roman UR / EN) OR Scans Invoice Photo"]
-
     subgraph VOICE_PIPE["REAL-TIME VOICE PIPELINE (Target <=500ms | LiveKit WebRTC UDP + Opus + Jitter + ABR)"]
         V1["GUI Selected Mic + Hardware AEC (AEC3 / Android / iOS VoiceProcessingIO) + BVC Noise Cancel"]
-        V2["Silero VAD v5 (15–30ms, MIT) + Semantic End-of-Turn Detector (Prevents Mid-Thought Cutoffs)"]
-        V3["Online-First Cloud ASR (Qwen3.5-Omni / Gemini / Uplift) OR Shop LAN PC OR Local T1–T4 Pack (Qwen3-ASR / Omnilingual / Whisper-v3-Turbo Urdu-FT)"]
-        V4["Stage-2 Cleanup & Auto-Translate (Qwen3.5 Apache 2.0 + Custom Shop Dictionary) -> Dual Raw + Normalized Transcript"]
+        V2["Silero VAD v6.2.3 (15–30ms, MIT) + Apache-2.0 Namo Turn Detector (LiveKit Turn Optional)"]
+        V3["Online-First Cloud ASR (Qwen3.5-Omni / Gemini / Uplift) OR Shop LAN PC OR Local T1–T4 Pack (Qwen3-ASR / Omnilingual CC-BY attr / Whisper-v3-Turbo Urdu-FT)"]
+        V4["Stage-2 Cleanup & Auto-Translate (Qwen3.5 Apache 2.0 + Custom Shop Dictionary; NLLB-200 CC-BY-NC EXCLUDED) -> Dual Raw + Normalized Transcript"]
         V1 --> V2 --> V3 --> V4
     end
-
     subgraph OCR_PIPE["3-TIER SELF-OWNED OCR PIPELINE"]
         O1["Tier A: Tesseract.js WASM -> Tier B: PaddleOCR PP-StructureV3 -> Tier C: Local Qwen3.5-4B Multimodal Vision"]
         O2["HbcZai.extract<Schema>() Structured JSON + Per-Field Confidence Scores (Green >=90% / Amber 70-89% / Red <70%)"]
         O1 --> O2
     end
-
     subgraph HUMAN_GATE["MANDATORY ZERO SILENT GHOST ACTION GATE"]
         H1["In-Chat Interactive Preview Card (MCP App ui://) + Auto-Filled ERP Form Popup Side-by-Side with Original Scan/Audio"]
         H2{"User Inspects, Edits & Clicks Verify & Save / Confirm Order?"}
-        H3["Atomic Commit to Core API (MariaDB 11.8 + ULID Provenance + Attachment Link)"]
+        H3["Atomic Commit to Core API (MariaDB 11.8 + Hash-Chained ULID Provenance + Attachment Link)"]
         H4["SpeechOnlyGraph Tool-Token Filter -> Sentence-Streamed TTS (Azure ur-PK / Native OS / Kokoro) + Barge-In Cancellation Loop"]
         H1 --> H2
         H2 -- "Approved" --> H3 --> H4
         H2 -- "Cancelled" --> H5["Zero DB Write (Draft Saved Safely in Dexie)"]
     end
-
     START -- "Voice" --> V1
     START -- "Bill/Invoice Image" --> O1
     V4 --> H1

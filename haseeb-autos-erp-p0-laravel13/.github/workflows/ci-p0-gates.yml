@@ -1,4 +1,4 @@
-name: Phase P0 Core Engine Conformance & 3-Engine SQL Matrix
+name: Phase P0.2 Core Engine Conformance, OpenAPI & 3-Engine SQL Matrix
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  static-and-arch-gates:
+  static-arch-and-openapi-gates:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,12 +15,18 @@ jobs:
           php-version: '8.4'
           extensions: mbstring, intl, bcmath, pdo_mysql, pdo_pgsql
       - run: composer install --no-interaction --prefer-dist
-      - name: AM-38 & Portable SQL Migration Lint (Zero standalone ->unique(), Zero SQL ENUM)
+      - name: AM-38 & Portable SQL Migration Lint
         run: php tools/scripts/lint-migrations-unique.php
+      - name: R-3 / M-5 Static Tenant Query Scope Lint
+        run: php tools/scripts/lint-tenant-queries.php
       - name: AM-19 Pest 4 Architecture Boundary Tests
         run: vendor/bin/pest tests/Arch
-      - name: AM-19 Deptrac Module Boundary Verification
+      - name: AM-19 & R-19 Deptrac 15-Module Verification
         run: vendor/bin/deptrac analyse --config-file=deptrac.yaml
+      - name: R-18 OpenAPI 3.1 Contract Export Check
+        run: |
+          mkdir -p contract/openapi
+          php artisan scramble:export --path=contract/openapi/openapi-v1.yaml
 
   three-engine-portability-matrix:
     runs-on: ubuntu-latest
@@ -61,5 +67,5 @@ jobs:
           elif [ "${{ matrix.engine }}" = "mysql84" ]; then
             DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3307 DB_DATABASE=erp_test DB_USERNAME=root DB_PASSWORD=secret vendor/bin/pest
           else
-            DB_CONNECTION=pgsql DB_HOST=127.0.0.1 DB_PORT=5432 DB_DATABASE=erp_test DB_USERNAME=postgres DB_PASSWORD=secret vendor/bin/pest
+            DB_CONNECTION=pgsql DB_PGSQL_SSLMODE=disable DB_HOST=127.0.0.1 DB_PORT=5432 DB_DATABASE=erp_test DB_USERNAME=postgres DB_PASSWORD=secret vendor/bin/pest
           fi
