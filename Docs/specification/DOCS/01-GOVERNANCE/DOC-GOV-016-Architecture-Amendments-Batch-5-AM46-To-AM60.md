@@ -61,3 +61,11 @@ To ensure every new v5.0 capability matches the exact exhaustive depth of the or
 
 ## 4. Non-Destruction Statement
 Nothing from `v3.1-SOT`, `v3.2-SOT`, `v3.2.1-SOT`, `v3.3.5-SOT`, `Stage-5`, or `v4.0–v4.4.0` is deleted, discarded, omitted, or summarized away. The complete original 4 SOT PRDs (`1.12 MB`), Stage-5 Supplements (`05`–`08`), `Architecture-Amendments.md` (`AM-01..AM-45`), and `Audit-Verification-Register.md` remain 100% intact verbatim alongside `DOC-GOV-015`, `DOC-GOV-016` (`AM-46..AM-60`), and Stage-6 Supplements (`09`–`14`).
+
+---
+
+## 5. Batch 5 Addendum (`AM-61` — December 19, 2026)
+
+| AM | Decision / Doc | Problem Addressed | Baseline Sections Amended | Authoritative Artifacts Added | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`AM-61`** | `DOC-GOV-019` | Rigid version-locking wording (`minor pinned`, exact `9.3.1` / `10.11.19` patch pins) causes developer productivity bottlenecks on harmless security/minor updates | `PRD-02 §0.10`, `PRD-03 §0.11`, `PRD-04 §0.6`, `Tech-Stack-Research-Briefs R-11` | `05-Dependency-Grace-Band-And-CI-Gatekeeper-Policy-v5.0.md`, `.github/renovate.json`, `.github/dependabot.yml`, `.github/workflows/auto-merge-grace-band.yml`, `tools/scripts/lint-dependency-grace-bands.php`, `composer audit` CI step | **Ratified** |

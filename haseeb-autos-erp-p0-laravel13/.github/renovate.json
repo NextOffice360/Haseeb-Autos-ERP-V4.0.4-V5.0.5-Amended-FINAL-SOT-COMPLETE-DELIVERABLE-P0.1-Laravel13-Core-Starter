@@ -1,0 +1,90 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Haseeb Autos ERP v5.0.5 (AM-61) \u2014 Smart Grace-Band & Supply-Chain-Safe Auto-Merge Policy",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits"
+  ],
+  "timezone": "Asia/Karachi",
+  "rangeStrategy": "replace",
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 8,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "minimumReleaseAge": "0 days",
+    "labels": [
+      "security",
+      "automerge-grace-band"
+    ],
+    "automerge": true,
+    "automergeType": "pr"
+  },
+  "packageRules": [
+    {
+      "description": "Tier A: Auto-merge non-breaking Minor & Patch updates for stable >=1.0 packages once full CI passes (after 72h supply-chain soak)",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "matchCurrentVersion": "!/^0/",
+      "excludePackagePatterns": [
+        "^@tailwindcss/vite$",
+        "^vite-plugin-pwa$",
+        "^@capacitor/"
+      ],
+      "groupName": "grace-band non-major updates",
+      "labels": [
+        "dependencies",
+        "automerge-grace-band"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    {
+      "description": "Tier A (Pre-1.0 Patches): Allow patch fixes on 0.x packages (e.g. dedoc/scramble 0.13.x)",
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "matchCurrentVersion": "/^0/",
+      "labels": [
+        "dependencies",
+        "automerge-grace-band"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    {
+      "description": "Tier B: Peer-watch minor updates (0.x minors, Vite 8 Rolldown peer plugins, Capacitor 8.x breaking-minor watch) require 1 peer review",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "matchPackagePatterns": [
+        "^dedoc/scramble$",
+        "^@tailwindcss/vite$",
+        "^vite-plugin-pwa$",
+        "^@capacitor/"
+      ],
+      "labels": [
+        "dependencies",
+        "needs-peer-review"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Tier C: Major updates (breaking changes) ALWAYS require manual Architecture review & regression phase",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "labels": [
+        "dependencies",
+        "breaking-major",
+        "needs-arch-review"
+      ],
+      "automerge": false
+    }
+  ]
+}

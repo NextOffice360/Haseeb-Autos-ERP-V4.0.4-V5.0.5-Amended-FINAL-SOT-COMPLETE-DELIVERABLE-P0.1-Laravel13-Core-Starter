@@ -1,0 +1,41 @@
+# Haseeb Autos ERP v5.0.5 (AM-61) — GitHub-Native Dependabot Configuration
+# NOTE: Enable EITHER Renovate (.github/renovate.json, recommended) OR Dependabot in GitHub Settings to avoid duplicate PRs.
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "Asia/Karachi"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "php-composer"
+    groups:
+      composer-grace-band-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+        exclude-patterns:
+          - "dedoc/scramble"
+      composer-major-manual-review:
+        update-types:
+          - "major"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:30"
+      timezone: "Asia/Karachi"
+    labels:
+      - "dependencies"
+      - "ci-actions"
+    groups:
+      actions-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"

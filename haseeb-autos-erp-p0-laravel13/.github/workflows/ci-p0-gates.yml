@@ -1,4 +1,4 @@
-name: Phase P0.2 Core Engine Conformance, OpenAPI & 3-Engine SQL Matrix
+name: Phase P0.2 Core Engine Conformance, Grace-Band & 3-Engine SQL Matrix
 
 on:
   push:
@@ -15,6 +15,10 @@ jobs:
           php-version: '8.4'
           extensions: mbstring, intl, bcmath, pdo_mysql, pdo_pgsql
       - run: composer install --no-interaction --prefer-dist
+      - name: AM-61 Dependency Grace-Band Lint
+        run: php tools/scripts/lint-dependency-grace-bands.php
+      - name: Supply-Chain Security Advisory Audit
+        run: composer audit --no-interaction
       - name: AM-38 & Portable SQL Migration Lint
         run: php tools/scripts/lint-migrations-unique.php
       - name: R-3 / M-5 Static Tenant Query Scope Lint

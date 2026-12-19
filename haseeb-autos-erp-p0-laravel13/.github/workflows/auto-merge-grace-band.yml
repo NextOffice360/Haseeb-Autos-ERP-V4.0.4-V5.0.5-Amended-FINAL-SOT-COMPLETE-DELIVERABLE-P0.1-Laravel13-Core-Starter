@@ -1,0 +1,39 @@
+name: AM-61 Safe Auto-Merge for Grace-Band Dependency PRs
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable-auto-merge-for-safe-bot-prs:
+    name: Enable Squash Auto-Merge for Verified Minor/Patch/Security Bot PRs Only
+    runs-on: ubuntu-latest
+    if: >-
+      (github.actor == 'renovate[bot]' || github.actor == 'dependabot[bot]') &&
+      !contains(github.event.pull_request.labels.*.name, 'breaking-major') &&
+      !contains(github.event.pull_request.labels.*.name, 'needs-arch-review') &&
+      !contains(github.event.pull_request.labels.*.name, 'needs-peer-review') &&
+      (
+        contains(github.event.pull_request.labels.*.name, 'automerge-grace-band') ||
+        github.actor == 'dependabot[bot]'
+      )
+    steps:
+      - name: Verify Dependabot update type is strictly minor or patch
+        if: github.actor == 'dependabot[bot]'
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Enable GitHub Auto-Merge (waits for ALL required CI gates to pass!)
+        if: >-
+          github.actor == 'renovate[bot]' ||
+          (github.actor == 'dependabot[bot]' && steps.metadata.outputs.update-type != 'version-update:semver-major')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"

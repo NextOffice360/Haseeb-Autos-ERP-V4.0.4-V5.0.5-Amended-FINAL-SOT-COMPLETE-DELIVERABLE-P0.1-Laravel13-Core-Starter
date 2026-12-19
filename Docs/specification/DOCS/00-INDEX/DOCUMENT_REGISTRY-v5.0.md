@@ -1,12 +1,13 @@
-# Haseeb Autos ERP — Master Document Registry (`v5.0.4-FINAL-SOT`)
+# Haseeb Autos ERP — Master Document Registry (`v5.0.5-FINAL-SOT`)
 
 | Document ID | Title | Location | Status |
 | :--- | :--- | :--- | :--- |
-| `IDX-003-v5.0.4` | Master Source of Truth Index | `specification/DOCS/00-INDEX/SOURCE_OF_TRUTH_INDEX-v5.0.md` | Active / Ratified |
+| `IDX-003-v5.0.5` | Master Source of Truth Index | `specification/DOCS/00-INDEX/SOURCE_OF_TRUTH_INDEX-v5.0.md` | Active / Ratified |
 | `DOC-GOV-015` | Master Project Folder Hierarchy & Complete Naming Constitution | `specification/DOCS/01-GOVERNANCE/DOC-GOV-015-Master-Project-Hierarchy-And-Naming-Constitution-v5.0.md` | Active / Ratified |
 | `DOC-GOV-016` | Architecture Amendments Batch 5 (`AM-46..AM-60` + `FIX-1..FIX-7`) | `specification/DOCS/01-GOVERNANCE/DOC-GOV-016-Architecture-Amendments-Batch-5-AM46-To-AM60.md` | Active / Ratified |
 | `DOC-GOV-017` | Audit Verification Register Batch 6 (ARENA RND Dec 19 Cross-Check) | `specification/DOCS/09-AUDITS/DOC-GOV-017-Audit-Verification-Register-Batch-6-ARENA-RND.md` | Active / Closed |
 | `DOC-GOV-018` | API, `core-api` & `app/Core/` Folder Naming Map | `specification/DOCS/01-GOVERNANCE/04-API-And-Core-Engine-Folder-Naming-Map.md` | Active |
+| **`DOC-GOV-019`** | **Dependency Grace-Band & Smart CI Gatekeeper Policy (`AM-61`)** | `specification/DOCS/01-GOVERNANCE/05-Dependency-Grace-Band-And-CI-Gatekeeper-Policy-v5.0.md` | **NEW / Ratified `v5.0.5`** |
 | **`DOC-UX-000`** | **Enterprise Design System, Adaptive Shells & Canonical Routing (`DESIGN.md` `v5.0.4`)** | `specification/DOCS/07-UX-UI/DESIGN.md` | **NEW / Ratified `v5.0.4`** |
 | **`DOC-UX-004`** | **Enterprise Design Principles, Typography Floors & Platform Standards (`DESIGN_PRINCIPLES.md` `v5.0.4`)** | `specification/DOCS/07-UX-UI/DESIGN_PRINCIPLES.md` | **NEW / Ratified `v5.0.4`** |
 | **`DOC-UX-DS-01..04`** | **4-Part Enterprise Design System Suite (W3C DTCG Tokens, Component Catalog, Native Mobile PWA & Desktop Adaptive, Stay-In-Place Data-Aware Flows & Motion)** | `specification/DOCS/07-UX-UI/DESIGN-SYSTEM/01..04*.md` | **NEW / Ratified `v5.0.4`** |

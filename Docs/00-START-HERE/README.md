@@ -1,11 +1,10 @@
-# Haseeb Autos ERP — Complete Unified Overwrite Documentation Suite (`v5.0.4-FINAL-SOT`)
+# Haseeb Autos ERP — Complete Unified Overwrite Documentation Suite (`v5.0.5-FINAL-SOT`)
 
-**Release Date:** December 19, 2026 · **Status:** ALL 37 DECISIONS RATIFIED · RE-AUDIT VERIFIED · ENTERPRISE DESIGN SYSTEM `v5.0.4` COMPLETE  
+**Release Date:** December 19, 2026 · **Status:** ALL 37 DECISIONS RATIFIED · RE-AUDIT VERIFIED · ENTERPRISE DESIGN SYSTEM `v5.0.4` + SMART GRACE-BAND CI (`AM-61`) COMPLETE  
 **Canonical Domain:** `https://haseebautos.com`  
 
-* **What's New in `v5.0.4` (Enterprise Design System + W3C DTCG Tokens + Re-Audit Polish):**
-  - **Complete Polished Design System Suite (`specification/DOCS/07-UX-UI/`):** `DESIGN.md`, `DESIGN_PRINCIPLES.md`, and `DESIGN-SYSTEM/01..04` — closing all 9 legacy Design System contradictions and strictly aligned with **W3C DTCG `2025.10`**, **Google Material Design 3 Adaptive Layouts**, **Apple iOS HIG**, **Android Predictive Back & Edge-to-Edge**, **W3C WCAG 2.2 AA**, **Tailwind CSS v4**, **TanStack Table v9**, and **Motion `LazyMotion`**.
-  - **Anti-Shrunk-Desktop Native Mobile PWA + Polished Desktop Multi-Window Spec:** 3-detent spring `SwipeableBottomSheet`, `44pt`/`48dp` targets, `env(safe-area-inset-*)`, `100dvh` keyboard safety, gesture conflict guards, Mobile Record Cards, Stay-on-Landed-Screen 4-level progressive disclosure, Data-Aware Conditional UI/UX, and Activity-Aware subtle motion.
-  - **Runnable Screen-Free Token Package (`DESIGN-TOKENS/`):** `tokens.dtcg.json`, `tokens.css` (Tailwind v4 `@theme inline` + legacy alias bridge), `tokens.ts`, `contrast-verify.mjs`, and **12 WCAG 2.2 AA Verified Skins (`skins/*.json` — 288/288 contrast pairs passed!)**.
-  - **P0.2 Re-Audit `R-21` Closed:** Added `php artisan erp:api-clients:prune-revoked --days=90` + Pest test in `../haseeb-autos-erp-p0-laravel13/`.
-* **Preserved Safe & Untouched on Overwrite:** Your 6 large verbatim Drive baseline files (`01..04` 1.12 MB + `Architecture-Amendments.md` 95 KB + `Audit-Verification-Register.md` 45 KB) stay 100% untouched. *(For brand-new empty folders, run `../merge-drive-baselines.ps1`.)*
+* **What's New in `v5.0.5` (`AM-61` Smart Dependency Grace-Band & CI Gatekeeper Policy):**
+  - **`DOC-GOV-019` (`specification/DOCS/01-GOVERNANCE/05-Dependency-Grace-Band-And-CI-Gatekeeper-Policy-v5.0.md`):** Replaces rigid exact-pinning bureaucracy with SemVer Caret Grace Bands (`^X.Y.Z` for stable `>=1.0`, `^0.Y` for `0.x`), committed deterministic lockfiles, 72-hour supply-chain soak (`0 days` for CVEs), range-based runtime/DB parity, and 3-tier automated CI decisions (Auto-Merge Patch/Minor/Security on green CI; Manual Architecture Gate on Major upgrades).
+  - **Production CI Automation (`../haseeb-autos-erp-p0-laravel13/`):** Added `.github/renovate.json`, `.github/dependabot.yml`, `.github/workflows/auto-merge-grace-band.yml`, `tools/scripts/lint-dependency-grace-bands.php` (`composer lint:deps`), and `composer audit` inside `ci-p0-gates.yml`.
+* **Included from `v5.0.4`:** Complete Enterprise Design System (`DESIGN.md`, `DESIGN_PRINCIPLES.md`, `DESIGN-SYSTEM/01..04`), Runnable W3C DTCG `2025.10` `DESIGN-TOKENS/` (12 WCAG 2.2 AA verified skins — 288/288 pairs), and Re-Audit `R-21` `erp:api-clients:prune-revoked`.
+* **Preserved Safe & Untouched on Overwrite:** Your 6 large verbatim Drive baseline files (`01..04` 1.12 MB + `Architecture-Amendments.md` 95 KB + `Audit-Verification-Register.md` 45 KB) stay 100% untouched.

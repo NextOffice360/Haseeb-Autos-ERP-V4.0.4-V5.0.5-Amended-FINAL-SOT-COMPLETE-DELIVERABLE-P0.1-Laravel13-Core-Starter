@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "haseebautos/erp-core-api",
     "type": "project",
-    "description": "Haseeb Autos ERP v5.0-FINAL-SOT — Phase P0.2 Audit-Hardened Laravel 13.x Modular Monolith Core Engine",
+    "description": "Haseeb Autos ERP v5.0-FINAL-SOT \u2014 Phase P0.2 Audit-Hardened Laravel 13.x Modular Monolith Core Engine",
     "license": "proprietary",
     "require": {
         "php": "^8.4",
@@ -48,11 +48,14 @@
         "lint:deptrac": "vendor/bin/deptrac analyse --config-file=deptrac.yaml",
         "openapi:export": "php artisan scramble:export --path=contract/openapi/openapi-v1.yaml",
         "ci:all": [
+            "@lint:deps",
             "@lint:migrations",
             "@lint:tenant-queries",
             "@test:arch",
             "@test"
-        ]
+        ],
+        "lint:deps": "php tools/scripts/lint-dependency-grace-bands.php",
+        "security:audit": "composer audit"
     },
     "minimum-stability": "stable",
     "prefer-stable": true
