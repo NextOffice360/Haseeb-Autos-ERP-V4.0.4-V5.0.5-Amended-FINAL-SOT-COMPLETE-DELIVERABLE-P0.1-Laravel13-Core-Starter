@@ -1,0 +1,25 @@
+%% Plugin Security Law - Sandbox Runtime
+%% Source document: /07-PLUGINS/Plugin-SDK.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-PLUGIN.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    mkt(Marketplace / local plugin zip)
+    man(10-field manifest - declared permissions)
+    scan[Static scan + sandboxed test run]
+    vet{Verified}
+    san[Sandbox runtime - no direct DB]
+    perm(Permission contract - R / W / X scopes)
+    slot(UI slot injection - predefined slots only)
+    view[(Read-only DB view for unverified plugins)]
+    bus[(Event bus subscription)]
+    hist[Historical transaction protection - uninstall never deletes]
+    mkt --> man
+    man --> scan
+    scan --> vet
+    vet -- "approved" --> san
+    vet -- "rejected: feedback" --> mkt
+    san --> perm
+    san --> slot
+    san --> view
+    san --> bus
+    san -- "lifecycle rule" --> hist

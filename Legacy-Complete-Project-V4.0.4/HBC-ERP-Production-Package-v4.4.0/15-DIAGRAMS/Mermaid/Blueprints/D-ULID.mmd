@@ -1,0 +1,27 @@
+%% ULID Correlation - Global Transaction Tracing
+%% Source document: /04-ARCHITECTURE/Master-SAD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-ULID.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph LR;
+    gw[Gateway - mint one ULID per request]
+    hdr[X-Request-Id header propagation]
+    m1(Identity)
+    m6(Sales)
+    m4(Inventory)
+    m9(Finance)
+    m5(Purchasing)
+    log[(Structured log rows - sorted by ULID timestamp)]
+    trk[Single-screen transaction trace - demand to dispatch]
+    saga[(Saga state rows for multi-step flows)]
+    gw --> hdr
+    hdr --> m1
+    hdr --> m6
+    hdr --> m4
+    hdr --> m9
+    hdr --> m5
+    m6 --> log
+    m4 --> log
+    m9 --> log
+    m5 --> log
+    log -- "filter by one ULID" --> trk
+    m6 -- "step 7 failed show owner" --> saga

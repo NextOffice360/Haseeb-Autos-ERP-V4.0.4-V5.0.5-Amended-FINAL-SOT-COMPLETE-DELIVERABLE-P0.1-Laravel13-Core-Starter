@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 2328" width="570" height="2328" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<title>Modular Monolith - 15 Domain Modules</title>
+<desc>Source: /04-ARCHITECTURE/Master-SAD.md</desc>
+<rect width="570" height="2328" fill="#ffffff"/>
+<rect x="6" y="-10.0" width="258" height="105.0" fill="none" stroke="#999999" stroke-dasharray="6 4" rx="6"/>
+<text x="16" y="6.0" font-size="12" font-weight="bold" fill="#555">Edge</text>
+<rect x="6" y="138.5" width="258" height="2184.0" fill="none" stroke="#999999" stroke-dasharray="6 4" rx="6"/>
+<text x="16" y="154.5" font-size="12" font-weight="bold" fill="#555">Single Deployable - app/Modules/*</text>
+<rect x="306" y="2168.5" width="258" height="122.0" fill="none" stroke="#999999" stroke-dasharray="6 4" rx="6"/>
+<text x="316" y="2184.5" font-size="12" font-weight="bold" fill="#555">Same-Transaction Outbox</text>
+<line x1="135" y1="81" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="230" x2="435" y2="2050" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="222" y="1131" width="127" height="14" fill="#ffffff" opacity="0.85"/>
+<text x="285" y="1142" font-size="10" fill="#444" text-anchor="middle">published interface only</text>
+<line x1="135" y1="378" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="526" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="675" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="824" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="972" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="1120" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="1269" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="1418" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="1566" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="1715" x2="435" y2="2050" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="1863" x2="320" y2="2089" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="250" y1="1981" x2="320" y2="2089" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="250" y1="2130" x2="320" y2="2089" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="2248" x2="320" y2="2089" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="972" x2="435" y2="2198" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="245" y="1576" width="80" height="14" fill="#ffffff" opacity="0.85"/>
+<text x="285" y="1587" font-size="10" fill="#444" text-anchor="middle">domain events</text>
+<line x1="135" y1="824" x2="435" y2="2198" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="675" x2="435" y2="2198" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="1418" x2="435" y2="2198" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="20" y="20.0" width="230" height="61" rx="2" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+<text x="135" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">Caddy TLS + WAF</text>
+<rect x="320" y="2050.0" width="230" height="78" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="435" y="2081" font-size="11" fill="#1a1a1a" text-anchor="middle">Laravel 13 modular</text>
+<text x="435" y="2098" font-size="11" fill="#1a1a1a" text-anchor="middle">monolith</text>
+<rect x="20" y="168.5" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="199" font-size="11" fill="#1a1a1a" text-anchor="middle">Identity</text>
+<rect x="20" y="317.0" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="348" font-size="11" fill="#1a1a1a" text-anchor="middle">Catalogue</text>
+<rect x="20" y="465.50000000000006" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="496" font-size="11" fill="#1a1a1a" text-anchor="middle">Pricing</text>
+<rect x="20" y="614.0" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="644" font-size="11" fill="#1a1a1a" text-anchor="middle">Inventory</text>
+<rect x="20" y="762.5000000000001" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="793" font-size="11" fill="#1a1a1a" text-anchor="middle">Purchasing</text>
+<rect x="20" y="911.0000000000001" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="942" font-size="11" fill="#1a1a1a" text-anchor="middle">Sales</text>
+<rect x="20" y="1059.5" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="1090" font-size="11" fill="#1a1a1a" text-anchor="middle">Customers</text>
+<rect x="20" y="1208.0" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="1238" font-size="11" fill="#1a1a1a" text-anchor="middle">Field</text>
+<rect x="20" y="1356.5" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="1387" font-size="11" fill="#1a1a1a" text-anchor="middle">Finance</text>
+<rect x="20" y="1505.0000000000002" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="1536" font-size="11" fill="#1a1a1a" text-anchor="middle">Growth</text>
+<rect x="20" y="1653.5000000000002" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="1684" font-size="11" fill="#1a1a1a" text-anchor="middle">Messaging</text>
+<rect x="20" y="1802.0000000000002" width="230" height="61" rx="10" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.4"/>
+<text x="135" y="1833" font-size="11" fill="#1a1a1a" text-anchor="middle">AI</text>
+<rect x="20" y="1950.5000000000002" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="1981" font-size="11" fill="#1a1a1a" text-anchor="middle">Platform</text>
+<rect x="20" y="2099.0" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="2130" font-size="11" fill="#1a1a1a" text-anchor="middle">Integrations</text>
+<rect x="20" y="2247.5" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="2278" font-size="11" fill="#1a1a1a" text-anchor="middle">Vendor</text>
+<path d="M320,2210.5 a115.0,12 0 0,1 230,0 v54 a115.0,12 0 0,1 -230,0 z" fill="#FFE6CC" stroke="#D79B00"/>
+<text x="435" y="2230" font-size="11" fill="#1a1a1a" text-anchor="middle">Outbox + event rows (same</text>
+<text x="435" y="2246" font-size="11" fill="#1a1a1a" text-anchor="middle">TX)</text>
+</svg>

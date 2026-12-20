@@ -1,0 +1,9 @@
+{
+  "name": "@haseeb-erp/theme-hbc-bazaar",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "description": "Bazaar Marigold & Peacock wholesale theme package."
+}

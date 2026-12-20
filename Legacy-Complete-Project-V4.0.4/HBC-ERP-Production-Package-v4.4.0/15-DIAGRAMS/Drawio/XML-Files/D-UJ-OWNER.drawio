@@ -1,0 +1,20 @@
+<mxfile host="app.diagrams.net" version="24.7.5">
+  <diagram id="D-UJ-OWNER" name="Owner Oversight Journey">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sec_Morning" value="Morning" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D6B656;verticalAlign=top;fontStyle=1;whiteSpace=wrap" vertex="1" parent="1"><mxGeometry x="40" y="40" width="240" height="168" as="geometry" /></mxCell>
+        <mxCell id="tk_Morning_0" value="KPI dashboard review (SCR-DASH)&lt;br&gt;&lt;i&gt;score 5 - Owner&lt;/i&gt;" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;fontSize=10" vertex="1" parent="1"><mxGeometry x="56" y="84" width="208" height="44" as="geometry" /></mxCell>
+        <mxCell id="tk_Morning_1" value="Approval queue triage&lt;br&gt;&lt;i&gt;score 4 - Owner&lt;/i&gt;" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;fontSize=10" vertex="1" parent="1"><mxGeometry x="56" y="138" width="208" height="44" as="geometry" /></mxCell>
+        <mxCell id="sec_Exceptions" value="Exceptions" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D6B656;verticalAlign=top;fontStyle=1;whiteSpace=wrap" vertex="1" parent="1"><mxGeometry x="320" y="40" width="240" height="222" as="geometry" /></mxCell>
+        <mxCell id="tk_Exceptions_0" value="Resolve quarantined sync disputes&lt;br&gt;&lt;i&gt;score 3 - Owner&lt;/i&gt;" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;fontSize=10" vertex="1" parent="1"><mxGeometry x="336" y="84" width="208" height="44" as="geometry" /></mxCell>
+        <mxCell id="tk_Exceptions_1" value="Review break-glass red flags&lt;br&gt;&lt;i&gt;score 3 - Owner&lt;/i&gt;" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;fontSize=10" vertex="1" parent="1"><mxGeometry x="336" y="138" width="208" height="44" as="geometry" /></mxCell>
+        <mxCell id="tk_Exceptions_2" value="Drill into ULID transaction trace&lt;br&gt;&lt;i&gt;score 4 - Owner&lt;/i&gt;" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;fontSize=10" vertex="1" parent="1"><mxGeometry x="336" y="192" width="208" height="44" as="geometry" /></mxCell>
+        <mxCell id="sec_Evening" value="Evening" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D6B656;verticalAlign=top;fontStyle=1;whiteSpace=wrap" vertex="1" parent="1"><mxGeometry x="600" y="40" width="240" height="168" as="geometry" /></mxCell>
+        <mxCell id="tk_Evening_0" value="Scheduled report review&lt;br&gt;&lt;i&gt;score 4 - Owner&lt;/i&gt;" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;fontSize=10" vertex="1" parent="1"><mxGeometry x="616" y="84" width="208" height="44" as="geometry" /></mxCell>
+        <mxCell id="tk_Evening_1" value="Tenant / branch health check&lt;br&gt;&lt;i&gt;score 4 - Owner&lt;/i&gt;" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;fontSize=10" vertex="1" parent="1"><mxGeometry x="616" y="138" width="208" height="44" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

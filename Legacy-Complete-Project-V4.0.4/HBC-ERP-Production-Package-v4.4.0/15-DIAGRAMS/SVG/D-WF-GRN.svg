@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 1318" width="560" height="1318" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<title>8-Stage Physical Receiving + GRN</title>
+<desc>Source: /02-PRODUCT/Master-PRD.md</desc>
+<rect width="560" height="1318" fill="#ffffff"/>
+<line x1="135" y1="98" x2="165" y2="209" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="165" y1="209" x2="280" y2="320" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="165" y1="359" x2="280" y2="470" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="165" y1="509" x2="280" y2="620" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="165" y1="659" x2="280" y2="770" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="165" y1="818" x2="280" y2="920" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="165" y1="959" x2="280" y2="1070" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="165" y1="1118" x2="135" y2="1220" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="280" y1="1165" x2="310" y2="1259" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="256" y="1203" width="78" height="14" fill="#ffffff" opacity="0.85"/>
+<text x="295" y="1214" font-size="10" fill="#444" text-anchor="middle">short received</text>
+<line x1="425" y1="81" x2="280" y2="1070" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="267" y="566" width="172" height="14" fill="#ffffff" opacity="0.85"/>
+<text x="352" y="578" font-size="10" fill="#444" text-anchor="middle">server silently replays stages 1-6</text>
+<rect x="20" y="20" width="230" height="78" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="135" y="51" font-size="11" fill="#1a1a1a" text-anchor="middle">PO #PO-* released for</text>
+<text x="135" y="68" font-size="11" fill="#1a1a1a" text-anchor="middle">receipt</text>
+<rect x="165" y="170" width="230" height="78" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="280" y="201" font-size="11" fill="#1a1a1a" text-anchor="middle">1 Gate entry #GE-* - gate</text>
+<text x="280" y="218" font-size="11" fill="#1a1a1a" text-anchor="middle">staff + vendor papers</text>
+<rect x="165" y="320" width="230" height="78" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="280" y="351" font-size="11" fill="#1a1a1a" text-anchor="middle">2 Receiving bay - physical</text>
+<text x="280" y="368" font-size="11" fill="#1a1a1a" text-anchor="middle">staging</text>
+<rect x="165" y="470" width="230" height="78" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="280" y="501" font-size="11" fill="#1a1a1a" text-anchor="middle">3 PO matching - lines vs</text>
+<text x="280" y="518" font-size="11" fill="#1a1a1a" text-anchor="middle">ordered</text>
+<rect x="165" y="620" width="230" height="78" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="280" y="651" font-size="11" fill="#1a1a1a" text-anchor="middle">4 Physical counting -</text>
+<text x="280" y="668" font-size="11" fill="#1a1a1a" text-anchor="middle">units scanned</text>
+<rect x="165" y="770" width="230" height="95" rx="10" fill="#F8CECC" stroke="#B85450" stroke-width="1.4"/>
+<text x="280" y="802" font-size="11" fill="#1a1a1a" text-anchor="middle">5 Discrepancy recording -</text>
+<text x="280" y="818" font-size="11" fill="#1a1a1a" text-anchor="middle">damaged to</text>
+<text x="280" y="836" font-size="11" fill="#1a1a1a" text-anchor="middle">QUARANTINE_DAMAGED</text>
+<rect x="165" y="920" width="230" height="78" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="280" y="951" font-size="11" fill="#1a1a1a" text-anchor="middle">6 GRN draft #GRN-* -</text>
+<text x="280" y="968" font-size="11" fill="#1a1a1a" text-anchor="middle">receiving officer</text>
+<rect x="165" y="1070" width="230" height="95" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="280" y="1102" font-size="11" fill="#1a1a1a" text-anchor="middle">7 Supervisor approval +</text>
+<text x="280" y="1118" font-size="11" fill="#1a1a1a" text-anchor="middle">posting - inventory</text>
+<text x="280" y="1136" font-size="11" fill="#1a1a1a" text-anchor="middle">credited</text>
+<rect x="20" y="1220" width="230" height="78" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="1251" font-size="11" fill="#1a1a1a" text-anchor="middle">8 Bin putaway - location</text>
+<text x="135" y="1268" font-size="11" fill="#1a1a1a" text-anchor="middle">assigned</text>
+<rect x="310" y="1220" width="230" height="78" rx="10" fill="#F8CECC" stroke="#B85450" stroke-width="1.4"/>
+<text x="425" y="1251" font-size="11" fill="#1a1a1a" text-anchor="middle">PARTIAL_GRN - PO stays</text>
+<text x="425" y="1268" font-size="11" fill="#1a1a1a" text-anchor="middle">open for shortfall</text>
+<rect x="310" y="20" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="425" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">Quick receive - one click</text>
+</svg>

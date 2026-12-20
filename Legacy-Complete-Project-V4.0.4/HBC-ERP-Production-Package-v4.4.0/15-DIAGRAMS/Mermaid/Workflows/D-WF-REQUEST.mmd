@@ -1,0 +1,34 @@
+%% Canonical Request Lifecycle (every write)
+%% Source document: /06-API/Master-API-Specification.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-WF-REQUEST.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    req(Request)
+    tls[TLS termination + WAF]
+    authn[Authenticate - Sanctum cookie / device token]
+    ten[Resolve tenant, branch, warehouse scope]
+    ent[Entitlement + quota check]
+    authz[Policy check + field-level permission]
+    val[Validate - schema, then domain rules]
+    idem{Idempotency key seen}
+    replay[Return stored response]
+    tx[Begin transaction]
+    dom[Domain service - pricing, stock, posting]
+    evt[Write domain change + event row]
+    out[Enqueue outbox - webhooks, notifications, search]
+    com[Commit]
+    resp[Response envelope + trace id]
+    req --> tls
+    tls --> authn
+    authn --> ten
+    ten --> ent
+    ent --> authz
+    authz --> val
+    val --> idem
+    idem -- "yes" --> replay
+    idem -- "no" --> tx
+    tx --> dom
+    dom --> evt
+    evt --> out
+    out --> com
+    com --> resp

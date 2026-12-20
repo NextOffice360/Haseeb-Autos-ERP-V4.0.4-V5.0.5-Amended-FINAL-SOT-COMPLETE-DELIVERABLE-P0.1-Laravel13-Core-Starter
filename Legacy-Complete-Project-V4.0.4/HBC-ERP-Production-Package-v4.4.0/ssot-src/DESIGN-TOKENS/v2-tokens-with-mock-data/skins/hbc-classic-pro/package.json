@@ -1,0 +1,9 @@
+{
+  "name": "@haseeb-erp/theme-hbc-classic-pro",
+  "version": "1.8.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "description": "Classic Pro Slate & Indigo enterprise theme package per Frontend PRD 0.8."
+}

@@ -1,0 +1,30 @@
+%% Van Stock Custody - Issue to EOD Settlement
+%% Source document: /02-PRODUCT/Master-PRD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-WF-VAN.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    plan(1 Route planning)
+    srq(2 Stock requisition #SRQ-*)
+    resv(3 Stock reservation)
+    pick(4 Picking + packing)
+    siv(5 Stock issue voucher #SIV-*)
+    gp(6 Delivery challan + gate pass #GP-*)
+    hand(7 Salesman loading + handover sign-off)
+    van(8 Van inventory updated - custody MAIN_WAREHOUSE to VAN_ROUTE_STOCK)
+    sell(Route sales + collections (offline capable))
+    ret(Customer returns + unsold returns intake)
+    eod{EOD settlement - Expected Issued - Sold + Returns - Damaged}
+    flag(Variance flagged - supervisor sign-off, never silent)
+    plan --> srq
+    srq --> resv
+    resv --> pick
+    pick --> siv
+    siv --> gp
+    gp --> hand
+    hand --> van
+    van --> sell
+    sell --> ret
+    sell --> eod
+    ret --> eod
+    eod -- "variance" --> flag
+    eod -- "clean - custody closes" --> van

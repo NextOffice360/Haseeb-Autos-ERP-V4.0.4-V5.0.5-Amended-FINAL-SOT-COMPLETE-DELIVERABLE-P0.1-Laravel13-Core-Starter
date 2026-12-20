@@ -1,0 +1,1583 @@
+HASEEB AUTOS ERP ECOSYSTEM — COMPLETE IMPLEMENTATION-READY SPECIFICATION PACKAGE (v3.3.5-SOT UNIFIED)
+Scope & Environment Transparency Notice:
+All canonical NotebookLM specifications, reverse-engineering dossiers (Candela RMS [542 tables + 10 REA docs], InstaMsgs DeepAudit [10 docs], myPOS.pk / RetailPro [Phases A–E], MintPOS v1.0.0 [42 tables + 30 triggers], POS Pro v6.1 [5 docs], Bagisto v2.5, zCode Conformance Audits [112 requirements], and Haseeb Autos ERP v3.3.5-SOT PRDs 01–04 + ADRs 001–019), together with live public web verification of [instamsgs.com/guide](https://instamsgs.com/guide), mypos.pk, and mypos.pk/blogs, are preserved 100% intact and expanded into this 8-artifact engineering package. Direct binary inspection of local Windows paths (D:\RetailPro-lite\RetailPro.exe, C:\Program Files (x86)\myPOS\RetailPro) and execution of local MCP servers (REA MCP, Archify MCP, Browser MCP, Filesystem MCP, OCR MCP, Desktop Automation MCP, Network Analysis MCP) are not available in this cloud runtime; all findings from those local targets are grounded in the previously extracted reverse-engineering artifacts stored in the canonical notebooks.
+
+ARTIFACT 01: EXECUTIVE SUMMARY
+1.1 Strategic Vision & Platform Identity
+Haseeb Autos ERP (Hbc-ERP-ENT-V3.3.5-SOT) is a Technology-Independent, Database-Agnostic, Framework-Independent, Device-Adaptive, Offline-First, Multi-Tenant Modular Monolith ERP Operating System engineered first for high-velocity Pakistani automotive parts retail, wholesale, warehouse distribution, field van sales, and omnichannel e-commerce, while cleanly isolating vertical and regional rules into installable Industry Packs and Country Packs so the Core Engine remains universally reusable across retail and enterprise verticals.
+
+The platform resolves three chronic industry failures:
+
+Fragmented Legacy Desktop ERPs (Candela RMS, myPOS RetailPro, MintPOS): Rigid WinForms/MDI screens, zero foreign keys (e.g., only 26 FKs across 542 Candela tables), SQL Server 2008 CLR/stored-procedure coupling, plaintext DB credentials, and screen-hopping workflows.
+
+Bloatware Monoliths & Heavy Microservices (Bagisto full-EAV, InstaMsgs Kong/Keycloak/ClickHouse stack): Unsuitable for low-spec local shop hardware and shared/VPS Pakistani hosting, causing sync drift and operational overhead.
+
+Disconnected Workflows & Staff Friction: Ten-click screen-hopping between Customer Demand, Purchase Order, GRN, Warehouse Picking, POS Billing, and Khata Reconciliation—replaced by a Zero-Context-Loss Connected Workspace (-HBC-Core-OS) with 200ms slide-over drawers, 10-window contextual panels, continuous bulk camera scanning, and embedded inline AI across 17 touchpoints.
+
+1.2 Canonical Source-of-Truth Consolidation Matrix
+Every discovered capability from all 7 benchmarked systems and internal audits is preserved, reconciled, and classified below without deletion:
+
+Canonical Source	Verified Capabilities Preserved & Expanded	Anti-Patterns Explicitly Banned
+Haseeb Autos ERP v3.3.5-SOT (AiStudio + Arena)	15-module Laravel 13.x + MariaDB 10.11.19 Modular Monolith; 195 screens (103 families); 362 features (42 families); 184 core + 12 v3.3.5 additive requirements; 10-Scope Owner Power Panel (GLOBAL..RECORD); 4 Structural Themes × 8 Flagship Skins (17 total); 4-Mode Trilingual (EN, UR RTL, EN+UR, Roman Urdu) + <bdi dir="ltr"> + tabular-nums; 8-tab multi-cart POS; 423-SKU + 445-barcode real dataset; 15-document lineage (#CD → #GP); 5 logical stock locations; 4 isolated order categories (#CD, #PO, #SO, #MP); 10-channel Marketplace Reverse Pricing; 12-output AI Design Studios; 15-Agent AI Ecosystem; 3-Tier Hybrid OCR; 3-Mode Contextual Messenger.	Double-defined requirement IDs; 11.5px legacy typography floor (upgraded to ≥16px mobile / ≥14px desktop); client-side-only RBAC; mock-coupled UI components.
+Candela RMS (542 Tables, SQL & 10 REA Docs)	Granular TblSecurityUser flags (isCostUser, AllowPOSDiscountEditing, AllowPOSPriceEditing, Po_Approval_Limit, data_view_days_limit, line-item scoping); counter anti-theft (pos_deleted_line_logs, mid-shift cash drops/skimming, override_user_id + client_ip); PKR denomination blind cash closing (5, 10, 20, 50, 100, 500, 1000, 5000, other); product guardrails (not_for_discount, allow_price_change, allow_below_cost, blocked_for_sale, blocked_for_po); happy hours, quantity slabs, periodic member purchase/qty abuse caps, earn-points-on-sale toggle; salesperson tiered commission slabs; landed cost (Freight, Loading, Other), supplier free schemes, sub-supplier rollup, PO budget limits, in-transit stock, supplier WHT %; 4-level COA with BS/P&L Note IDs; Bank Recon (LedgerBalance + UnPresented - UnCredited); GMROI; Dual-Printer config (80mm Thermal + A4/Challan); Customer stock holds & missed sales.	Zero FKs on Sales/GL (26 FKs across 542 tables); hardcoded ALTER VIEW reports mutating schema per run; SQL Server 2008 .NET CLR DLLs (CreateFile, FTPFunc, sp_OACreate); cursor-based pricing (ufnGetDiscountedPrice); 15+ tblDataLog* SQL-replay sync tables; 30 hardcoded Attribute1ID..30ID columns; Restaurant/Tourism/Pharmacy bloat.
+myPOS.pk / RetailPro (Web Research + Phases A–E)	Multi-authority Pakistan tax adapters (FBR Digital Invoicing & POS, PRA, KPRA, SRB) + PCT/HSN codes + 9-step real-time fiscal clearing with offline fiscal queue & verifiable QR (Tax Asaan App); Compliance & Expiry Alerts (PDC cheques, product expiry, business CR/licenses, staff ID/driving licenses); Hold Bill Removal & Line Item Removal alerts; Customer Pole Display; Weigh Scale barcode parsing; Multi-company/Multi-location consolidated HQ dashboards; 30+ vertical add-on packaging model.	WinForms/DevExpress desktop lock-in; plaintext sa/12345678 DB passwords; default admin/admin credentials; unsigned binaries.
+InstaMsgs (Guide + DeepAudit 10 Docs)	Official Meta WhatsApp Cloud API & Instagram Messaging API integrations; "Ask Your Data" AI query quota tracking; declarative plugin.json manifest & UI slots; Visual Automation Canvas & stateful run engine; RAG confidence scoring + 5 escalation triggers + source citations; WhatsApp Templates approval workflow; Broadcast campaigns with opt-in consent & 24-hour window enforcement; HMAC-SHA256 webhooks with exponential backoff & DLQ; scoped API tokens; strict Internal vs. Public chat lane isolation.	Heavy microservices stack (Kong + Keycloak + ClickHouse + Go + Node + PostgreSQL) incompatible with low-spec shop/VPS hosting.
+MintPOS v1.0.0 (42 Tables, 30 Triggers)	Multi-authority Pakistan + GCC tax readiness (FBR, PRA, KPRA, SRB, UAE FTA); differential Cash vs. Card tax rates (tax_percentage_cash / tax_percentage_card); drawer_log (no-sale drawer opens), cash_drops, voided_items, reprint_log_json; purchase_items.bonus_qty ("12+1 free"); party auto-discount & tax exemption; RFID staff login (rfid_uid); weigh-scale PLU/tare (is_weighted, tare_weight); update_modified_column() sync watermark loop guard.	Plaintext mintpos123 DB credentials; floating-point money columns; missing FKs; Windows-only PowerShell print workers; is_fake_tax_tx tax-evasion flags.
+POS Pro v6.1 (Laravel SaaS 5 Docs)	Clean Laravel SaaS Control Plane (Business -> Plan -> PlanSubscribe -> BranchScope); custom domain/subdomain plan limits; affiliate & withdrawal system; manual + local payment gateways; Rack/Shelf/Warehouse hierarchy; rounding & change math; optional Modular HRM (Attendance, Leave, Payroll).	Client-side-only permission & subscription expiry checks; nulled license code; hardcoded API URLs; zero automated test suite.
+Bagisto v2.5 (Selective Commerce Patterns)	Modular Laravel package layout; hybrid 3-tier catalog (relational core + indexed product_vehicle_fitments + schema-validated custom_attributes_json); stateless guest-to-auth cart (X-Cart-Token + atomic /store/cart/merge) + deterministic collectTotals() pipeline; concurrency-safe JSON condition-tree promotions (SELECT ... FOR UPDATE + idempotency_key); event-driven cache invalidation; tenant XML sitemaps; Medusa v2 compensating-step workflow reference.	Full EAV + product_flat sync drift; prettus/l5-repository; konekt/concord; Blade/Vue coupled storefront; cloud-only MagicAI.
+1.3 Official Pakistan-First Terminology Standard (D-96)
+Cryptic internal role codes (OW, MG, CA, AC, WH, SP, DRV, SUP, CUS) are database/code keys only and are strictly prohibited in UI labels, tooltips, exports, prints, and notifications. All terms resolve via the tenant-editable terminology dictionary (SCR-CONFIG-TERMS) across English, Urdu Nastaliq RTL, English+Urdu, and Roman Urdu:
+
+Code Key	Approved UI Label (EN)	Urdu / Roman Urdu Default	Micro-Tooltip Clarification
+OW	Owner	مالک / Malik	Full business control, configuration, and approvals
+MG	Manager	مینیجر / Manager	Runs branch operations, approvals, and staff
+CA	Cashier / Salesman	کیشیئر / سیلز مین	Counter billing, returns, and cash register
+AC	Accountant	اکاؤنٹنٹ / Accountant	Ledgers, Khata, expenses, tax, and reconciliation
+SP	Field Salesman	فیلڈ سیلز مین	Van sales, shop visits, and field collections
+WH	Warehouse / Storekeeper	گودام / اسٹور کیپر	Receiving, rack put-away, picking, and stock counts
+DRV	Delivery Driver	ڈلیوری ڈرائیور	Route stops, delivery proof (POD), and COD handover
+SUP	Support Agent	سپورٹ ایجنٹ	Customer queries, tickets, and live chat
+VENDOR	Supplier / Marketplace Vendor	سپلائر / وینڈر	Parts supplier or marketplace selling partner
+CUS	Wholesale Customer / Dealer	ہول سیل گاہک / ڈیلر	Regular shopkeeper, mechanic, or dealer on trade rates
+MECH	Referral Agent / Mechanic	ریفرل ایجنٹ / مکینک	Registered mechanic earning referral commission via QR card
+GRN	GRN (Goods Receipt Note)	جی آر این (مال وصولی)	Confirms physical stock received against a PO
+RMA	Return & Inspection	واپسی اور معائنہ	Inspect, grade, and restock/refund/claim returned parts
+MASK	Hidden Sensitive Fields	خفیہ مالی کالم	Hides Cost, Margin, and Supplier Bank from unauthorized staff
+RBAC	RBAC / Staff Permissions	عملے کے اختیارات	Controls screens, actions, and hidden fields per role
+SLA	SLA (Response Time)	جوابی وقت (SLA)	Target reply/resolution time before escalation
+MKT	FBA / FBM / FBD	FBA / FBM / FBD	Fulfilled by Amazon / Merchant / Fulfilled by Daraz
+WMS_FLOW	Receive & Store → Pick & Collect → Verify, Pack & Label → Dispatch & Ship	وصولی → چنائی → پیکنگ → ترسیل	Simplified 4-stage warehouse execution terminology
+1.4 Constitutional Architectural Rules
+Zero-Code Configuration, Not Zero-Code Software Engineering: Owners configure supported DB connections/switching, modules, workflows, custom fields, layouts, roles, and AI policies via versioned GUI metadata (Draft -> Preview -> Validate -> Publish -> Rollback)—never editing source code or executing arbitrary PHP/JS.
+
+Mandatory Strict Shop / Branch / Shift Gate (D-105 / D-120): Both UI (SCR-SHOP-GATE) and Backend Middleware (EnsureShopSessionOpen, returning HTTP 423 Locked / 403 SHOP_SESSION_CLOSED) block all operational and financial writes (POS sales, returns, cash payouts, Khata cash collections, dispatch/invoicing, stock movements) until the branch session and shift are officially OPEN.
+
+One Unified Inventory Engine & One Unified Accounting Engine: Zero parallel stock balances or customer ledgers for Field Vans, E-Commerce, or Marketplaces; every movement writes to the append-only stock_movements ledger and double-entry journal_entries.
+
+Day-1 Tenant Isolation (business_id) + Module #1 Hybrid SaaS Control Plane: Every operational table enforces business_id from Migration #1 with composite uniques (UNIQUE(business_id, sku)), supporting Single-Business (business_id = 1), Shared-DB Multi-Tenant SaaS, and Dedicated-DB Enterprise Routing (db_connection_name).
+
+Strictly One-Way AI Intelligence Law: All 15 AI agents read via RBAC-filtered tools and generate editable amber drafts or escalation alerts (Generate -> Preview -> Edit -> Compare -> Approve -> Apply)—zero rogue core writes.
+
+Permanent Anti-Pattern Ban List: Zero plaintext credentials/tax tokens; zero floating-point money (strict DECIMAL(18,4) or _minor integer minor units); zero missing FKs; zero client-only RBAC; zero bypassable terminal locks; zero Windows-only PowerShell print workers; zero fake tax flags; zero ALTER VIEW report mutations.
+
+ARTIFACT 02: PRODUCT REQUIREMENTS DOCUMENT (PRD)
+2.1 ERP Ecosystem Transformation Matrix
+Every capability discovered across Haseeb Autos ERP, Candela RMS, myPOS.pk/RetailPro, InstaMsgs, MintPOS, POS Pro v6.1, and Bagisto v2.5 is transformed into its exact architectural delivery channels:
+
+Capability Domain	ERP Module	Plugin / Pack	Workflow Engine Component	Marketplace Addon	Mobile Feature (PWA / Capacitor)	Desktop Feature (Web / Tauri)	Browser Extension Feature (MV3)	AI Agent Feature
+Shop Open/Close & Shift Cash Control	Sales / Finance	Core	Shift State Machine (CLOSED -> OPEN -> RECONCILED_CLOSED)	—	Mobile Shift Summary & Variance Approval	Blind PKR Denomination Counter + Dual-Printer Z-Report + Cash Drawer Kick	—	Cash Variance Agent (flags abnormal drops/shortages)
+Unified Inventory & 5-Location Ledger	Inventory / Catalogue	Core + Auto-Parts Pack	Stock Reservation Expiry (7-day) & Transfer 2-Sided Approval	Multi-channel Stock Buffer Sync	Continuous Bulk Camera Scanner + Quick Adjust/Transfer	Sticky 21-Col Grid + 200ms Item 360° Drawer + Live Math Modals	Quick SKU Lookup Overlay	Inventory Intelligence, Dead Stock, Duplicate SKU, Stockout Watch
+Counter POS & Split Payment	Sales	Core	Margin Floor Guard + Discount Step-Up Approval	—	Mobile Counter POS + Camera Bulk Scan	8-Tab Multi-Cart + F2–F10 Keymap + Offline TMP- Queue + Pole Display	—	Sales Analysis + Inline Counter Upsell/Alternate Suggester
+Demand → Bulk PO → Auto-Load GRN	Demand / Purchasing	Core	9-Step Demand→Fulfilment & 8-Stage Physical GRN (#GE -> #GRN)	Supplier Portal ASN Sync	Mobile Demand Capture (Unlisted Part Photo) + GRN Tally	Unified PO/GRN Workspace + Landed Cost Allocator + OCR Split Review	Capture Competitor/Supplier Part URL into Demand	Reorder Agent + AI Bulk Multi-Vendor PO Splitter
+Warehouse Operations (WMS)	Inventory / Delivery	Core	4-Stage Pipeline (Receive & Store -> Pick & Collect -> Verify, Pack & Label -> Dispatch & Ship)	Carrier Label API (TCS/Leopards/Trax/DEX)	Dedicated /wh/* App + Empty-Start 2-Col Pick Verification	Wave Picking Board + Packing Weight QC Bench	—	SLA Breach Agent (flags stalled pick/pack waves)
+Field Sales & Supply Van Management	Field / Delivery	Core (Toggleable)	14-Step Van Custody Issue (#SIV+#GP, 0 revenue) + 10-Step Non-Silent EOD Settlement	Pluggable Map Provider Adapter (Google/OSM)	Dedicated /field/* & /driver/* Offline Apps + GPS Tracking + POD Photo	Route Planner + Live Fleet Map + Van Settlement Workbench	—	Route Profitability & Recovery Priority Agent
+Promotions, Membership, Referral & Loyalty	Sales / Customers	Core	Concurrency-Safe JSON Promo Tree (SELECT FOR UPDATE) + 7-Day Commission Maturity & RMA Clawback	Storefront Coupon/Referral Sync	Digital JazzCash-Style QR Card + Apple/Google Wallet Pass	Visual Promo Builder + Simulator + Commission Slab Ledger	—	Dead-Stock Bundle & Promo Recommender
+12-Output Visual Design Studios	Platform	Core Studio Engine	Template Publish/Version Workflow	—	Mobile QR Share & Preview	Interactive HTML5/SVG Canvas + ESC-POS/ZPL/A4 Compiler + Bulk Print Queue	—	AI Prompt-to-Template & Auto-Fit Label Generator
+E-Commerce Storefront & 10-Channel Sync	Catalogue / Sales	WEB-STORE + Channel Connectors	#MP Strict Reserve (Zero Auto-PO) + Order Import Polling Backstop	Daraz, Shopify, WooCommerce, Amazon, eBay, TikTok, PakWheels, OLX, Meta	Mobile Storefront (/store) + My Garage Fitment Finder	Marketplace Control Tower + Live Fee/Tax/Margin Calculator (Daraz ~35%)	Competitor Price-Tracking Extension (Daraz/Amazon/Google live sync)	Competitor Watch & Price Anomaly Agents
+Omnichannel Messenger & Helpdesk	Messaging	Core + WhatsApp/IG/Chatwoot Adapters	Visual Automation Canvas + 5 RAG Escalation Triggers + SLA Timers	WhatsApp Cloud API, Instagram DM, Telegram, SMS	Standalone Messenger PWA (/msg)	Record-Aware 💬 Drawer (Amber Internal vs. Blue Customer Lanes)	Messenger Browser Extension (live support & # record mentions)	RAG Support Bot + Governed Self-Learning KB
+Accounting, Khata, PDC & Pakistan Tax	Finance	Core + Pakistan Country Pack	PDC Bounce → Khata Reopen + FBR/PRA/KPRA/SRB Fiscal Queue (24h offline / 72h lock)	FBR, PRA, KPRA, SRB, UAE FTA, JazzCash, EasyPaisa, Raast	Mobile Khata Collection & Expense Receipt Photo	4-Level COA (BS/P&L Notes) + Unpresented/Uncredited Bank Recon + GMROI	—	Financial Intelligence, Khata Risk, Fraud Detection
+Multi-Tenant SaaS & Owner Power Panel	Platform	Module #1 (SaaS-Control)	10-Scope Config (Draft -> Preview -> Validate -> Publish -> Rollback) + 9-Step Controlled DB Migration	App Marketplace Registry (plugin.json)	Mobile Owner Approvals & Threat Alerts	Landlord /platform/* Panel + DB Switcher/Schema Intelligence + Device Trust	—	Reporting, Data Intelligence, Auto Research & Auto Fetch
+2.2 Detailed Module Specifications (15 Core Domain Modules + SaaS & Studio Engines)
+Every module adheres to the strict Laravel 13.x Modular Monolith boundary (Controller -> Action -> Service -> Repository -> Model) and communicates cross-module exclusively via public Service Interfaces and the Event Bus.
+
+Module 01: Platform (Core OS, Tenancy, Power Panel, DB/Schema Intelligence, Studios, Security)
+Responsibilities: Multi-tenant isolation (business_id), Hybrid Shared/Dedicated DB routing, 10-Scope Owner Power Panel (GLOBAL..RECORD), AccessPolicyConfig (ADR-012/013), Auto-Numbering & Serialization Engine, 12-Output Visual Design Studios, Universal Print/Export/Share Engine, Backup/Restore Hub (spatie/laravel-backup), Google Sheets Auto-Sync, Device Trust & Threat Monitor, Plugin/App Registry, SaaS Plans/Subscriptions (Business -> Plan -> PlanSubscribe), Schema Intelligence & 9-Step Controlled DB Migration Studio.
+
+Entities: businesses, branches, users, roles, policy_versions, numbering_sequences, design_templates, print_audit_logs, devices, security_threats, audit_events, plugins, api_tokens, webhooks, subscription_plans, plan_subscriptions, db_connections, schema_migrations_plan, backup_jobs, sheet_sync_jobs.
+
+Permissions: platform.power_panel.*, platform.policies.publish, platform.policies.rollback, platform.devices.approve, platform.devices.wipe, platform.db.switch, platform.db.migrate, platform.plugins.manage, platform.backup.restore, platform.saas.landlord.
+
+APIs: /api/v1/auth/*, /api/v1/policy/*, /api/v1/power-panel/*, /api/v1/numbering/*, /api/v1/studios/*, /api/v1/devices/*, /api/v1/plugins/*, /api/v1/db-engine/*, /api/v1/backups/*, /api/v1/platform/*.
+
+Events: PolicyPublished, DeviceEnrolled, DeviceRevoked, ThreatDetected, PluginInstalled, PluginDisabled, DatabaseMigrationCompleted, BackupCompleted, DocumentPrinted.
+
+Hooks: beforePolicyPublish, afterTenantResolve, registerUiSlot, registerNumberingToken, registerDbAdapter.
+
+Commands: PublishPolicyCommand, EnrollDeviceCommand, GenerateSequenceCommand, RunBackupCommand, ExecuteDbMigrationCommand.
+
+Services: TenantContextService, PolicyEvaluationService, NumberingEngineService, DesignStudioCompilerService, SchemaIntelligenceService, ControlledMigrationService, DeviceAttestationService, BackupOrchestratorService.
+
+UI Components: <HbcCoreOsShell/>, <PowerPanelDrawer/>, <UniversalOutputBar/>, <DesignStudioCanvas/>, <DirtyStatusBar/>, <ActionGuardModal/>, <ApprovalStepUpModal/>, <SettingsGearDrawer/>.
+
+Reports: System Audit Trail, Print/Reprint Audit, Device Trust & Login Geo Report, SaaS Tenant Usage & Quota Report, Backup Integrity Log.
+
+Notifications: Unapproved Device Login Alert, Impossible Travel/Hijack Freeze Alert, Policy Publish Digest, Backup Failure Alert, Quota Threshold Warning.
+
+Settings: 10-Scope Overrides, Motion/Animation Sliders (0–100%), Typography Floors, 4 Themes × 8/17 Skins, Terminology Dictionary, Auto-Numbering Patterns, Retention Policies.
+
+Jobs: ScheduledBackupJob, GoogleSheetsSyncJob, AuditHashChainSealJob, DeviceSessionPruneJob, AsyncExportStreamJob.
+
+Webhooks: policy.published, device.revoked, security.threat_detected, plugin.state_changed, backup.completed.
+
+Module 02: Catalogue (Products, Vehicle Fitment, Multi-Barcode, Pricing Tiers, Marketplace Pricing)
+Responsibilities: 21 canonical POS product columns, multi-barcode aliases (5+ customer/OEM SKU codes), Vehicle Fitment (Make/Model/Year/Engine), Interchangeable/Alternate parts (Genuine vs. OEM vs. Aftermarket), Selling Units (Piece/Set/Box with conversion factors), Product Guardrails (not_for_discount, allow_price_change, allow_below_cost, blocked_for_sale, blocked_for_po), Weigh-scale PLU/tare (is_weighted, tare_weight), 14-column Multi-Tier & Marketplace Reverse Pricing Engine (Daraz ~35% FBM/FBD fees, Provincial GST 15%/16%, FBR Sec 6A WHT ATL/Non-ATL), Competitor Price Tracking feed, Bulk CSV/Excel Import (scientific-notation barcode protection).
+
+Entities: products, product_barcodes, product_vehicle_fitments, product_alternatives, categories, brands, units, price_lists, product_prices, marketplace_fee_schedules, competitor_price_feeds, import_batches.
+
+Permissions: catalogue.view, catalogue.create, catalogue.edit, catalogue.delete, catalogue.view_cost_margin (Hidden Sensitive Field), catalogue.bulk_price, catalogue.import_export, catalogue.override_guardrails.
+
+APIs: /api/v1/products/*, /api/v1/fitment/*, /api/v1/pricing/calculate, /api/v1/pricing/marketplace-margin, /api/v1/competitor-prices/*, /api/v1/imports/*.
+
+Events: ProductCreated, ProductPriceChanged, CompetitorPriceUndercut, ImportBatchCompleted, DuplicateSkuDetected.
+
+Hooks: beforePriceCalculate, afterProductSave, resolveProductAlternatives.
+
+Commands: CreateProductCommand, BulkUpdatePriceCommand, CalculateMarketplaceMarginCommand, ImportCatalogueCsvCommand.
+
+Services: CatalogueService, PricingEngineService, MarketplaceFeeCalculatorService, FitmentSearchService, DuplicateReviewService.
+
+UI Components: <Product360Drawer/>, <MarketplaceMarginCalculator/>, <FitmentFinderWidget/>, <SearchableMultiSelect/>, <DedicatedBulkScanner/>, <QrBarcodeActionBar/>.
+
+Reports: Price List Export (per tier/channel), Margin & Profitability by Brand/Category, Competitor Undercut Report, Duplicate SKU Audit, Zero-Cost/Pricing Anomaly Report.
+
+Notifications: Competitor Undercut Alert, Margin Floor Breach Alert, Bulk Import Completion Summary.
+
+Settings: Default Margin Floors, Marketplace Fee Schedules (live-updated), Custom Attribute JSON Schemas, Auto-SKU Pattern.
+
+Jobs: ProcessCsvImportJob, SyncMarketplaceCatalogJob, RecalculateChannelMarginsJob, GenerateTenantSitemapJob.
+
+Webhooks: product.created, product.updated, product.price_changed, competitor.undercut_detected.
+
+Module 03: Inventory (5-Location Unified Stock Ledger, Adjustments, Transfers, Counts, WMS, Lots/Expiry)
+Responsibilities: Single Source of Truth immutable stock_movements ledger across 5 logical stock locations (MAIN_WAREHOUSE, RETAIL_COUNTER, VAN_ROUTE_STOCK, PACKING_DISPATCH, QUARANTINE_DAMAGED), 6 quantity buckets (on_hand, reserved, incoming, in_transit, quarantine, available), Rack/Shelf/Bin hierarchy (A-04-B-12), Weighted Average Costing (WAC) + FIFO/FEFO/LIFO batch/lot tracking, 7-day expiring reservations, 2-sided Branch Transfers with short-receipt handling, Blind Stock Counts with freeze, Math-Verified Adjustments, Customer Stock Holds, Missed-Sale tracking, and 4-stage Warehouse Execution (Receive & Store -> Pick & Collect -> Verify, Pack & Label -> Dispatch & Ship) with Empty-Start Two-Column Verification Gate.
+
+Entities: warehouses, storage_bins, stock_levels, stock_movements, stock_batches, stock_reservations, stock_adjustments, stock_transfers, stock_counts, wh_pick_waves, wh_pack_sessions, product_holds, missed_sales, warranty_serials.
+
+Permissions: inventory.view, inventory.adjust, inventory.transfer.create, inventory.transfer.receive, inventory.count.approve, inventory.negative_override (Manager Step-Up), inventory.view_cost_margin (Hidden Sensitive Field), warehouse.pick, warehouse.pack, warehouse.override_short_pick.
+
+APIs: /api/v1/inventory/stock, /api/v1/inventory/movements, /api/v1/inventory/adjustments, /api/v1/inventory/transfers, /api/v1/inventory/counts, /api/v1/warehouse/waves/*, /api/v1/warehouse/pack/*.
+
+Events: StockAdjusted, StockTransferred, StockBelowReorder, StockOutDetected, BatchExpiringSoon, PickWaveCompleted, PackSessionVerified.
+
+Hooks: beforeStockMutate, afterStockMovement, onReservationExpire.
+
+Commands: AdjustStockCommand, DispatchTransferCommand, ReceiveTransferCommand, PostBlindCountCommand, VerifyPickLineCommand.
+
+Services: InventoryLedgerService, ReservationService, CostingEngineService, WarehouseExecutionService, ExpiryComplianceService.
+
+UI Components: <InventoryHealthBar/>, <Item360Drawer/>, <StockAdjustModal/>, <StockTransferModal/>, <TwoColumnPickGate/>, <PackQcBench/>.
+
+Reports: Branch-Wise Stock Valuation, Stock Ledger Card, Slow/Dead Stock (>120d), GMROI (Gross Margin Return on Investment), Expiry/Lot Aging, Transfer In-Transit & Shortages, Blind Count Variance, Missed Sales Analysis.
+
+Notifications: Out-of-Stock / Low-Stock Alert, Batch Expiry Warning (30/60/90d), Transfer Dispatched/Short-Received Alert, Negative Stock Override Alert.
+
+Settings: Negative Stock Policy, Default Costing Method (WAC/FIFO/FEFO), Reservation Expiry Hours (default 168h), Channel Stock Buffers, Mandatory Reason Codes.
+
+Jobs: ExpireStockReservationsJob, ComputeStockHealthRollupJob, ScanExpiringBatchesJob, ComputeGmroiJob.
+
+Webhooks: stock.level_changed, stock.out_of_stock, transfer.dispatched, transfer.received, warehouse.packed.
+
+Module 04: Sales (Counter POS, Shop Gate, Multi-Cart, Promotions, Referrals, Returns/RMA, Storefront & Marketplace Orders)
+Responsibilities: Hardened Shop/Branch/Shift Open/Close Gate (SCR-SHOP-GATE, SCR-SHOP-SUMMARY), 8-tab simultaneous Multi-Cart POS + Multi-Customer Batch Invoicing, F2–F10 remappable keyboard map (3*CODE scan prefix), Last-Sold-Price per customer pill, 1-click Alternate Parts lookup, Hold/Park Bill (F6), Split Payment (Cash + Card + Bank/Raast + JazzCash + EasyPaisa + Khata + Gift Card), Offline O1 TMP- provisional billing & idempotent sync, Deleted Cart-Line anti-theft log (pos_deleted_line_logs), No-Sale Drawer Open log (drawer_log), Cash Drops/Skimming, Promotions Engine (Time/Happy-Hour, Role/Dealer/Mechanic, BOGO/Bundles, Qty Slabs, Margin Floor Guard, SELECT FOR UPDATE coupon locks), Mechanic Referral QR & 7-day Commission Maturity + RMA Clawback, 4 Separate Return/RMA Channels (Return & Inspection), Unified 10-Channel Order Hub (#SO & #MP isolated), and Standalone WEB-STORE Checkout API.
+
+Entities: shop_sessions, shop_session_counts, cash_drops, drawer_logs, sales_orders, sales_invoices, sales_invoice_lines, pos_held_carts, pos_deleted_line_logs, promotions, promotion_rules, coupons, coupon_redemptions, return_authorizations, rma_inspections, salesperson_commission_slabs, referral_commissions, gift_cards.
+
+Permissions: pos.open_close_shift, pos.sell, pos.edit_price, pos.edit_discount, pos.override_discount_ceiling (Step-Up), pos.void_invoice, pos.cash_drop, pos.open_drawer_no_sale, pos.view_deleted_lines, promotions.manage, promotions.override_margin_floor, rma.inspect, rma.approve_refund.
+
+APIs: /api/v1/shop-sessions/*, /api/v1/pos/sales, /api/v1/pos/holds, /api/v1/pos/deleted-lines, /api/v1/sales/orders, /api/v1/sales/invoices, /api/v1/promotions/*, /api/v1/returns/*, /api/v1/store/cart/*, /api/v1/store/checkout.
+
+Events: ShopSessionOpened, ShopSessionClosed, SaleCompleted, InvoiceVoided, CartLineDeleted, HoldBillRemoved, CashDropRecorded, RmaCompleted, ReferralCommissionAccrued, ReferralCommissionClawedBack.
+
+Hooks: beforeCheckoutCommit, evaluatePromotions, afterInvoicePosted, onRmaRestock.
+
+Commands: OpenShopSessionCommand, CloseShopSessionBlindCommand, CommitPosSaleCommand, VoidInvoiceCommand, ProcessRmaInspectionCommand.
+
+Services: ShopSessionGateService, PosCheckoutService, PromotionsEvaluatorService, CommissionClawbackService, RmaService, StorefrontCartService.
+
+UI Components: <ShopGateOverlay/>, <ShiftSummaryDashboard/>, <PosMultiCartTerminal/>, <SplitPaymentModal/>, <PromotionRuleBuilder/>, <RmaInspectionDrawer/>.
+
+Reports: Daily Z-Report / Shift Reconciliation, Hourly/Branch/Cashier Sales, Deleted Cart-Line & Void Anti-Theft Report, Hold Bill Removal Log, Promotion ROI & Coupon Redemption, Mechanic Referral & Salesperson Commission Slabs, Item-Wise Profit, RMA & Defect Rate Report.
+
+Notifications: Manager Open-Shop Request, Cash Variance Alert, Deleted Line / Hold Bill Removal Alert, High Discount Override Alert, Commission Matured WhatsApp Notice.
+
+Settings: PKR Variance Tolerance, POS Keymap, Margin Floor Guard, Commission Maturity Days (default 7), Dual-Printer Terminal Profiles, Offline O1 Limits, Promo Stacking Rules.
+
+Jobs: MatureReferralCommissionsJob, SyncMarketplaceOrdersJob, FiscalizeOfflineQueueJob, ExpireGiftCardsJob.
+
+Webhooks: sale.completed, sale.voided, shift.closed, rma.approved, order.status_changed.
+
+Module 05: Demand (Flexible Multi-Item Customer Demand & Sourcing Pipeline)
+Responsibilities: Unlimited multi-item Customer Demand (#CD) supporting both existing catalog multi-select and unlisted custom parts (part name, vehicle make/model/year, photo, target price, Bayana advance receipt), zero immediate stock deduction, 9-step Demand-to-Fulfilment lifecycle, 1-click selection of multiple open demands into AI-grouped Bulk Multi-Vendor POs (≤4 clicks for 3 demands → 1 PO), partial delivery tracking (open until deliveredQty >= requiredQty), and bilingual WhatsApp/SMS arrival notification preparation.
+
+Entities: customer_demands, customer_demand_lines, demand_sourcing_links, demand_notifications.
+
+Permissions: demand.view, demand.create, demand.edit, demand.convert_to_po, demand.cancel, demand.notify_arrival.
+
+APIs: /api/v1/demands/*, /api/v1/demands/bulk-convert-po, /api/v1/demands/{id}/notify-arrival.
+
+Events: DemandCreated, DemandLinkedToPo, DemandStockArrived, DemandFulfilled, DemandCancelled.
+
+Hooks: onGrnReceivedCheckDemands, prepareArrivalMessage.
+
+Commands: CreateMultiItemDemandCommand, BulkConvertDemandsToPoCommand, MarkDemandArrivedCommand.
+
+Services: CustomerDemandService, DemandToPoClusterService, ArrivalNotificationService.
+
+UI Components: <MultiItemDemandForm/>, <DemandSourcingBoard/>, <ArrivalNotifyDrawer/>.
+
+Reports: Open Demands Aging, Unfulfilled/Lost Demands, Demand-to-PO Conversion Speed, Top Requested Unlisted Parts.
+
+Notifications: Customer Arrival Alert (WhatsApp/SMS EN+UR), Procurement Aging Reminder (>48h unsourced).
+
+Settings: Default Bayana Advance %, Auto-Allocate on GRN Toggle, Arrival Message Templates.
+
+Jobs: CheckStaleDemandsJob, AutoMatchArrivedGrnToDemandsJob.
+
+Webhooks: demand.created, demand.arrived, demand.fulfilled.
+
+Module 06: Purchasing & Module 07: Vendor (Unified PO → 8-Stage GRN, Landed Cost, 3-Way Match, Supplier Portal)
+Responsibilities: Cohesive single-workspace Purchasing lifecycle (SCR-PUR-WORKSPACE): Multi-product PO creation with continuous barcode/QR scan, inline last-purchase-price delta badge (+4.2%), in-transit PO/Transfer qty visibility, PO Budget Limits, Supplier Free Schemes (bonus_qty "12+1 free"), Sub-Supplier → Main Supplier rollup, Supplier WHT %, 8-Stage Physical Warehouse GRN (#GE Gate Entry → Receiving Bay → Physical Tally → Good/Quarantine-Damaged/Short/Excess → Landed Cost Allocation [Freight + Loading + Other] → Supervisor Posting & WAC update → Bin Putaway), 3-Way Match (PO vs. GRN vs. Supplier Bill via Hybrid OCR), Purchase Returns, and B2B Self-Service Supplier Portal (/vendor/* for PO acceptance, ASN dispatch notices, invoice upload, and price proposals).
+
+Entities: suppliers, purchase_requisitions, purchase_orders, purchase_order_lines, gate_entries, goods_receipts, goods_receipt_lines, landed_cost_allocations, supplier_bills, purchase_returns, supplier_asns, po_budget_limits.
+
+Permissions: purchasing.po.create, purchasing.po.approve (tiered by po_approval_limit), purchasing.grn.receive, purchasing.grn.post, purchasing.landed_cost, purchasing.return, vendor_portal.submit_asn, vendor_portal.propose_price.
+
+APIs: /api/v1/suppliers/*, /api/v1/purchase-orders/*, /api/v1/gate-entries/*, /api/v1/grns/*, /api/v1/supplier-bills/*, /api/v1/vendor-portal/*.
+
+Events: PoCreated, PoApproved, GateEntryLogged, GrnPosted, LandedCostAllocated, SupplierPriceDeltaAlert, AsnSubmitted.
+
+Hooks: beforePoApproveBudgetCheck, afterGrnPostUpdateWac, onSupplierPriceChange.
+
+Commands: CreatePurchaseOrderCommand, ApprovePoCommand, PostPhysicalGrnCommand, AllocateLandedCostCommand, SubmitVendorAsnCommand.
+
+Services: ProcurementService, GrnAutoLoadService, LandedCostAllocatorService, ThreeWayMatchService, SupplierScorecardService.
+
+UI Components: <UnifiedProcurementWorkspace/>, <GrnAutoLoadGrid/>, <LandedCostDrawer/>, <OcrSplitReviewDrawer/>, <VendorPortalShell/>.
+
+Reports: Open POs & Expected Arrivals, GRN Variance (Short/Damaged/Excess), Supplier Scorecard (OTIF & Quality), Landed Cost Impact, 3-Way Match Exceptions, Supplier WHT Summary.
+
+Notifications: PO Approval Request, Price Hike Alert (>5% vs. last PO), ASN Dispatched, GRN Discrepancy Notice to Supplier.
+
+Settings: PO Approval Thresholds, Budget Enforcement Mode, Default Landed Cost Allocation Basis (Value vs. Quantity vs. Weight), Mandatory Gate Entry Toggle.
+
+Jobs: ComputeSupplierScorecardsJob, AlertOverduePosJob, ProcessOcrSupplierBillJob.
+
+Webhooks: po.approved, grn.posted, supplier_bill.matched, vendor.asn_submitted.
+
+Module 08: Customers (CRM, 360° Khata Profile, Credit Limits, Membership/Referral/Loyalty/Gift Cards)
+Responsibilities: Customer & Dealer 360° profile (≤15s quick-create), Wholesale/Dealer vs. Retail vs. Mechanic segments, Credit Limits & Step-Up Override Approval, Bilingual Khata Statements, Reorder History, Membership/Referral/Loyalty/Gift Card issuance & digital QR Wallet passes, Periodic Purchase/Qty Discount Abuse Caps, Birthday Double-Points, CRM Leads/Pipeline/Deals/Tasks, and Customer Portal (/account).
+
+Entities: customers, customer_contacts, customer_vehicles (My Garage), membership_cards, loyalty_ledgers, crm_leads, crm_deals, crm_tasks.
+
+Permissions: customers.view, customers.create, customers.edit, customers.credit_limit.edit, customers.credit_override, customers.cards.issue, crm.manage.
+
+APIs: /api/v1/customers/*, /api/v1/customers/{id}/statement, /api/v1/membership-cards/*, /api/v1/loyalty/*, /api/v1/crm/*.
+
+Events: CustomerCreated, CreditLimitBreached, MembershipCardIssued, LoyaltyPointsEarned, DealWon.
+
+Hooks: beforeSaleCheckCreditLimit, afterSaleAccrueLoyalty.
+
+Commands: QuickCreateCustomerCommand, IssueMembershipCardCommand, OverrideCreditLimitCommand.
+
+Services: Customer360Service, CreditControlService, MembershipReferralService, LoyaltyEngineService.
+
+UI Components: <Customer360Drawer/>, <ContactActionPopover/>, <CardDesignerModal/>, <KhataStatementViewer/>.
+
+Reports: Customer Khata Aging (0–30 / 31–60 / 61–90 / 90+ days), Credit Utilization & Overdue, Mechanic Referral Leaderboard, Loyalty Liability, Dormant Dealers.
+
+Notifications: Credit Limit Warning, Overdue Khata Reminder (WhatsApp/SMS), Birthday Promo, Statement Share.
+
+Settings: Default Credit Days, Loyalty Earn/Burn Rates, Referral Commission %, Auto-Block Overdue Threshold.
+
+Jobs: EvaluateCustomerAgingJob, SendScheduledKhataRemindersJob, ExpireLoyaltyPointsJob.
+
+Webhooks: customer.created, customer.credit_breached, membership.issued.
+
+Module 09: Field & Module 10: Delivery (Supply Van Management, Routes, GPS/Maps, POD, EOD Reconciliation)
+Responsibilities: Complete Field Sales & Supply Van Management inside the Modular Monolith: Fleet & Vehicle Master, Route Planning & Customer Visit Schedules, 14-step / 5-state Warehouse-to-Van Issuance (requested ≠ reserved ≠ picked ≠ packed ≠ issued via #SIV + #DC + #GP, strictly custody transfer wh -> van-01 with 0 revenue at issue), Customer-Wise Picking & Packing Slips (zero cross-customer mixing), 9-state Visit & Order Lifecycle, Configurable Van vs. Warehouse Fulfillment, Multi-Invoice Collections & Recoveries, Quarantine-First Field Returns/Damages/Expiry with photo evidence, Route Expenses (Fuel, Maintenance, Tolls, Loading) & True Route Profitability, Pluggable Map Provider Adapter (Google Maps + OpenStreetMap/MapLibre/PMTiles offline tiles), Live GPS Breadcrumbs (Capacitor native background tracking), Driver POD (Photo/Signature/COD Handover), and 10-Step Non-Silent End-of-Day Van Settlement (Expected = Opening + Issued + Received - Sold + Returned - Damaged - Expired ± Transfers; discrepancy locked into immutable #DS).
+
+Entities: vehicles, routes, route_stops, van_sessions, van_requisitions, van_issues, gate_passes, field_visits, field_collections, field_damages, route_expenses, gps_telemetry, delivery_challans, delivery_pods, van_eod_settlements.
+
+Permissions: field.route.manage, field.van.issue, field.visit.execute, field.collection.record, field.expense.approve, field.eod.reconcile, field.eod.approve_discrepancy, delivery.dispatch, delivery.pod.capture, gps.view_live.
+
+APIs: /api/v1/field/routes/*, /api/v1/field/van-sessions/*, /api/v1/field/visits/*, /api/v1/field/collections/*, /api/v1/field/damages/*, /api/v1/field/expenses/*, /api/v1/field/eod-settlement/*, /api/v1/delivery/challans/*, /api/v1/gps/ping.
+
+Events: VanStockIssued, FieldVisitCompleted, FieldCollectionRecorded, FieldDamageReported, RouteDeviationDetected, PodCaptured, VanEodSettled, VanShortageFlagged.
+
+Hooks: resolveFulfillmentSource, validateVanEodFormula, mapProviderGeocode.
+
+Commands: IssueVanStockCommand, CompleteFieldVisitCommand, RecordFieldRecoveryCommand, SubmitVanEodSettlementCommand, CaptureDeliveryPodCommand.
+
+Services: RouteManagementService, VanCustodyService, FieldRecoveryService, RouteProfitabilityService, MapAdapterService, VanEodReconciliationService.
+
+UI Components: <FieldMobileDashboard/>, <CustomerVisitSheet/>, <VanIssuanceBoard/>, <LiveFleetMapWidget/>, <VanEodSettlementWorkbench/>, <DriverPodCapture/>.
+
+Reports: Daily Route Performance, Missed Visits & Deviations, Van-Wise Stock Movement & Discrepancies, Daily Field Collections & Recoveries, Route Expenses & True Route Profitability, Order-to-Delivery OTIF, Return & Damage Rates, Vehicle Utilization.
+
+Notifications: Route Deviation Alert, Van Shortage Investigation Alert, Expense Limit Breach, Customer Delivery ETA/POD Notice.
+
+Settings: GPS Ping Interval, Geo-Fence Radius, Expense Auto-Approval Cap, Default Fulfillment Source (Van vs. Warehouse), Map Provider Selection.
+
+Jobs: ProcessGpsBreadcrumbsJob, DetectRouteDeviationsJob, ComputeRouteProfitabilityJob.
+
+Webhooks: van.issued, van.eod_settled, delivery.pod_captured, field.collection_recorded.
+
+Module 11: Finance (Double-Entry Accounting, 4-Level COA, Bank Recon, PDC, Multi-Authority Tax, Petty Cash)
+Responsibilities: Strict Double-Entry General Ledger (SUM(debit) == SUM(credit)), 4-Level Chart of Accounts (Main -> Sub -> SubSub -> SubSubDetail with Balance Sheet & P&L Note IDs), Automated Journal Posting from POS/GRN/Returns/Expenses/Collections, Bank Reconciliation (LedgerBalance + UnPresented - UnCredited = BankBalance), Post-Dated Cheques (PDC) lifecycle with automatic Bounce → Khata Balance Reopen, Shift Petty Cash & Expense Approvals, 7-Currency FX Display Widget + Foreign PO Exchange Rate Capture, and Pluggable Multi-Authority Tax Engine (FBR Digital Invoicing & POS, PRA, KPRA, SRB, UAE FTA, PCT/HS codes, differential Cash vs. Card tax rates, FBR Sec 6A WHT ATL/Non-ATL, 24h offline fiscal queue, 72h amend/cancel lock).
+
+Entities: coa_accounts, fiscal_years, journal_entries, journal_lines, payments, pdc_cheques, bank_accounts, bank_reconciliations, expenses, tax_authorities, fiscal_queue, currency_rates.
+
+Permissions: finance.coa.manage, finance.journal.post, finance.journal.reverse, finance.bank_recon, finance.pdc.manage, finance.expense.approve, finance.tax.configure, finance.reports.view.
+
+APIs: /api/v1/finance/coa/*, /api/v1/finance/journals/*, /api/v1/finance/payments/*, /api/v1/finance/pdc/*, /api/v1/finance/bank-recon/*, /api/v1/finance/expenses/*, /api/v1/tax/fiscal-queue/*.
+
+Events: JournalPosted, PaymentReceived, PdcCleared, PdcBounced, FiscalInvoiceCleared, FiscalInvoiceRejected, ExpenseApproved.
+
+Hooks: beforeJournalPostBalanceCheck, onPdcBounceReopenKhata, resolveTaxAuthorityAdapter.
+
+Commands: PostJournalEntryCommand, ClearPdcCommand, BouncePdcCommand, SubmitFiscalInvoiceCommand, ReconcileBankStatementCommand.
+
+Services: DoubleEntryLedgerService, BankReconciliationService, PdcLifecycleService, MultiAuthorityFiscalService, FxRateService.
+
+UI Components: <CoaTreeGrid/>, <JournalVoucherModal/>, <PdcTrackerBoard/>, <BankReconWorkbench/>, <FiscalQueueConsole/>, <CurrencyWidget/>.
+
+Reports: Trial Balance (Branch & Cost-Center), Profit & Loss (Note-Mapped), Balance Sheet (Note-Mapped), Cash Flow Statement, General Ledger, Aged Receivables/Payables, Bank Reconciliation Statement, PDC Maturity & Bounce Log, GST-03 / FBR / PRA / KPRA / SRB Tax Returns, Supplier WHT Certificate Log.
+
+Notifications: PDC Due in 48h Alert, PDC Bounced Alert, Fiscal Rejection Exception Alert, Expense Approval Pending.
+
+Settings: Fiscal Year Dates, Base Currency (PKR), Tax Authority Credentials (encrypted vault), ATL/Non-ATL WHT Rates, Auto-Post Journal Rules.
+
+Jobs: DrainFiscalQueueJob, AlertMaturingPdcsJob, FetchDailyFxRatesJob, CloseFiscalPeriodRollupJob.
+
+Webhooks: journal.posted, pdc.bounced, fiscal.cleared, fiscal.rejected.
+
+Module 12: Messaging (3-Mode Contextual Messenger, Helpdesk, Visual Automation, Omnichannel)
+Responsibilities: Self-hosted, open-source hybrid Messenger running in 3 modes (ERP Module, Standalone PWA /msg, Browser Extension) with strict Amber Internal-Only vs. Blue External Customer/Supplier serializer lane isolation; Record-Aware 💬 triggers on every screen/row (# searchable mention of PO/SO/Invoice/SKU); Omnichannel connectors (Meta WhatsApp Cloud API, Instagram Messaging API, Telegram, SMS, Email, optional Chatwoot adapter); WhatsApp Template Approval Workflow; Broadcast Campaigns with opt-in consent & 24-hour window rules; Visual Automation Canvas & stateful run engine; SLA timers & escalation; Cheapest-Channel Notification Ladder (in-app -> push -> SMS -> WhatsApp) with monthly budget caps and honest sent/delivered/read states.
+
+Entities: conversations, messages, internal_notes, tickets, sla_policies, whatsapp_templates, broadcast_campaigns, automation_flows, automation_runs, notification_logs.
+
+Permissions: messaging.inbox.view, messaging.reply_external, messaging.internal_note, messaging.broadcast.send, messaging.templates.manage, messaging.automation.publish, messaging.sla.configure.
+
+APIs: /api/v1/messaging/conversations/*, /api/v1/messaging/tickets/*, /api/v1/messaging/templates/*, /api/v1/messaging/broadcasts/*, /api/v1/automations/*, /api/v1/notifications/*.
+
+Events: MessageReceived, InternalNoteAdded, TicketSlaBreached, BroadcastSent, AutomationRunCompleted, RagEscalationTriggered.
+
+Hooks: beforeSerializeMessageStripInternal, onInboundChannelWebhook, evaluateAutomationTrigger.
+
+Commands: SendMessageCommand, AddInternalNoteCommand, TriggerAutomationFlowCommand, LaunchBroadcastCommand.
+
+Services: OmnichannelMessengerService, LaneIsolationSerializer, VisualAutomationEngine, NotificationLadderService, SlaMonitorService.
+
+UI Components: <ContextualDiscussDrawer/>, <OmnichannelInbox/>, <RecordMentionPicker/>, <VisualAutomationCanvas/>, <TemplateApprovalGrid/>.
+
+Reports: SLA Response & Resolution Compliance, Agent Workload, Broadcast Delivery & Cost Ledger, Escalation Root-Cause Analysis.
+
+Notifications: @mention Internal Ping, SLA Breach Escalation, New Customer Inbound Message, Monthly SMS/WA Budget Cap Warning.
+
+Settings: Channel Ladder Priority, Quiet Hours, Monthly Channel Budget Caps, SLA Matrix, WhatsApp/IG API Vault Tokens.
+
+Jobs: ProcessAutomationStepJob, DispatchBroadcastBatchJob, EvaluateSlaBreachesJob, SyncWhatsappTemplateStatusJob.
+
+Webhooks: message.received, ticket.sla_breached, broadcast.completed.
+
+Module 13: AI (Embedded 17-Touchpoint AI, 15-Agent Control Center, 4-Step Zero-Cost Chain, 3-Tier Hybrid OCR, Self-Learning KB)
+Responsibilities: Embedded inline ✨ AI across 5 UI containers (Inline Field Popover, Row Popup, AI Drawer, AI Side Panel, AI Chat Window) and 17 operational touchpoints; 4-Step Zero-Cost-First Execution Chain (Step 1: Local Rule/Vector DB → Step 2: In-Browser WebLLM/WASM → Step 3: Branch/VPS Ollama → Step 4: Optional Budget-Capped Cloud [OpenAI/Claude/Cohere/OpenRouter]); 15 Specialized Orchestrated Agents managed in SCR-AI-CONTROL with L0–L4 autonomy, per-agent model selection, RBAC scopes, PKR caps, and global kill switch; 3-Tier Self-Owned Hybrid OCR (Tier A Tesseract.js WASM → Tier B PaddleOCR PP-StructureV3/PP-OCRv6 → Tier C Qwen3-VL / PaddleOCR-VL-1.8 for Urdu/handwritten chits) with bounding-box confidence review (≥90% green, 70–89% amber, <70% red); Local whisper.cpp WASM voice-to-order with L-40 visual confirm; Governed Self-Learning KB (resolved tickets/chats → staging queue → Owner approval); RAG confidence scoring + 5 escalation triggers + source citations; ERP MCP Server & A2A handoffs.
+
+Entities: ai_agents, ai_agent_runs, ai_drafts, ai_kb_documents, ai_kb_staging_queue, ai_token_ledgers, ocr_jobs, ocr_extractions, ai_prompt_policies.
+
+Permissions: ai.use_inline, ai.approve_draft, ai.agents.configure, ai.agents.kill_switch, ai.kb.approve, ai.ocr.scan, ai.budget.manage (strictly never widens user's underlying ERP RBAC permissions).
+
+APIs: /api/v1/ai/invoke, /api/v1/ai/agents/*, /api/v1/ai/drafts/*, /api/v1/ai/kb/*, /api/v1/ocr/extract, /api/v1/mcp/tools/*.
+
+Events: AiDraftGenerated, AiDraftApproved, AiBudgetCapHit, OcrExtractionCompleted, KbEntryProposed, AgentAnomalyFlagged.
+
+Hooks: beforeAiContextBuildMaskSensitive, afterAiDraftApproveApply, onRagLowConfidenceEscalate.
+
+Commands: InvokeContextualAiCommand, RunAgentCycleCommand, ApproveAiDraftCommand, ExtractDocumentOcrCommand, PromoteKbStagingCommand.
+
+Services: ZeroCostAiRouterService, AgentOrchestratorService, ErpMcpServerService, HybridOcrPipelineService, SelfLearningKbService, PromptInjectionGuardService.
+
+UI Components: <InlineAiTrigger/>, <ContextualAiModal/>, <AiControlTower/>, <OcrSplitReviewDrawer/>, <KbApprovalQueue/>, <VoiceConfirmSheet/>.
+
+Reports: AI Token & Cost Ledger, Agent Accuracy & Approval Rate, OCR Confidence & Manual Correction Rate, KB Self-Learning Growth.
+
+Notifications: Agent Critical Anomaly (Fraud/Cash Variance/Stockout), AI Monthly Budget 80%/100% Cap, KB Staging Items Ready for Review.
+
+Settings: Provider Priority Chain, Per-Agent Autonomy (L0–L4), Per-Agent Model & Schedule, Monthly Token/PKR Caps, RAG Confidence Threshold, Escalation Rules.
+
+Jobs: ScheduledAgentRunJob, IndexVectorKbJob, ProcessHybridOcrJob, DistillResolvedTicketsToKbJob.
+
+Webhooks: ai.anomaly_detected, ai.draft_created, ocr.completed.
+
+Module 14: Reporting (100+ Parameterized Reports, OpenRouter-Style BI, Automated Multi-Channel Delivery)
+Responsibilities: 100+ parameterized operational, financial, route, van, inventory, and tax reports (zero hardcoded ALTER VIEW mutations); rollup-backed dashboards (≤250ms p95 at 500k invoices); OpenRouter-inspired stacked BI charts (Top-9 + Others, Absolute/Percentage toggle, accessible D-83 table fallback, "✨ Ask This Chart"); Async OpenSpout streaming exports (>5k rows, O(1) memory, 7-day signed links); Scheduled Auto-Reporting (SCR-REP-AUTO) to WhatsApp, SMS, Email, In-App Messenger, and Google Sheets Auto-Sync; 5-element mandatory report header.
+
+Entities: report_definitions, saved_reports, report_schedules, report_export_jobs, kpi_rollups_daily.
+
+Permissions: reports.view_operational, reports.view_financial, reports.view_profit_margin (Hidden Sensitive Field), reports.builder.create, reports.schedule.manage, reports.export_bulk.
+
+APIs: /api/v1/reports/catalog, /api/v1/reports/{key}/run, /api/v1/reports/exports, /api/v1/reports/schedules, /api/v1/analytics/bi/*.
+
+Events: ReportExportReady, ScheduledReportDispatched, RollupRefreshed.
+
+Hooks: applyReportRoleMasking, formatReportStyledText.
+
+Commands: RunParameterizedReportCommand, QueueAsyncExportCommand, DispatchScheduledReportCommand.
+
+Services: ReportQueryEngineService, StreamingExportService, AutoReportingSchedulerService, BiRollupService.
+
+UI Components: <ReportWorkspace/>, <OpenRouterBiChart/>, <RadialGaugeWidget/>, <SegmentedBarWidget/>, <ScheduleReportModal/>.
+
+Reports: Hosts all 100+ catalog reports across Sales, Inventory, Purchasing, Khata, Field Vans, Warehouse, Tax, AI, and Security.
+
+Notifications: Async Export Download Ready, Scheduled Owner Morning/Closing Brief, Anomaly Alert Attachment.
+
+Settings: Default Export Format, Quiet Hours, Google Sheet Target IDs, Rollup Refresh Cadence.
+
+Jobs: RefreshDailyKpiRollupsJob, RunScheduledReportsJob, StreamLargeExportJob.
+
+Webhooks: report.export_ready, report.scheduled_sent.
+
+Module 15: Localisation (4-Mode Trilingual Engine, RTL, Terminology Dictionary, Country Packs)
+Responsibilities: 4-Mode Trilingual rendering (English, Urdu Nastaliq RTL, English + Urdu Bilingual, Roman Urdu), <bdi dir="ltr"> + tabular-nums isolation for SKUs/phones/dates/PKR, Urdu/Roman Urdu search normalization (filter, fltr, فلٹر), Tenant-editable Terminology Dictionary (SCR-CONFIG-TERMS), 9 additive i18n tables, and Country Pack localization hooks.
+
+Entities: locales, translations, tenant_terminology_overrides, search_normalizations, country_packs.
+
+Permissions: localisation.terms.edit, localisation.locales.manage.
+
+APIs: /api/v1/i18n/bundle/{locale}, /api/v1/i18n/terminology.
+
+Events: TerminologyUpdated, LocalePackActivated.
+
+Hooks: normalizeSearchQuery, resolveUiLabel.
+
+Commands: UpdateTenantTerminologyCommand, PublishTranslationBundleCommand.
+
+Services: LocalizationService, RomanUrduNormalizerService, TerminologyDictionaryService.
+
+UI Components: <LanguageModeSwitcher/>, <BdiLtrValue/>, <TerminologyEditorGrid/>.
+
+Reports: Missing Translation Coverage Report.
+
+Notifications: —
+
+Settings: Active Default Language Mode, Branch Language Override, Custom Role/Business Labels.
+
+Jobs: CompileI18nBundlesJob.
+
+Webhooks: i18n.terminology_updated.
+
+2.3 Complete 195-Screen Register (103 Families) + v3.3.5 Additions
+All 195 canonical screens from 03-Frontend-PRD plus v3.3.5 / Stage 1 additions are preserved 100% intact:
+
+Core Shell & Dashboards (10): SCR-SHELL, SCR-SEARCH (/search), SCR-CMD, SCR-NOTIF, SCR-LOGIN (/login), SCR-DASH (/app), SCR-DASH-ROLE (/app/home/{role}), SCR-MYWORK (/app/my-work), SCR-SCAN (/scan), SCR-ANALYTICS (/app/analytics).
+
+POS, Counter & Shop Gate (12): SCR-SHOP-GATE, SCR-SHOP-SUMMARY, SCR-POS (/pos), SCR-POS-CHOOSER (/pos/chooser), SCR-POS-CUSTOMER (/pos/customer), SCR-POS-DEMANDS (/pos/demands), SCR-POS-HELD (/pos/held), SCR-POS-PAY (/pos/pay), SCR-POS-RECEIPT (/pos/receipt/{invoiceId}), SCR-CASH (/pos/session), SCR-RETURN (/app/returns, /pos/returns), SCR-FITMENT (/app/fitment).
+
+Sales, Orders, Promotions, Quotes & Warranty (10): SCR-INV-LIST (/app/sales/invoices), SCR-INV-DETAIL (/app/sales/invoices/{id}), SCR-ORDER-NEW (/app/sales/orders/new), SCR-ORDER-LIST (/app/sales/orders), SCR-ORDER-DETAIL (/app/sales/orders/{id}), SCR-QUOTE (/app/sales/quotations), SCR-WARRANTY (/app/sales/warranty), SCR-PRO-LIST (/app/promotions), SCR-PRO-BUILDER (/app/promotions/builder), SCR-PRO-COUPONS (/app/promotions/coupons).
+
+Catalogue, Inventory & Warehouse (19): SCR-PROD-LIST (/app/products), SCR-PROD-DETAIL (/app/products/{id}), SCR-PROD-PRICING (/app/products/{id}/pricing), SCR-PROD-BULK (/app/products/bulk-price), SCR-BARCODE (/app/products/barcodes), SCR-STOCK (/app/inventory/stock), SCR-STOCK-DETAIL (/app/inventory/stock/{productId}), SCR-INV-PRICING (/app/inventory/marketplace-pricing), SCR-MOVEMENTS (/app/inventory/movements), SCR-TRANSFER (/app/inventory/transfers), SCR-ADJUST (/app/inventory/adjustments), SCR-COUNT (/app/inventory/counts), SCR-WH-LOC (/app/inventory/locations), SCR-REPLENISH (/app/inventory/replenishment), SCR-WH-HOME (/wh), SCR-WH-RECEIVE (/wh/receive), SCR-WH-PICK (/wh/pick), SCR-WH-PACK (/wh/pack), SCR-WH-DISPATCH (/wh/dispatch).
+
+Purchasing & Suppliers (13): SCR-PUR-WORKSPACE (/app/purchasing), SCR-PO-LIST (/app/purchasing/orders), SCR-PO-DETAIL (/app/purchasing/orders/{id}), SCR-APPROVALS (/app/approvals), SCR-GRN (/app/purchasing/receipts), SCR-PO-MATCH (/app/purchasing/match), SCR-PUR-RETURN (/app/purchasing/returns), SCR-SUP-COMPARE (/app/purchasing/suppliers/compare), SCR-VENDOR (/vendor), SCR-VND-HOME, SCR-VND-POS, SCR-VND-BILLS, SCR-VND-CATALOG, SCR-VND-MSG.
+
+Customers, Demands, Field Vans, Driver & Storefront (26): SCR-CUS-LIST, SCR-CUS-DETAIL, SCR-CUS-CREDIT, SCR-CUS-STATEMENT, SCR-CUS-REORDER, SCR-DEM-DASH, SCR-DEM-LIST, SCR-DEM-NEW (SCR-DEM-MULTI), SCR-DEM-DETAIL, SCR-DEM-FIND, SCR-DEM-SOURCE, SCR-DEM-ARRIVE, SCR-FIELD-HOME, SCR-ROUTES, SCR-VISIT, SCR-FIELD-ORDER, SCR-COLLECT, SCR-FIELD-CAMPAIGN, SCR-CONSIGN, SCR-CONSIGN-SETTLE, SCR-VAN-EOD, SCR-DRIVER, SCR-SHOP (/store), SCR-SHOP-SCAN, SCR-ACCOUNT (/account), SCR-MEM-CARDS.
+
+Finance, Reports, Design Studios & Documents (23): SCR-PAYMENT, SCR-EXPENSE, SCR-RECV, SCR-FIN-PDC, SCR-COA, SCR-JOURNAL, SCR-LEDGER, SCR-STATEMENTS, SCR-BANKREC, SCR-RPT-CATALOG, SCR-RPT, SCR-RPT-BUILDER, SCR-RPT-SAVED, SCR-REP-AUTO, SCR-REPORT-SALES, SCR-REPORT-TAX, SCR-PRN, SCR-PRN-DESIGN, SCR-STD-CARD, SCR-STD-LABEL, SCR-STD-RECEIPT, SCR-DOCS, SCR-DOC-AI.
+
+Messaging, CRM, Tasks, Growth & AI (18): SCR-INBOX, SCR-CONV, SCR-SUPPORT, SCR-MSG (/msg), SCR-LEADS, SCR-PIPELINE, SCR-LEAD-DETAIL, SCR-DEALS, SCR-TASKS, SCR-TASK-DETAIL, SCR-TIMELINE, SCR-CAMPAIGN, SCR-LOYALTY, SCR-AGENT, SCR-COMMISSION, SCR-AI, SCR-AI-CONTROL, SCR-AI-KB.
+
+Settings, Security, Backup, DB Engine, Sync & Admin (40): SCR-SET, SCR-SET-BIZ, SCR-SET-BRANCH, SCR-SET-CATALOG, SCR-SET-CUSTOMER, SCR-SET-NAV, SCR-SET-TAX, SCR-SET-PAY, SCR-SET-MSG, SCR-SET-NOTIF, SCR-SET-OFFLINE, SCR-SET-WORKFLOW, SCR-SET-CUSTOM, SCR-SET-PREF, SCR-SET-DATA, SCR-SET-STORAGE, SCR-SET-AI, SCR-SET-KB, SCR-CONFIG-TERMS, SCR-USERS, SCR-ROLES, SCR-DEVICES (SCR-SEC-DEVICES), SCR-SEC-THREATS, SCR-SECURITY, SCR-BACKUP (SCR-SYS-BACKUP), SCR-SYNC-SHEETS, SCR-DB-ENGINE, SCR-LOGS, SCR-LOG-DETAIL, SCR-DIAG, SCR-MODULES, SCR-INTEGRATIONS, SCR-MARKET, SCR-API, SCR-WEBHOOK, SCR-FBR, SCR-ONBOARD, SCR-IMPORT (SCR-DATA-IMPORT), SCR-DATA-EXPORT, SCR-SYNC, SCR-CONFLICT.
+
+v3.2 Enterprise & VCE Additions (52): Domains (SCR-DOMAIN-LIST/ADD/DNS/SSL/HEALTH), SLA/Whitelabel/AI-Gov/FX/Lock/Workflows (SCR-SLA-POLICIES/MONITOR, SCR-WHITELABEL, SCR-OEM-PACKAGE, SCR-AI-GOVERNANCE, SCR-AI-AUTONOMY-MATRIX, SCR-CURRENCY-WIDGET-SETTINGS, SCR-SECURITY-LOCK, SCR-DEVICE-TRUST, SCR-WORKFLOW-BUILDER/RULES/MONITOR), VCE 16 screens (SCR-VCE-PORTAL..SCR-VCE-POLICY), Extension (SCR-EXT-CAPTURE/MONITOR/ACTIONS/AI), PWA (SCR-PWA-CONTROL/SYNC/DEVICES/OFFLINE), Mobile (SCR-MOBILE-DASH/ACTIONS/SCAN/INBOX/AI/SECURITY), RMA (SCR-RETURN-RMA/INSPECTION/DISPOSITION/SELF-SERVICE), ACR (SCR-ACR).
+
+2.4 Exhaustive Core Screen Specifications (Full Screen Documentation Rule)
+Screen 01: Unified Inventory Workspace (SCR-STOCK)
+Screen Name: Unified Inventory Workspace (SCR-STOCK)
+
+Business Purpose: Single-screen operational command center for viewing branch/multi-branch stock health, scanning barcodes, inspecting SKU 360° lineage, performing math-verified stock adjustments/transfers, and evaluating live marketplace profit margins without page reloads.
+
+Module: Inventory + Catalogue
+
+Navigation Path: Left Rail → Inventory → All Inventory (Tabs: All Inventory | Stock Levels | Stock Ledger | Adjustments | Transfers | Count Sheet | Lots / Expiry | Marketplace Pricing)
+
+Route: /app/inventory/stock
+
+Permission Requirements: inventory.view; optional inventory.view_cost_margin (Hidden Sensitive Fields stripped server-side for Cashier/Driver/Customer), inventory.adjust, inventory.transfer.create, inventory.negative_override.
+
+User Roles: Owner, Manager, Warehouse / Storekeeper, Accountant, Cashier / Salesman (read-only, cost/margin hidden).
+
+Widgets: Branch Selector Pill, Toggleable <DedicatedBulkScanner/> inline camera bar, Sticky <DataAwareTable/>, Bottom Actionable Health Bar, 200ms Non-Blocking <Item360Drawer/>.
+
+KPIs: Bottom Health Bar clickable filter pills: Total Catalog, Out of Stock (red pill), Low Stock (amber pill), Total Stock Value (masked if unauthorized).
+
+Buttons: + Add Product, Adjust Stock, Transfer Stock, Bulk Scan, Import / Export, Print Labels, ✨ AI Reorder Suggest, ⚙ Columns & Views.
+
+Menus: WhatsApp-style hover-reveal ⌄ / ⋮ row menu (Item 360°, Adjust, Transfer, Create PO, Print Label, Copy SKU, 💬 Discuss, ✨ AI Price Check); Table Header ⋮ menu (Compact View, Expand Context, Save View, Reset Columns).
+
+Dropdowns: Branch Switcher, Category (searchable multi-select), Brand (searchable multi-select), Supplier (searchable multi-select), Vehicle Fitment (Make/Model/Year), Stock Status (In Stock, Low Stock, Out of Stock, Quarantine).
+
+Actions: Click row → 200ms <Item360Drawer/>; / or barcode gun → instant <50ms offline Dexie filter; click KPI pill → instant filter; click SKU → 1-click Copy with toast.
+
+Bulk Actions: Multi-row checkbox bar: Bulk Adjust, Bulk Transfer, Bulk Print Labels, Bulk Update Marketplace Prices, Bulk Create PO, Export Selected CSV (BOM).
+
+Forms: Inline quick-edit stock reorder point; modal forms for Adjust, Transfer, and Add Product.
+
+Validation Rules: Prevent negative stock unless inventory.negative_override + Manager PIN/QR step-up; Transfer destination branch intentionally blank (mandatory explicit selection); mandatory Reason Code on adjustments.
+
+Filters: Active Branch (preserved across all 8 tabs), Category, Brand, Supplier, Fitment, Status Badge, Price Anomaly (Wholesale > Retail or Cost = 0), Expiring Soon.
+
+Search Behaviour: Instant / or handheld gun capture; live type-to-filter <50ms offline Dexie across SKU, OEM Code, 5 Customer Barcodes, Product Name (EN/UR/Roman Urdu), Brand, and Vehicle Fitment.
+
+Grid Columns: Sticky: Checkbox, Code (SKU) (<bdi dir="ltr">), Item Name / Brand / OEM. Scrollable (all 21 POS columns + 14 marketplace price columns toggleable): Line Item, Category, Sub Category, Fitment, Size, Color, Rack/Bin, Selling Unit, Conv. Factor, Available Qty, Reserved Qty, Incoming Qty, Status Badge, Avg Cost (masked), Wholesale Price, Retail Price, Profit % (masked), Stock Value (masked), Daraz/Shopify/Woo/PakWheels Prices.
+
+Mobile Layout: 360px card list with swipe actions, sticky search + camera bulk-scan toggle at top, bottom KPI summary strip, full-height bottom sheet for Item 360°.
+
+Desktop Layout: Full-width -HBC-Core-OS tab with sticky left identifier columns, horizontal virtualized scroll, 420px right slide-over <Item360Drawer/> keeping grid visible.
+
+Dependencies: Dexie 4 local catalog index, Services/InventoryLedgerService, Services/MarketplaceFeeCalculatorService.
+
+Backend Services: InventoryLedgerService, CatalogueService, PricingEngineService, PolicyEvaluationService.
+
+Database Tables: products, product_barcodes, product_vehicle_fitments, stock_levels, stock_movements, stock_batches, storage_bins, marketplace_fee_schedules.
+
+API Calls: GET /api/v1/inventory/stock, GET /api/v1/products/{id}/360, POST /api/v1/inventory/adjustments, POST /api/v1/inventory/transfers, POST /api/v1/pricing/marketplace-margin.
+
+Events: StockAdjusted, StockTransferred, StockOutDetected.
+
+Notifications: Toast with [View in Ledger] action + 1.5s green row flash; Out-of-stock push alert to Procurement.
+
+Audit Logs: Every adjustment, transfer, negative-stock override, and bulk price edit writes append-only audit_events with before_json, after_json, reason_code, actor_user_id, device_id.
+
+Automation Triggers: stock.available <= reorder_point → triggers Reorder Agent draft PO; competitor_price < internal_price → highlights undercut badge.
+
+Future Improvements: RFID bulk shelf-reader integration; predictive seasonal demand sparklines per row.
+
+Screen 02: Counter POS Terminal (SCR-POS)
+Screen Name: Counter POS Terminal (SCR-POS)
+
+Business Purpose: High-speed, offline-first counter billing (≤20s for 5-line cash sale) enforcing Mandatory Shop Open Gate, multi-cart handling, Mechanic Referral QR, Margin-Guarded Promotions, Split Payment, and FBR/PRA fiscalization.
+
+Module: Sales
+
+Navigation Path: Top 9-Dot App Switcher → Counter POS (or dedicated /pos route)
+
+Route: /pos
+
+Permission Requirements: pos.sell, active OPEN shop_session_id (enforced by SCR-SHOP-GATE + HTTP 423/403 API middleware); optional pos.edit_price, pos.edit_discount, pos.override_discount_ceiling, pos.void_invoice.
+
+User Roles: Cashier / Salesman, Manager, Owner.
+
+Widgets: 8-Tab Simultaneous Multi-Cart Strip (Alt+1..8), Continuous <DedicatedBulkScanner/> (toggleable), Product Quick-Keys Grid (F10), Cart Line Table with "Last Sold: Rs X" pill, Customer & Mechanic Referral QR Banner, Totals & Applied Promo Pills, Offline TMP- Queue Badge, Live Manager Help 💬 Drawer.
+
+KPIs: Active Shift Sales Total, Cart Item Count, Subtotal / Tax / Discount / Net Payable (tabular-nums), Offline Queue Pending Count.
+
+Buttons: F2 Qty, F3 Discount, F4 Customer, F5 Price Check, F6 Hold/Park, F7 Recall, F8 Charge / Split Pay, F9 Note, F10 Quick Keys, 1-Click Alternates, Open Demands, Cash Drop, Lock Terminal.
+
+Menus: Cart Line ⋮ (Edit Price, Apply Line Discount, View Alternates, Remove Line [logged to pos_deleted_line_logs]); Header ⋮ (Reprint Last, No-Sale Drawer Open, Dual-Printer Settings, Shift Summary).
+
+Dropdowns: Customer Searchable Select (with ≤15s Quick-Create), Selling Unit (Piece/Set/Box), Salesman/Cashier Selector, Price Tier (Retail/Wholesale/VIP).
+
+Actions: Scan 3*SKU → adds qty 3 instantly; scan Mechanic Referral QR → applies buyer discount + tags mechanic commission; F8 → opens Split Payment modal; offline commit → saves to Dexie with TMP-{BRANCH}-{DEVICE}-{SEQ} and prints provisional non-fiscal receipt.
+
+Bulk Actions: Bulk camera scan staging grid → edit custom quantities → 1-click Add All to Cart; Multi-Customer Batch Invoicing.
+
+Forms: Quick-Create Customer inline form, Split Payment form, Manager Step-Up PIN/QR Override form.
+
+Validation Rules: Reject if shop_session.status !== 'OPEN'; block below-cost sale if product.allow_below_cost == false without Manager step-up; block discount if product.not_for_discount == true; block credit sale exceeding customer credit limit without override; validate sum(split_payments) >= net_total.
+
+Filters: Quick-Keys category filter; Held Bills filter by cashier/customer; Open Demands filter for active customer.
+
+Search Behaviour: Always-focused scan/search bar; supports SKU, OEM, 5 Barcodes, Weigh-Scale PLU prefix, Mechanic QR, Gift Card QR, and Urdu/Roman Urdu product names (<50ms local Dexie).
+
+Grid Columns: #, SKU / Item (with Last Sold pill & Alternates icon), Unit, Qty (click-to-select), Unit Price, Discount, Tax, Line Total, Remove.
+
+Mobile Layout: Touch-optimized tab switcher (Scan/Catalog | Cart (N) | Pay), bottom sticky Charge Rs X button, full-screen continuous camera scanner.
+
+Desktop Layout: Split 60% Cart & Customer Panel / 40% Quick-Keys, Fitment & Totals Panel; 8 cart tabs across top; F-key legend bar at bottom.
+
+Dependencies: Dexie 4 offline store, Local Device Agent (ESC/POS 80mm thermal + cash drawer + pole display), Signed Offline Policy Bundle (O1).
+
+Backend Services: ShopSessionGateService, PosCheckoutService, PromotionsEvaluatorService, MultiAuthorityFiscalService, InventoryLedgerService.
+
+Database Tables: shop_sessions, sales_invoices, sales_invoice_lines, pos_held_carts, pos_deleted_line_logs, drawer_logs, payments, fiscal_queue, referral_commissions, print_audit_logs.
+
+API Calls: POST /api/v1/pos/sales (with Idempotency-Key), POST /api/v1/pos/holds, POST /api/v1/pos/deleted-lines, GET /api/v1/pricing/calculate.
+
+Events: SaleCompleted, CartLineDeleted, HoldBillRemoved, FiscalInvoiceCleared.
+
+Notifications: Print Confirmation Toast + Copy Styled Text for WhatsApp; Real-time alert to Manager on Deleted Cart Line or Discount Override.
+
+Audit Logs: Immutable audit_events + pos_deleted_line_logs + print_audit_logs (with DUPLICATE / REPRINT # watermark tracking).
+
+Automation Triggers: Sale commit → auto-queue FBR/PRA fiscalization → auto-accrue 7-day Mechanic Commission → decrement RETAIL_COUNTER stock.
+
+Future Improvements: NFC tap-to-pay & RFID staff badge instant cashier switch (≤2s).
+
+Screen 03: Connected Demand → Bulk PO → Auto-Load GRN Workspace (SCR-PUR-WORKSPACE)
+Screen Name: Unified Purchasing & Auto-Load GRN Workspace (SCR-PUR-WORKSPACE)
+
+Business Purpose: Eliminates disconnected screen-hopping by unifying Multi-Item Customer Demands (#CD), Purchase Requisitions (#PR), Multi-Vendor Purchase Orders (#PO), 8-Stage Physical GRN (#GE -> #GRN), Landed Cost Allocation, and 3-Way Match inside one workspace.
+
+Module: Demand + Purchasing
+
+Navigation Path: Left Rail → Purchasing → Workspace (Tabs: Open Demands | Purchase Orders | Auto-Load GRN | Landed Cost & 3-Way Match | Supplier Ledger & Returns)
+
+Route: /app/purchasing
+
+Permission Requirements: demand.view, purchasing.po.create, purchasing.po.approve, purchasing.grn.receive, purchasing.grn.post, purchasing.landed_cost.
+
+User Roles: Owner, Manager, Warehouse / Storekeeper, Accountant.
+
+Widgets: Demand-to-PO Clustering Banner (✨ AI Group by Preferred Supplier), Continuous Bulk Scanner, Auto-Load GRN Tally Grid (Good / Quarantine-Damaged / Short / Excess), <OcrSplitReviewDrawer/> for Supplier Bills, Landed Cost Split Bar.
+
+KPIs: Open Demands Count, Pending PO Approvals, In-Transit PO Value, GRNs Pending Putaway, 3-Way Match Exceptions.
+
+Buttons: + New Demand, Convert Selected to Bulk PO, + New PO, 📷 OCR Scan Supplier Bill, Auto-Load PO into GRN, Post GRN & Update WAC, Notify Arrived Customers (WhatsApp).
+
+Menus: Row ⋮ (View Lineage #CD→#PO→#GRN, Split PO, Log Gate Entry #GE, Print PO, Share to Supplier Portal, 💬 Discuss).
+
+Dropdowns: Supplier (searchable, showing Main/Sub-Supplier & Credit Limit), Open PO Selector (auto-loads all lines into GRN), Warehouse Receiving Bay, Landed Cost Allocation Method (By Value / By Qty / By Weight).
+
+Actions: Select PO in GRN tab → all ordered lines auto-populate with zero re-typing; enter Good/Damaged/Short quantities inline (e.g., 180 ordered → 170 accepted, 5 quarantine, 10 short → PARTIAL_GRN); click Post GRN → updates MAIN_WAREHOUSE + QUARANTINE_DAMAGED, recalculates WAC, and triggers bilingual WhatsApp arrival alerts for linked #CD demands.
+
+Bulk Actions: Select N open demands → 1-click AI Bulk Multi-Vendor PO generation; bulk print bin putaway labels.
+
+Forms: Multi-Item Demand Form (unlimited catalog + unlisted parts + Bayana), Smart PO Form (with bonus_qty free scheme & price-delta badge), Auto-Load GRN Form, Landed Cost Form (FreightExp, LoadingExp, OtherExp).
+
+Validation Rules: PO exceeding po_approval_limit or po_budget_limits routes to Manager/Owner approval; GRN accepted + damaged + short must reconcile against ordered/excess; damaged qty > 0 requires damage reason & photo for QUARANTINE_DAMAGED.
+
+Filters: Status (DRAFT, PENDING_APPROVAL, SENT, PARTIAL_GRN, COMPLETED), Supplier, Branch, Linked Demand, Price Variance > 5%.
+
+Search Behaviour: Instant search by #CD/#PO/#GE/#GRN number, Supplier Name, SKU, OEM, or Barcode.
+
+Grid Columns: Doc #, Linked #CD, Supplier, Ordered Qty, Bonus Qty, Received (Good), Quarantine (Damaged), Short, Last Cost vs. Current Cost (Δ%), Landed Cost/Unit, Line Total, Status.
+
+Mobile Layout: Storekeeper tablet/mobile receiving mode with inline camera barcode scanner and large + / - tally steppers.
+
+Desktop Layout: Master-detail split workspace with top stage stepper (Demand -> PO -> Gate Entry -> GRN -> Putaway -> 3-Way Match) and right-side OCR bill image overlay.
+
+Dependencies: Hybrid OCR Pipeline (ADR-015), Supplier Portal ASN feed, WhatsApp/SMS Notification Ladder.
+
+Backend Services: ProcurementService, GrnAutoLoadService, LandedCostAllocatorService, ThreeWayMatchService, InventoryLedgerService.
+
+Database Tables: customer_demands, purchase_orders, purchase_order_lines, gate_entries, goods_receipts, goods_receipt_lines, landed_cost_allocations, supplier_bills, stock_movements.
+
+API Calls: POST /api/v1/demands/bulk-convert-po, POST /api/v1/purchase-orders, GET /api/v1/purchase-orders/{id}/grn-preload, POST /api/v1/grns, POST /api/v1/ocr/extract.
+
+Events: PoCreated, PoApproved, GrnPosted, DemandStockArrived.
+
+Notifications: Bilingual Arrival Alert to Customers; Supplier Discrepancy Notice on Short/Damaged GRN; Owner Alert on >5% Cost Hike.
+
+Audit Logs: Full 15-document lineage link (#CD -> #PR -> #PO -> #GE -> #GRN) + actor/timestamp/before-after snapshots.
+
+Automation Triggers: GrnPosted → auto-allocate reserved stock to linked #CD → trigger AutoMatchArrivedGrnToDemandsJob.
+
+Future Improvements: Automated EDI/ASN ingestion from major automotive OEM distributors.
+
+Screen 04: Shop Open/Close Gate & Shift Command Dashboard (SCR-SHOP-SUMMARY)
+Screen Name: Shop Open/Close Gate & Shift Command Dashboard (SCR-SHOP-SUMMARY / SCR-SHOP-GATE)
+
+Business Purpose: Enforces constitutional zero-activity gating when closed, guides opening float & hardware/FBR checks, tracks 10 live payment buckets, and executes blind PKR denomination cash closing with Manager/Owner variance approval.
+
+Module: Sales + Finance
+
+Navigation Path: Top Status Pill (Shop: OPEN / CLOSED) → Shift Command Dashboard
+
+Route: /pos/session
+
+Permission Requirements: pos.open_close_shift; variance override requires Manager/Owner step-up (pos.approve_shift_variance).
+
+User Roles: Owner, Manager, Cashier / Salesman, Accountant.
+
+Widgets: Non-Dismissible Closed-Shop Overlay (SCR-SHOP-GATE), 10-Bucket Segmented Payment Bar, Blind PKR Denomination Grid (5, 10, 20, 50, 100, 500, 1000, 5000, Other), Cash Drops/Skimming Log, Offline Queue Drain Verifier, Immutable Shift History Timeline.
+
+KPIs: Opening Float, Total Sales, Cash Collected, Bank/Raast, JazzCash/EasyPaisa/Card, Cheques, Credit/Khata Sales, Old Khata Recoveries, Petty Cash Payouts, Refunds/Voids, Expected vs. Counted Cash Variance.
+
+Buttons: Open Shop & Shift, Request Manager to Open, Record Cash Drop, Start Blind Closing Count, Approve Variance & Close, Print Z-Report (80mm/A4), Share WhatsApp Summary.
+
+Menus: Shift History ⋮ (View Z-Report, View Deleted Lines, View Audit Timeline, Export CSV).
+
+Dropdowns: Branch, Register/Terminal, Shift Cashier, Variance Reason Code.
+
+Actions: Blind count hides expected cash until submitted; if |variance| > policy_tolerance_pkr, blocks close until Manager/Owner enters PIN/QR + mandatory reason.
+
+Bulk Actions: Owner multi-branch closing status export.
+
+Forms: Opening Checklist Form, Blind Denomination Count Form, Cash Drop Form.
+
+Validation Rules: Cannot close shift while un-synced offline queue items remain unresolved (unless emergency policy override); mandatory reason code on any non-zero variance.
+
+Filters: Date Range, Branch, Cashier, Variance Status (Exact, Short, Over).
+
+Search Behaviour: Search by Shift ID, Cashier Name, or Date.
+
+Grid Columns: Shift #, Branch, Cashier, Opened At, Closed At, Opening Float, Net Cash Expected, Physical Counted, Variance, Approved By, Status.
+
+Mobile Layout: Owner mobile approval card for remote variance sign-off and live branch open/close status tiles.
+
+Desktop Layout: Two-column command dashboard (Left: Live 10-Bucket Breakdown & Gauges; Right: Blind Denomination Calculator & Shift Log).
+
+Dependencies: EnsureShopSessionOpen middleware, Local Device Agent (printer/drawer health), FBR queue monitor.
+
+Backend Services: ShopSessionGateService, DoubleEntryLedgerService, AutoReportingSchedulerService.
+
+Database Tables: shop_sessions, shop_session_counts, cash_drops, drawer_logs, audit_events.
+
+API Calls: POST /api/v1/shop-sessions/open, POST /api/v1/shop-sessions/{id}/cash-drop, POST /api/v1/shop-sessions/{id}/close-blind, POST /api/v1/shop-sessions/{id}/approve-variance.
+
+Events: ShopSessionOpened, CashDropRecorded, ShopSessionClosed, ShiftVarianceFlagged.
+
+Notifications: Auto-send Closing Z-Report via WhatsApp/Email/Google Sheets to Owner; instant push alert on variance breach.
+
+Audit Logs: Immutable append-only log of open, pause, handover, cash drop, blind count, variance approval, and Z-report print.
+
+Automation Triggers: ShopSessionClosed → dispatches OwnerClosingDigest & appends row to Owner Google Sheet.
+
+Future Improvements: Smart cash-counting machine serial port auto-fill.
+
+Screen 05: Field Sales & Supply Van End-of-Day Reconciliation (SCR-VAN-EOD)
+Screen Name: Field Sales & Supply Van EOD Settlement (SCR-VAN-EOD)
+
+Business Purpose: Executes the 10-step non-silent End-of-Day reconciliation of van stock custody (Expected = Opening + Issued + Received - Sold + Returned - Damaged - Expired ± Transfers) and cash/bank/cheque collections, locking discrepancies into an immutable #DS document.
+
+Module: Field + Inventory + Finance
+
+Navigation Path: Left Rail → Field Sales → Van Sessions → EOD Settlement
+
+Route: /app/field/eod-settlement/{vanSessionId}
+
+Permission Requirements: field.eod.reconcile, field.eod.approve_discrepancy.
+
+User Roles: Field Salesman, Warehouse / Storekeeper, Accountant, Manager, Owner.
+
+Widgets: Van Custody Formula Strip, Two-Column Physical Closing Tally (with Bulk Camera Scanner), Cash & Collections Reconciliation Panel, Route Expenses Approval Panel, Discrepancy Investigation Box.
+
+KPIs: Opening Stock, Issued (#SIV), Sold, Returned, Damaged/Quarantine, Expected Closing, Physical Counted, Discrepancy Units/PKR, Expected Cash Handover, Net Route Profitability.
+
+Buttons: Scan Closing Van Stock, Verify Collections, Approve Route Expenses, Lock Immutable #DS Settlement, Flag Shortage Investigation.
+
+Menus: Line ⋮ (View Original #SIV, Inspect Damage Photo, View Customer Invoice).
+
+Dropdowns: Van/Vehicle, Field Salesman, Route, Discrepancy Disposition (Charge to Salesman, Warehouse Investigation, Approved Write-Off).
+
+Actions: Zero silent overwrites—any mismatch (e.g., Expected 205 vs. Counted 185 = -20 units SHORTAGE_DISCREPANCY) forces explicit disposition and supervisor sign-off before releasing the van for next day's route.
+
+Bulk Actions: Bulk return unsold good stock back to MAIN_WAREHOUSE bin and damaged stock to QUARANTINE_DAMAGED.
+
+Forms: Physical Closing Count Form, Cash Handover Denomination Form, Discrepancy Sign-Off Form.
+
+Validation Rules: All route visits must be closed or marked missed with reason; all offline field drafts must be synced before closing.
+
+Filters: Filter lines by Discrepancy Only, Damaged/Expired, Sold.
+
+Search Behaviour: Scan SKU/Barcode or search product name to tally closing van stock.
+
+Grid Columns: SKU, Item, Opening, Issued (#SIV), Sold, Returned, Damaged, Expected Closing, Physical Count, Variance, Value Impact (PKR).
+
+Mobile Layout: Field Salesman mobile summary preview + digital handover signature.
+
+Desktop Layout: Full-width settlement workbench with sticky financial reconciliation summary footer.
+
+Dependencies: VanCustodyService, InventoryLedgerService, DoubleEntryLedgerService.
+
+Backend Services: VanEodReconciliationService, RouteProfitabilityService, InventoryLedgerService.
+
+Database Tables: van_sessions, van_issues, van_eod_settlements, field_collections, field_damages, route_expenses, stock_movements.
+
+API Calls: GET /api/v1/field/van-sessions/{id}/eod-preview, POST /api/v1/field/eod-settlement/{id}/submit, POST /api/v1/field/eod-settlement/{id}/approve.
+
+Events: VanEodSettled, VanShortageFlagged.
+
+Notifications: Instant Owner/Manager alert if stock or cash shortage exceeds threshold.
+
+Audit Logs: Immutable #DS document linked to #SR -> #SIV -> #DC -> #GP -> #DS.
+
+Automation Triggers: VanEodSettled → transfers remaining good stock VAN_ROUTE_STOCK -> MAIN_WAREHOUSE and damaged stock VAN_ROUTE_STOCK -> QUARANTINE_DAMAGED.
+
+Future Improvements: Automated GPS mileage vs. fuel expense anomaly scoring.
+
+Screen 06: Centralized AI Agent Control Center (SCR-AI-CONTROL)
+Screen Name: AI Agent Control Center (SCR-AI-CONTROL)
+
+Business Purpose: Governs all 15 specialized autonomous AI agents, the 4-step zero-cost-first execution chain, per-agent autonomy levels (L0–L4), model bindings, RBAC scopes, PKR/token budgets, and the Governed Self-Learning KB.
+
+Module: AI
+
+Navigation Path: Left Rail → AI & Automation → Agent Control Center
+
+Route: /app/ai/control-center
+
+Permission Requirements: ai.agents.configure, ai.agents.kill_switch, ai.kb.approve.
+
+User Roles: Owner, Manager (read/approve drafts only).
+
+Widgets: Global AI Kill Switch, 15-Agent Matrix Cards (Status, Autonomy Level, Model, Last Run, Pending Drafts), 4-Step Zero-Cost Router Gauge, Pending Drafts Approval Queue, KB Self-Learning Staging Queue.
+
+KPIs: Active Agents (N/15), Zero-Cost Local Resolution %, Monthly Cloud Spend vs. Cap (PKR), Pending Drafts, Approved vs. Rejected Accuracy %.
+
+Buttons: Emergency Kill Switch, Run Agent Now, Configure Model Chain, Review Pending Drafts, Approve KB Staging.
+
+Menus: Agent Card ⋮ (Edit Policy & Schedule, Bind Model, View Run Logs, Pause Agent, Test Dry-Run).
+
+Dropdowns: Autonomy Level (L0 Off, L1 Alert Only, L2 Draft Only, L3 Draft + Notify, L4 Policy-Auto Low-Risk), Provider (Local Vector, WebLLM WASM, Ollama, OpenAI, Claude, Cohere, OpenRouter).
+
+Actions: Clicking any pending draft opens side-by-side Generate -> Preview -> Edit -> Compare -> Approve -> Apply drawer.
+
+Bulk Actions: Bulk approve/reject low-risk KB staging entries or alert dismissals.
+
+Forms: Agent Policy Form, Provider API Key Vault Form (AES-256 encrypted), Token Budget Form.
+
+Validation Rules: Agent RBAC scope cannot exceed Owner-defined allow-list; core financial/stock mutations permanently locked to ≤ L3 (human approval mandatory).
+
+Filters: Agent Category (Operational Monitors | Strategic Intelligence), Status, Autonomy Level.
+
+Search Behaviour: Search agents, run logs, or KB documents.
+
+Grid Columns: Agent ID, Name, Category, Autonomy, Bound Model, Schedule, Runs (30d), Drafts Approved %, Cost (PKR), Toggle.
+
+Mobile Layout: Owner mobile approval feed for high-priority AI drafts & global kill switch.
+
+Desktop Layout: Control Tower grid with tabbed sub-views (15 Agents | Draft Queue | Self-Learning KB | Hybrid OCR | Cost Ledger).
+
+Dependencies: ZeroCostAiRouterService, ErpMcpServerService, SelfLearningKbService.
+
+Backend Services: AgentOrchestratorService, ZeroCostAiRouterService, PromptInjectionGuardService.
+
+Database Tables: ai_agents, ai_agent_runs, ai_drafts, ai_kb_documents, ai_kb_staging_queue, ai_token_ledgers.
+
+API Calls: GET /api/v1/ai/agents, PATCH /api/v1/ai/agents/{id}, POST /api/v1/ai/kill-switch, POST /api/v1/ai/drafts/{id}/approve.
+
+Events: AiDraftGenerated, AiDraftApproved, AiBudgetCapHit, AgentAnomalyFlagged.
+
+Notifications: Push alert on Fraud/Cash Variance detection or 80% token cap.
+
+Audit Logs: Every prompt, cited record ID, model used, draft diff, and human approver logged for 90 days (business actions 7 years).
+
+Automation Triggers: Scheduled cron or domain events (SaleCompleted, GrnPosted, TicketResolved) invoke subscribed agents.
+
+Future Improvements: Multi-agent A2A negotiation transcripts and automated A/B prompt accuracy scoring.
+
+2.5 Exhaustive Modal Specifications (Full Modal Documentation Rule)
+Modal Name	Trigger	Purpose	Fields & Default Values	Validation	Permissions	Save / Cancel Behaviour	API Calls & DB Writes	Events & Notifications	Error / Success States & Audit Logging
+Stock Adjustment Modal	Header Adjust, Row ⋮, Drawer quick action, or Bulk Bar	Math-verified stock qty correction with live valuation preview	Branch (active), SKU(s) (pre-populated), Adjustment Type (+Add/-Deduct, default -Deduct), Qty (blank, click-to-select), Reason Code (mandatory dropdown), Notes (optional)	Qty > 0; blocks negative resulting stock unless inventory.negative_override + Manager PIN/QR; Reason Code required	inventory.adjust; optional inventory.negative_override	Save (Ctrl+Enter): Inline <ActionButton/> spinner, commits, closes modal, flashes row green 1.5s, recalculates Health Bar. Cancel (Esc/outside-click): Prompts if dirty; auto-drafts in Dexie.	POST /api/v1/inventory/adjustments → writes stock_adjustments, stock_movements, updates stock_levels, posts variance journal_entries	Emits StockAdjusted; toast with [View in Ledger]	Error: Inline field errors, inputs preserved. Success: Toast + 1.5s row highlight. Audit: audit_events with before_json/after_json/reason_code.
+Stock Transfer Modal	Header Transfer, Row ⋮, Drawer, or Bulk Bar	Safe 2-sided branch/warehouse stock transfer	Source Branch (active), Destination Branch (intentionally blank), SKU(s) & Qty, Vehicle/Courier Ref, Notes	Destination ≠ Source; Destination required; qty <= available_qty	inventory.transfer.create	Save: Deducts available, increments in_transit, generates Transfer Slip. Cancel: Unsaved guard + Dexie auto-draft.	POST /api/v1/inventory/transfers → writes stock_transfers, stock_movements (transfer_out), updates stock_levels	Emits StockTransferred; notifies destination branch Storekeeper	Error: Insufficient stock inline error. Success: Printable Transfer Slip + toast. Audit: Full transfer lineage logged.
+Split Payment Modal	POS F8 Charge / Pay	Combine multiple payment instruments on one bill	Cash (default remaining), Card, Bank/Raast, JazzCash, EasyPaisa, Khata Credit, Gift Card, Reference #, Tendered & Change	sum(methods) >= net_total; Khata credit checked against customer credit limit; non-cash ref required if policy enabled	pos.sell; customers.credit_override if over limit	Save (Enter): Commits invoice (online or offline TMP-), fires opt-in auto-print 80mm receipt, kicks drawer. Cancel: Returns to active cart intact.	POST /api/v1/pos/sales (with Idempotency-Key) → writes sales_invoices, sales_invoice_lines, payments, stock_movements, fiscal_queue, referral_commissions	Emits SaleCompleted; fires FBR/PRA fiscalization + WhatsApp styled-text option	Error: Offline fallback saves cleanly to Dexie O1 queue without blocking counter. Success: Receipt preview + change banner. Audit: Full invoice + print audit log.
+Approval Step-Up Modal	High-risk action (Discount override, Negative stock, Void invoice, Shift variance, Credit override)	Inline <5s Manager/Owner authorization without leaving screen	Action Summary & Consequence Preview (read-only), Approver Auth (PIN / Passkey / Manager QR / RFID), Mandatory Reason Code, Note	Approver must hold target override permission; 5 failed PINs → 60s lockout	Approver role must satisfy target policy rule	Save: Returns signed short-lived override_token to parent action. Cancel: Aborts high-risk mutation safely.	POST /api/v1/auth/step-up → writes approval_requests, audit_events	Emits StepUpApproved / StepUpDenied; notifies Owner if above PKR threshold	Error: Invalid PIN/insufficient role inline shake. Success: Parent action proceeds immediately. Audit: Logs actor_user_id, override_user_id, client_ip, reason_code.
+Contextual Discuss / Help Modal (💬)	💬 icon on any screen, header, or table row	Context-aware team collaboration & customer ticketing without losing place	Active Record Chip (auto-attached e.g. #PO-1042), Lane Tab (Amber Internal Team Note vs. Blue Customer Reply), Message (supports # record mentions & @ staff mentions), Attachments	Message or attachment required; strict lane guard prevents external send from Amber tab	messaging.internal_note; messaging.reply_external	Save: Appends to record timeline & Messenger inbox in real time. Cancel: Auto-drafts unsent message in Dexie.	POST /api/v1/messaging/messages → writes messages or internal_notes	Emits InternalNoteAdded / MessageSent; pings @mentioned staff	Error: Retry queue if offline. Success: Blue-tick delivery state. Audit: Immutable communication history on entity.
+2.6 Exhaustive Form Specifications (Full Form Documentation Rule)
+Form 01: Multi-Item Customer Demand Form (SCR-DEM-MULTI)
+Field Name	Field Type	Required	Validation	Default Value	Source Table	Destination Table	Dependencies	Permissions	Business Rules
+demand_no	Auto/Override Text	Yes	Unique per (business_id, demand_no)	Next #CD-{BRANCH}-{SEQ}	numbering_sequences	customer_demands	Numbering Engine	demand.create	Supports AUTO_WITH_MANUAL_OVERRIDE
+customer_id	Searchable Select + Quick-Create	Yes	Exists in customers	Walk-in or active POS customer	customers	customer_demands	Customer 360	demand.create	Displays current Khata balance & phone actions
+lines[].entry_mode	Toggle (Catalog / Unlisted Custom)	Yes	Enum	Catalog	—	customer_demand_lines	—	demand.create	Unlimited rows; zero item cap
+lines[].product_id	Searchable Multi-Select / Bulk Scan	Conditional	Required if Catalog	Null	products	customer_demand_lines	Dexie 4 Catalog	demand.create	Bulk camera scan appends multiple lines at once
+lines[].custom_part_name	Text + Vehicle Fitment + Photo	Conditional	Required if Unlisted	Null	—	customer_demand_lines	File Storage	demand.create	Captures unlisted auto parts + photo for supplier sourcing
+lines[].required_qty	Decimal (18,4)	Yes	> 0	1	—	customer_demand_lines	—	demand.create	Demand stays OPEN until delivered_qty >= required_qty
+lines[].target_price_minor	Currency (PKR)	No	>= 0	Last sold / Retail	product_prices	customer_demand_lines	Pricing Engine	demand.create	Click-to-select numeric input
+bayana_advance_minor	Currency (PKR)	No	>= 0	0	—	payments + customer_demands	Shop Session Open Gate	pos.sell	Non-zero Bayana requires OPEN shop session & posts advance receipt
+Form 02: Add / Edit Product & Marketplace Pricing Form (SCR-PROD-DETAIL)
+Field Name	Field Type	Required	Validation	Default Value	Source Table	Destination Table	Dependencies	Permissions	Business Rules
+product_code	Auto/Override Text	Yes	UNIQUE(business_id, product_code)	Next SKU pattern	numbering_sequences	products	Numbering Engine	catalogue.create	Preserves legacy Candela codes; 1-click Copy
+product_name	Trilingual JSON (en, ur, roman_ur)	Yes	en min 2 chars	Blank	—	products	✨ AI Auto-Fill	catalogue.create	Inline ✨ drafts description & image
+barcodes[]	Multi-Tag / Camera Scan	No	String-safe (zero sci-notation)	Blank	—	product_barcodes	Bulk Scanner	catalogue.create	Supports 5+ Customer/OEM SKU codes (barcodes.csv)
+category_id / sub_category_id	Searchable Select	Yes	Valid FK	Last used	categories	products	—	catalogue.create	—
+brand_id / supplier_id	Searchable Select	No	Valid FK	Null	brands, suppliers	products	—	catalogue.create	Links default vendor for AI Bulk PO
+vehicle_fitments[]	Multi-Row (Make/Model/Year/Engine)	No	Valid year range	Blank	vehicle_catalog	product_vehicle_fitments	Fitment Finder	catalogue.create	Indexed for My Garage storefront search
+cost_price_minor	Currency (PKR)	Yes	>= 0	0	—	products	RBAC Hidden Field	catalogue.view_cost_margin	Completely stripped from unauthorized roles
+wholesale_price_minor / retail_price_minor	Currency (PKR)	Yes	Warn if Cost > Wholesale or Wholesale > Retail	Calculated from target margin	—	product_prices	Margin Calculator	catalogue.create	Flags pricing anomalies inline
+guardrail_flags	Checkboxes (not_for_discount, allow_price_change, allow_below_cost, blocked_for_sale, blocked_for_po)	No	Boolean	false	—	products	Promotions Engine	catalogue.override_guardrails	Enforced deterministically in POS & Storefront
+marketplace_prices[]	Dynamic Channel Grid (Daraz/Shopify/Woo/Amazon/PakWheels/OLX)	No	Net profit preview	Auto-computed	marketplace_fee_schedules	product_prices	Live Fee Engine	catalogue.edit	Deducts Daraz ~35% fees + GST + Sec 6A WHT to show exact Net Profit
+hs_code / pct_code	Text	Conditional	8-digit PCT format if FBR active	Category default	tax_codes	products	FBR/PRA Pack	catalogue.edit	Mandatory pre-submission check for Tier-1 FBR
+ARTIFACT 03: SYSTEM REQUIREMENTS SPECIFICATION (SRS)
+3.1 Canonical Functional Requirements Register (184 Core + 12 v3.3.5 + Stage 1 Additions)
+Success Criteria (SUC-01..07): 5-line cash checkout ≤20s median / ≤35s p90; 4-hour offline outage 100% survivability with 0 duplicate invoices; daily shift cash reconciliation 0 unexplained diff; fiscal clearance ≥99.5%; stock accuracy ≥98%; Owner daily business answer ≤60s; UI confusion tickets ≤2/user/mo.
+
+Auth & Zero-Trust (PRD-AUTH-001..010): Server-side __Host- HttpOnly/Secure/SameSite=Lax cookies + CSRF for web; RS256 JWT/OIDC & scoped hbc_live_* tokens for mobile/API/plugins; WebAuthn Passkeys + 2s PIN switch (5 fails → 60s lock); server-side object/field/action RBAC (D-93); step-up auth + reason + audit; 120s auto-lock; silent device telemetry & approval (Tauri HWID/MAC, Capacitor App Attest, WebAuthn); ≤60s session/device revocation.
+
+Offline-First & Sync (PRD-OFF-001..013, PRD-SYN-001..007): 4 per-module offline classes (O1/FULL, O2/CAPTURE, O3/READ, O4/ONLINE); server-signed offline policy bundle; clock rollback >5min forces revalidation; Dexie 4 (web) + SQLite (Capacitor/Tauri) with navigator.storage.persist() & 80% storage guard; TMP-{BRANCH}-{DEVICE}-{SEQ} provisional receipts never written into fiscal fields; 5x idempotent replay = 1 effect; monotonic cursor delta (<20KB idle day); >2% 24h conflict kill-switch; 5 configurable conflict policies (LWW, Highest Role, Approval, Manual, Field Merge); optional Google Apps Script/Sheets continuity failover (D-33) with epoch fencing.
+
+Four Isolated Order Categories (PRD-ORD-010, D-100):
+
+#CD Customer Demand: Zero immediate stock move; optional Bayana advance.
+
+#PO Purchase Order (via #PR): Increments incoming_qty and AP expectation.
+
+#SO / #INV Sales Order / Invoice: Deducts physical stock (RETAIL_COUNTER or MAIN_WAREHOUSE or VAN_ROUTE_STOCK), posts revenue & AR/Khata.
+
+#MP Marketplace Order: Strictly reserves existing physical stock (available -> reserved) with zero automatic PO creation on out-of-stock SKUs.
+
+15-Document Immutable Lineage (PRD-ARC-013, D-103): #CD-1001 (Demand) → #PR-1001 (Requisition) → #PO-1001 (Purchase Order) → #GE-1001 (Gate Entry) → #GRN-1001 (Goods Receipt) → #PUT-1001 (Bin Putaway) → #SO-1001 (Sales Order) → #PKW-1001 (Pick Wave) → #PCK-1001 (Pack QC) → #INV-1001 (Invoice) → #DC-1001 (Delivery Challan) → #GP-1001 (Gate Pass) → #POD-1001 (Proof of Delivery) → #RMA-1001 (Return & Inspection) → #DS-1001 (Daily/Van Settlement).
+
+3.2 Contextual Multi-Window UI Engine & Adaptive Frontend Standards
+5 Zero-Context-Loss Laws: Users inspect related records, edit inline, discuss with staff (💬), invoke AI (✨), and run actions without abandoning their active screen.
+
+10 Supported Window & Panel Types: Mini Modal, Standard Modal, Large Detail Modal, Pop-up Window, Left Slide-In Panel, Right Slide-In Drawer (200ms ease-out), Bottom Sheet, Top-Down Panel, Expandable Contextual Panel, Nested Detail View—all managed by one central capture-phase LIFO dismiss.ts stack (Esc + outside-click with unsaved-data warning + Dexie auto-draft).
+
+4 Structural Themes × 8 Flagship Skins (17 Total in tokens.ts):
+
+Themes (Structure Only): -HBC-Core-OS (desktop/Electron movable panels, side/bottom docks, Chrome-style multi-tabs, 3-state left rail, Ctrl+K, 9-dot switcher), -HBC-Classic-Desk (multi-tab/split-view), -HBC-Touch-Flow (POS/tablet), -HBC-Focus-Zen (minimal).
+
+Flagship Skins (Visuals Only, Light/Dark): -HBC-Core-Slate (default), -HBC-Auto-Carbon, -HBC-Bazaar-Gold, -HBC-Aurora-AI, -HBC-Emerald-Ledger, -HBC-Industrial-Steel, -HBC-Midnight-Pro, -HBC-Minimal-Paper.
+
+Typography & Motion Floors: Mandatory ≥16px mobile body / ≥14px desktop body / ≥450 weight mobile & dark; subtle Google/Gemini-style activity-aware edge animations governed by Owner/User sliders (0–100%, zero hardcoding).
+
+Capability-Driven Adaptive PWA + Native Handoff: Progressive enhancement via viewport/touch/feature detection (not UA-only). Explicit iOS Safari vs. Android Chrome PWA boundaries: Capacitor 8.6 handles guaranteed background GPS, Bluetooth/USB ESC-POS printing, continuous high-FPS barcode scanning, and hardware device attestation; Tauri 2.12 handles desktop HWID/MAC telemetry, dual-printer ESC-POS/A4 routing, and local SQLite cache.
+
+3.3 Non-Functional Requirements (NFRs) & Performance SLO Budgets
+Metric / Category	Strict Production Target	Enforcement / Verification
+Local POS Search (20k SKUs)	≤ 50 ms p95	Dexie 4 indexed prefix/trigram search
+Server Search (50k SKUs)	≤ 150 ms p95 (≤ 300 ms complex filter)	MySQL FULLTEXT (Profile 1) / Meilisearch (Profile 2)
+POS Checkout Commit	≤ 250 ms p95 online / ≤ 150 ms offline	Single-transaction ledger + async fiscal/webhook outbox
+40-Line Pricing Evaluation	≤ 150 ms p95	In-memory Laravel PromotionsEvaluator / Dexie bundle
+List Views (100k rows)	≤ 300 ms API / > 55 fps UI scroll	Cursor pagination + virtualized TanStack Table
+Dashboard Rollups (500k invoices)	≤ 250 ms p95	Pre-aggregated kpi_rollups_daily materialized rollups
+JS Bundle Budgets	≤ 200 KB POS gzip / ≤ 120 KB Shell	Vite 8 (Rolldown) route-level code splitting
+Core Web Vitals	LCP ≤ 2.0s, INP ≤ 200ms, CLS ≤ 0.1	Lighthouse CI gate
+Security Standard	OWASP ASVS 5.0.0 Level 2 (183 L2 + 70 L1)	Argon2id, AES-256 vault, WAF, HMAC webhooks, daily hash-chained audit_events
+Rate Limits	60 req/min user, 300/min terminal, 5 logins/15m, 5 exports/hr	Query-cost point throttler + Redis/DB sliding window
+Availability & DR	99.5% uptime; Cloud RPO ≤ 5m / RTO ≤ 30m; Branch RPO 0 / RTO ≤ 5m	Multi-target AES-256 backups (Local/NAS/Drive/Dropbox/OneDrive/S3)
+Compliance Retention	7y Business, 6y Fiscal, 12m Security, 90d AI Logs	WORM-capable archival & automated retention jobs
+ARTIFACT 04: SOFTWARE ARCHITECTURE DOCUMENT (SAD)
+4.1 All 19 Required Architectural Views Summary
+C4 Context: Actors (Owner, Manager, Cashier, Accountant, Field Salesman, Storekeeper, Driver, Support Agent, Supplier, Wholesale Dealer, Retail Customer, Mechanic) interacting via Web/PWA/Mobile/Desktop/Extension with Haseeb Autos ERP and external systems (FBR/PRA/KPRA/SRB, Daraz/Shopify/WooCommerce/Amazon/PakWheels/OLX, Meta WhatsApp/IG, JazzCash/EasyPaisa/Raast, Google Maps/OSM, Cloud Storage/Sheets, Optional Cloud LLMs).
+
+C4 Container: Layer 3 Decoupled Headless Frontends (WEB-ERP, WEB-POS, WEB-STORE, APP-WMS, APP-FIELD, APP-DELIVERY, PORTAL-VENDOR, PORTAL-CUSTOMER, APP-MSG, EXT-PRICE) → API Gateway (Nginx/Caddy/Traefik) → Layer 1+2 Laravel 13.x 15-Module Modular Monolith + Queue Workers + Reverb/SSE + Hybrid OCR + Local Ollama → Multi-DB Persistence (MariaDB 10.11 Primary + Adapter-Supported MySQL/PG/SQL Server/MongoDB) + Redis/Meilisearch.
+
+C4 Component (6-Layer Clean Modular Monolith): Presentation/API (Controllers, OpenAPI 3.1.0 DTOs) → Application/Use-Case (Commands, Actions, Policies) → Domain (Pure Entities, Value Objects, Business Rules, Domain Events) → Persistence Contracts (Repository Interfaces) → Infrastructure (Laravel Eloquent/DB Adapters, Queue, Cache, Mail) → Integration (External Ports & Adapters). Future NestJS or ASP.NET Core hosts implement the identical OpenAPI & Domain contracts without rewriting business rules.
+
+C4 Code: Module directory /app/Modules/{Module}/ containing Domain/, Application/Actions/, Application/Services/, Infrastructure/Repositories/, Infrastructure/Http/Controllers/, Events/, Policies/, module.json. Strict Pest/Deptrac CI rule forbids cross-module Model imports.
+
+Microservices / Polyglot Strangler-Fig Architecture: Modular Monolith stays primary to avoid distributed-transaction bloat on low-spec hardware, while Nginx/Traefik + shared RS256 JWT/OIDC + Redis Streams/RabbitMQ allow offloading heavy modules (e.g., /api/v1/ai/*, /api/v1/ocr/* in Node/Python or /api/v1/finance/* in ASP.NET Core) transparently with zero frontend change.
+
+Modular Monolith Architecture: 15 isolated domain modules sharing 1 immutable Layer 1 Core Engine (TenantContext, Auth, PolicyEngine, EventBus, AuditChain, NumberingEngine, PluginRegistry).
+
+Plugin Architecture: Declarative plugin.json manifest + App ID + Scoped hbc_live_* Bearer Token + HMAC-SHA256 Webhooks + should_render UI slots + 4-stage non-destructive lifecycle (install -> disable -> uninstall -> purge_data).
+
+Event Bus Architecture: Transactional Outbox pattern (outbox_events table written inside the same DB transaction as state mutation) → post-commit dispatcher emits 64 typed domain events across 13 families to internal listeners, Reverb/SSE invalidation hints (no PII), and signed external webhooks with exponential backoff + DLQ.
+
+Workflow Engine Architecture: Visual Automation Canvas + Odoo-inspired Prompt-to-JSON Workflow Compiler producing inspectable, deterministic workflow_definitions JSON (zero arbitrary PHP/JS eval), executed by a stateful automation_runs engine with step retries and compensating rollback steps (Medusa v2 pattern).
+
+Notification Architecture: Cheapest-Channel Escalation Ladder (in-app -> WebPush/ntfy -> SMS -> WhatsApp Cloud API -> Email), deduplication window, consent & quiet-hours guard, monthly PKR budget caps, and honest queued/sent/delivered/read telemetry.
+
+Search Architecture: Dual-tier: Offline <50ms Dexie 4 trigram/prefix index on client; Server-side MySQL FULLTEXT (Profile 1 Shared Hosting) or Meilisearch + Laravel Scout (Profile 2 VPS) with Urdu Nastaliq & Roman Urdu phonetic normalizer.
+
+Analytics & BI Architecture: Incremental kpi_rollups_daily materialized tables powering ≤250ms p95 dashboards; OpenRouter-style Top-9 + Others stacked BI visualizations with D-83 accessible table fallback and "✨ Ask This Chart" contextual AI drill-down.
+
+AI Agent Architecture: 4-Step Zero-Cost-First Router (Local Vector -> WebLLM 0.2.85 -> Ollama -> Laravel\Ai Cloud) + 15 Orchestrated Agents inside SCR-AI-CONTROL governed by L0–L4 autonomy, One-Way Intelligence Law, and A2A handoffs.
+
+MCP Architecture: Internal ERP MCP Server exposing RBAC-filtered, read-first and draft-only tools (search_inventory, get_khata_aging, draft_bulk_po, calculate_daraz_margin, inspect_shift_variance) with strict prompt-injection defense and schema validation; zero direct destructive SQL tools.
+
+Mobile Sync Architecture: Dexie 4 (PWA) / SQLite (Capacitor/Tauri) local-first store → Idempotent Outbox (Idempotency-Key + TMP- refs) → Monotonic Cursor Delta Pull (<20KB idle day) → 5 Configurable Conflict Policies + >2% 24h Conflict Kill-Switch + optional Google Sheets failover.
+
+Multi-Tenant Architecture: Day-1 business_id global scope + composite unique/FK keys + tenant-prefixed Redis/Queues (t:{business_id}:) + Hybrid Routing (Shared DB for Free/Starter/Pro; automatic db_connection_name switch to Dedicated DB for Enterprise plans).
+
+Self-Hosted Architecture: Two verified profiles: Profile 1 Shared Hosting (PHP 8.4 + MariaDB 10.11 + DB Queue via cron + DB Cache + FULLTEXT + Conditional Polling/SSE) and Profile 2 Linux VPS (Docker Compose + Caddy + Redis/Horizon + Meilisearch + Reverb + Local Ollama + PaddleOCR).
+
+White-Label Architecture: Tenant-scoped custom domains (SCR-DOMAIN-* with automated DNS/SSL verification), zero-code Theme/Skin token overrides, custom logos/favicons/PWA manifests, custom email/WhatsApp sender identities, and OEM package bundling (SCR-WHITELABEL, SCR-OEM-PACKAGE).
+
+Marketplace Architecture: Two-sided: (a) Internal App Marketplace (plugin.json semver signed bundles, plan-gated installation); (b) External 10-Channel E-Commerce Hub (Daraz, Shopify, WooCommerce, Amazon, eBay, TikTok, PakWheels, OLX, Meta, WEB-STORE) with webhook ingestion + mandatory polling backstop (D-62) and #MP no-auto-PO isolation.
+
+4.2 Three-Way Database Independence & 9-Step Controlled DB Migration
+The core strictly separates three independent engines:
+
+Database Abstraction Layer: Repository interfaces + ANSI-portable SQL (no engine-specific ENUMs or business-logic stored procedures) + capability detection (supports_json_index, supports_acid_multi_doc, supports_for_update).
+
+Schema Intelligence & Adaptation Engine: Inspects connected engine/version, discovers tables/columns/indexes/FKs, computes structural diffs, maintains versioned schema metadata, and never mutates schemas destructively without explicit admin approval.
+
+9-Step Controlled DB Migration Studio (SCR-DB-ENGINE): (1) Inspect source schema → (2) Analyze tables/FKs/indexes/types → (3) Map to destination engine types → (4) Generate destination DDL → (5) Stream-migrate data → (6) Validate row counts/checksums/FK integrity → (7) Report engine incompatibilities (e.g., MongoDB replica-set requirement for multi-doc ACID accounting) → (8) Generate rollback snapshot → (9) Require explicit Owner approval before switching active connection (zero silent switches).
+
+4.3 Mandatory Architectural Diagrams (Mermaid + Draw.io XML + SVG)
+Diagram 01: C4 System Context & 3-Layer Decoupled Ecosystem Architecture
+1. Mermaid Source (Draw.io Compatible)
+Mermaid
+graph TD;
+    Owner[Owner / Manager / Staff]-->L3_ERP[Layer 3: WEB-ERP & WEB-POS];
+    FieldStaff[Field Salesman / Storekeeper / Driver]-->L3_MOB[Layer 3: PWA & Capacitor Apps];
+    Customers[Wholesale Dealers & Retail Buyers]-->L3_STORE[Layer 3: WEB-STORE & Messenger];
+    Suppliers[Suppliers & Vendors]-->L3_VND[Layer 3: PORTAL-VENDOR];
+    L3_ERP-->GW[API Gateway: OpenAPI 3.1.0 + RS256 JWT];
+    L3_MOB-->GW;
+    L3_STORE-->GW;
+    L3_VND-->GW;
+    GW-->L2_PLG[Layer 2: 15 Modules, Plugins & Packs];
+    L2_PLG-->L1_CORE[Layer 1: Immutable Core Engine];
+    L1_CORE-->DB[(Multi-DB Adapter: MariaDB / PG / MSSQL / Mongo)];
+    L1_CORE-->BUS[Transactional Outbox & Event Bus];
+    BUS-->TAX[FBR / PRA / KPRA / SRB Fiscal APIs];
+    BUS-->MKT[Daraz / Shopify / Woo / Amazon / PakWheels];
+    BUS-->MSG[WhatsApp Cloud / IG / SMS / Email];
+    L1_CORE-->AI[4-Step Zero-Cost AI & 3-Tier Hybrid OCR];
+2. Draw.io XML
+XML
+<mxfile host="app.diagrams.net" modified="2026-12-11T10:45:00.000Z" agent="HaseebAutosERP" version="24.0.0">
+  <diagram id="c4-context-3layer" name="C4 Context &amp; 3-Layer Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n1" value="Layer 3: Headless Clients&#xa;(WEB-ERP, WEB-POS, WEB-STORE, Mobile PWAs, Extension)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="40" width="680" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" value="API Gateway (Nginx / Caddy / Traefik)&#xa;OpenAPI 3.1.0 | RS256 JWT | Scoped hbc_live_* Tokens | Shop Gate 423" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="140" width="560" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="Layer 2: 15 Domain Modules &amp; Installable Plugins&#xa;(POS, Inventory, Demand, Purchasing, WMS, Field Vans, Finance, Messenger, AI, Country/Industry Packs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="235" width="680" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="n4" value="Layer 1: Immutable Core Engine (6-Layer Clean Modular Monolith)&#xa;Tenant Isolation | AccessPolicyConfig | Event Bus | Audit Chain | Numbering | Schema Intelligence" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="340" width="680" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="n5" value="Multi-DB Adapters&#xa;(MariaDB / MySQL / PG / MSSQL / Mongo)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="160" y="455" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="n6" value="4-Step Zero-Cost AI &amp; 3-Tier Hybrid OCR&#xa;(Vector / WebLLM / Ollama / Cloud)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="400" y="465" width="210" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="n7" value="External Adapters&#xa;(FBR/PRA, Daraz/Shopify, WhatsApp/IG, Maps)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="640" y="465" width="200" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n4" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="n4" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+3. SVG Specification
+
+Diagram 02: End-to-End 15-Document Operational Lineage & Offline Sync Flow
+1. Mermaid Source (Draw.io Compatible)
+Mermaid
+graph LR;
+    CD[#CD Customer Demand]-->PR[#PR Requisition];
+    PR-->PO[#PO Bulk Multi-Vendor PO];
+    PO-->GE[#GE Gate Entry];
+    GE-->GRN[#GRN Physical Tally & WAC];
+    GRN-->PUT[#PUT Bin Putaway];
+    GRN-->QUAR[QUARANTINE_DAMAGED];
+    PUT-->SO[#SO / #INV POS & Storefront];
+    PUT-->VAN[#SIV + #GP Van Custody Issue];
+    SO-->PKW[#PKW Wave Pick & #PCK QC];
+    PKW-->DC[#DC Challan & #POD Delivery];
+    VAN-->EOD[#DS Non-Silent Van EOD];
+    SO-->FBR[FBR/PRA Fiscal Queue];
+    SO-->RMA[#RMA Return & Inspection];
+2. Draw.io XML
+XML
+<mxfile host="app.diagrams.net" modified="2026-12-11T10:45:00.000Z" agent="HaseebAutosERP" version="24.0.0">
+  <diagram id="doc-lineage-15" name="15-Document Immutable Lineage">
+    <mxGraphModel dx="1200" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="500">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="d1" value="#CD Demand" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="20" y="140" width="110" height="50" as="geometry"/></mxCell>
+        <mxCell id="d2" value="#PR -&gt; #PO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="160" y="140" width="110" height="50" as="geometry"/></mxCell>
+        <mxCell id="d3" value="#GE -&gt; #GRN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="300" y="140" width="120" height="50" as="geometry"/></mxCell>
+        <mxCell id="d4" value="#PUT Bin Putaway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="450" y="140" width="130" height="50" as="geometry"/></mxCell>
+        <mxCell id="d5" value="QUARANTINE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="450" y="230" width="130" height="45" as="geometry"/></mxCell>
+        <mxCell id="d6" value="#SO / #INV&#xa;(Shop Gate + FBR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="620" y="80" width="140" height="55" as="geometry"/></mxCell>
+        <mxCell id="d7" value="#SIV + #GP&#xa;(Van Custody, 0 Rev)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="620" y="200" width="140" height="55" as="geometry"/></mxCell>
+        <mxCell id="d8" value="#PKW -&gt; #PCK -&gt; #DC -&gt; #POD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="800" y="80" width="190" height="55" as="geometry"/></mxCell>
+        <mxCell id="d9" value="#DS Non-Silent Van EOD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="800" y="200" width="190" height="55" as="geometry"/></mxCell>
+        <mxCell id="d10" value="#RMA Return &amp; Inspection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="1030" y="140" width="160" height="50" as="geometry"/></mxCell>
+        <mxCell id="l1" edge="1" parent="1" source="d1" target="d2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l2" edge="1" parent="1" source="d2" target="d3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l3" edge="1" parent="1" source="d3" target="d4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l4" edge="1" parent="1" source="d3" target="d5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l5" edge="1" parent="1" source="d4" target="d6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l6" edge="1" parent="1" source="d4" target="d7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l7" edge="1" parent="1" source="d6" target="d8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l8" edge="1" parent="1" source="d7" target="d9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l9" edge="1" parent="1" source="d8" target="d10"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+3. SVG Specification
+
+ARTIFACT 05: DATABASE DESIGN DOCUMENT (DDD)
+5.1 Global Database Design Standards
+Primary Production Engine: MariaDB 10.11.19+ (proven in CI across MySQL 8.4 LTS and PostgreSQL 16; adapter-ready for SQL Server and Replica-Set MongoDB).
+
+Table Count: 193 baseline tables (179 core + 9 i18n + 5 B-01) expanded to 214+ tables covering Stage 1 Additions (Field Vans, AI Control Center, Hybrid OCR, Design Studios, Multi-DB Schema Intelligence, SaaS Control Plane, Candela/MintPOS/myPOS/InstaMsgs parity).
+
+Primary Keys: CHAR(26) ULIDs (lexicographically sortable, offline-safe, zero auto-increment collision across devices).
+
+Money & Quantities: Strict BIGINT minor units (_minor, e.g., paisa) or DECIMAL(18,4)—floating-point (FLOAT/DOUBLE) strictly prohibited.
+
+Timestamps: UTC TIMESTAMP (created_at, updated_at, deleted_at) + 5 standard sync columns (sync_version, sync_cursor, origin_device_id, offline_temp_ref, last_synced_at).
+
+Lookup Tables over Engine ENUMs: All statuses/states use VARCHAR(40) validated against lookup tables or application enums for 100% cross-DB portability.
+
+Tenant Isolation: Every operational table includes business_id CHAR(26) NOT NULL as the leading column of composite indexes and composite unique constraints (UNIQUE(business_id, code)). Foreign keys enforce (business_id, parent_id) integrity.
+
+Soft Delete Strategy: deleted_at TIMESTAMP NULL on master records (products, customers, suppliers, users, branches); hard deletes and soft deletes are strictly forbidden on immutable ledger tables (stock_movements, journal_entries, journal_lines, audit_events, print_audit_logs, pos_deleted_line_logs)—corrections occur exclusively via reversing entries.
+
+Optimistic Locking & Versioning: row_version INT UNSIGNED NOT NULL DEFAULT 1 checked via If-Match ETag header on concurrent edits; policy_versions and schema_versions maintain immutable version history.
+
+5.2 Core Canonical DDL (ANSI-Portable SQL)
+SQL
+-- 1. LANDLORD TENANCY & HYBRID SAAS CONTROL PLANE (Module #1)
+CREATE TABLE businesses (
+    id CHAR(26) PRIMARY KEY,
+    slug VARCHAR(80) NOT NULL UNIQUE,
+    legal_name VARCHAR(180) NOT NULL,
+    ntn_number VARCHAR(30) NULL,
+    strn_number VARCHAR(30) NULL,
+    base_currency CHAR(3) NOT NULL DEFAULT 'PKR',
+    db_routing_mode VARCHAR(20) NOT NULL DEFAULT 'SHARED', -- SHARED | DEDICATED
+    db_connection_name VARCHAR(64) NULL,
+    custom_domain VARCHAR(180) NULL UNIQUE,
+    status VARCHAR(24) NOT NULL DEFAULT 'ACTIVE',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE subscription_plans (
+    id CHAR(26) PRIMARY KEY,
+    code VARCHAR(40) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    price_monthly_minor BIGINT NOT NULL DEFAULT 0,
+    max_branches INT NOT NULL DEFAULT 1,
+    max_users INT NOT NULL DEFAULT 5,
+    max_skus INT NOT NULL DEFAULT 5000,
+    allow_custom_domain TINYINT(1) NOT NULL DEFAULT 0,
+    enabled_modules_json JSON NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. MANDATORY SHOP SESSION GATE & PKR DENOMINATION BLIND CLOSING
+CREATE TABLE shop_sessions (
+    id CHAR(26) PRIMARY KEY,
+    business_id CHAR(26) NOT NULL,
+    branch_id CHAR(26) NOT NULL,
+    terminal_id CHAR(26) NOT NULL,
+    opened_by_user_id CHAR(26) NOT NULL,
+    closed_by_user_id CHAR(26) NULL,
+    variance_approved_by CHAR(26) NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'OPEN', -- OPEN | CLOSING_COUNT | VARIANCE_REVIEW | RECONCILED_CLOSED
+    opening_float_minor BIGINT NOT NULL DEFAULT 0,
+    expected_cash_minor BIGINT NOT NULL DEFAULT 0,
+    counted_cash_minor BIGINT NULL,
+    variance_minor BIGINT NULL,
+    variance_reason_code VARCHAR(40) NULL,
+    offline_temp_ref VARCHAR(64) NULL,
+    opened_at TIMESTAMP NOT NULL,
+    closed_at TIMESTAMP NULL,
+    CONSTRAINT fk_shop_sess_biz FOREIGN KEY (business_id) REFERENCES businesses(id)
+);
+CREATE INDEX idx_shop_sess_active ON shop_sessions (business_id, branch_id, status);
+
+CREATE TABLE shop_session_counts (
+    id CHAR(26) PRIMARY KEY,
+    business_id CHAR(26) NOT NULL,
+    shop_session_id CHAR(26) NOT NULL,
+    count_type VARCHAR(16) NOT NULL, -- OPENING | CLOSING
+    qty_pkr_5 INT NOT NULL DEFAULT 0,
+    qty_pkr_10 INT NOT NULL DEFAULT 0,
+    qty_pkr_20 INT NOT NULL DEFAULT 0,
+    qty_pkr_50 INT NOT NULL DEFAULT 0,
+    qty_pkr_100 INT NOT NULL DEFAULT 0,
+    qty_pkr_500 INT NOT NULL DEFAULT 0,
+    qty_pkr_1000 INT NOT NULL DEFAULT 0,
+    qty_pkr_5000 INT NOT NULL DEFAULT 0,
+    other_cash_minor BIGINT NOT NULL DEFAULT 0,
+    total_counted_minor BIGINT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_ssc_sess FOREIGN KEY (shop_session_id) REFERENCES shop_sessions(id)
+);
+
+-- 3. HYBRID 3-TIER PRODUCT CATALOGUE + GUARDRAILS + VEHICLE FITMENT
+CREATE TABLE products (
+    id CHAR(26) PRIMARY KEY,
+    business_id CHAR(26) NOT NULL,
+    product_code VARCHAR(64) NOT NULL,
+    oem_code VARCHAR(64) NULL,
+    name_i18n JSON NOT NULL, -- {"en": "...", "ur": "...", "roman_ur": "..."}
+    category_id CHAR(26) NOT NULL,
+    sub_category_id CHAR(26) NULL,
+    brand_id CHAR(26) NULL,
+    default_supplier_id CHAR(26) NULL,
+    size_label VARCHAR(40) NULL,
+    color_label VARCHAR(40) NULL,
+    made_in VARCHAR(60) NULL,
+    hs_pct_code VARCHAR(20) NULL,
+    conversion_factor DECIMAL(18,4) NOT NULL DEFAULT 1.0000,
+    cost_price_minor BIGINT NOT NULL DEFAULT 0,
+    wholesale_price_minor BIGINT NOT NULL DEFAULT 0,
+    retail_price_minor BIGINT NOT NULL DEFAULT 0,
+    tax_pct_cash DECIMAL(6,3) NOT NULL DEFAULT 18.000,
+    tax_pct_card DECIMAL(6,3) NOT NULL DEFAULT 18.000,
+    not_for_discount TINYINT(1) NOT NULL DEFAULT 0,
+    allow_price_change TINYINT(1) NOT NULL DEFAULT 1,
+    allow_below_cost TINYINT(1) NOT NULL DEFAULT 0,
+    blocked_for_sale TINYINT(1) NOT NULL DEFAULT 0,
+    blocked_for_po TINYINT(1) NOT NULL DEFAULT 0,
+    is_weighted TINYINT(1) NOT NULL DEFAULT 0,
+    tare_weight_grams INT NOT NULL DEFAULT 0,
+    custom_attributes_json JSON NULL,
+    row_version INT NOT NULL DEFAULT 1,
+    deleted_at TIMESTAMP NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_prod_biz_code UNIQUE (business_id, product_code)
+);
+CREATE INDEX idx_prod_biz_cat ON products (business_id, category_id, deleted_at);
+
+CREATE TABLE product_vehicle_fitments (
+    id CHAR(26) PRIMARY KEY,
+    business_id CHAR(26) NOT NULL,
+    product_id CHAR(26) NOT NULL,
+    vehicle_make VARCHAR(60) NOT NULL,
+    vehicle_model VARCHAR(80) NOT NULL,
+    year_from SMALLINT NOT NULL,
+    year_to SMALLINT NOT NULL,
+    engine_spec VARCHAR(60) NULL,
+    CONSTRAINT fk_fit_prod FOREIGN KEY (product_id) REFERENCES products(id)
+);
+CREATE INDEX idx_fit_lookup ON product_vehicle_fitments (business_id, vehicle_make, vehicle_model, year_from, year_to);
+
+-- 4. IMMUTABLE 5-LOCATION INVENTORY LEDGER (Zero Parallel Ledgers)
+CREATE TABLE stock_movements (
+    id CHAR(26) PRIMARY KEY,
+    business_id CHAR(26) NOT NULL,
+    branch_id CHAR(26) NOT NULL,
+    product_id CHAR(26) NOT NULL,
+    location_type VARCHAR(32) NOT NULL, -- MAIN_WAREHOUSE | RETAIL_COUNTER | VAN_ROUTE_STOCK | PACKING_DISPATCH | QUARANTINE_DAMAGED
+    bin_id CHAR(26) NULL,
+    batch_id CHAR(26) NULL,
+    movement_type VARCHAR(32) NOT NULL, -- opening | grn | van_issue | transfer_out | transfer_in | sale | dispatch | return | adjust | scrap
+    qty_delta DECIMAL(18,4) NOT NULL,
+    unit_cost_minor BIGINT NOT NULL,
+    ref_doc_type VARCHAR(32) NOT NULL,
+    ref_doc_id CHAR(26) NOT NULL,
+    reason_code VARCHAR(40) NULL,
+    actor_user_id CHAR(26) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX idx_stk_mov_prod ON stock_movements (business_id, branch_id, product_id, created_at);
+
+-- 5. COUNTER ANTI-THEFT (Candela & MintPOS Parity)
+CREATE TABLE pos_deleted_line_logs (
+    id CHAR(26) PRIMARY KEY,
+    business_id CHAR(26) NOT NULL,
+    branch_id CHAR(26) NOT NULL,
+    shop_session_id CHAR(26) NOT NULL,
+    cart_tab_id VARCHAR(32) NOT NULL,
+    product_id CHAR(26) NOT NULL,
+    qty DECIMAL(18,4) NOT NULL,
+    unit_price_minor BIGINT NOT NULL,
+    actor_user_id CHAR(26) NOT NULL,
+    client_ip VARCHAR(45) NULL,
+    deleted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 6. DOUBLE-ENTRY ACCOUNTING & 4-LEVEL COA WITH BS/P&L NOTES
+CREATE TABLE coa_accounts (
+    id CHAR(26) PRIMARY KEY,
+    business_id CHAR(26) NOT NULL,
+    parent_id CHAR(26) NULL,
+    level_depth TINYINT NOT NULL, -- 1 Main, 2 Sub, 3 SubSub, 4 SubSubDetail
+    account_code VARCHAR(32) NOT NULL,
+    account_name VARCHAR(150) NOT NULL,
+    account_type VARCHAR(20) NOT NULL, -- ASSET | LIABILITY | EQUITY | REVENUE | EXPENSE
+    dr_bs_note_id VARCHAR(20) NULL,
+    cr_bs_note_id VARCHAR(20) NULL,
+    pl_note_id VARCHAR(20) NULL,
+    is_system TINYINT(1) NOT NULL DEFAULT 0,
+    CONSTRAINT uq_coa_code UNIQUE (business_id, account_code)
+);
+
+CREATE TABLE journal_entries (
+    id CHAR(26) PRIMARY KEY,
+    business_id CHAR(26) NOT NULL,
+    branch_id CHAR(26) NOT NULL,
+    voucher_no VARCHAR(64) NOT NULL,
+    voucher_date DATE NOT NULL,
+    ref_doc_type VARCHAR(32) NULL,
+    ref_doc_id CHAR(26) NULL,
+    narration VARCHAR(500) NULL,
+    total_debit_minor BIGINT NOT NULL,
+    total_credit_minor BIGINT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'POSTED',
+    created_by CHAR(26) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT chk_je_balanced CHECK (total_debit_minor = total_credit_minor),
+    CONSTRAINT uq_je_voucher UNIQUE (business_id, voucher_no)
+);
+
+-- 7. IMMUTABLE HASH-CHAINED AUDIT LOG & ACTIVITY TRAIL
+CREATE TABLE audit_events (
+    id CHAR(26) PRIMARY KEY,
+    business_id CHAR(26) NOT NULL,
+    branch_id CHAR(26) NULL,
+    shop_session_id CHAR(26) NULL,
+    actor_user_id CHAR(26) NOT NULL,
+    override_user_id CHAR(26) NULL,
+    actor_role VARCHAR(40) NOT NULL,
+    device_id CHAR(26) NULL,
+    surface_id VARCHAR(32) NOT NULL,
+    entity_type VARCHAR(64) NOT NULL,
+    entity_id CHAR(26) NOT NULL,
+    action VARCHAR(64) NOT NULL,
+    before_json JSON NULL,
+    after_json JSON NULL,
+    reason_code VARCHAR(40) NULL,
+    ip_or_geo VARCHAR(80) NULL,
+    offline_epoch BIGINT NULL,
+    prev_hash CHAR(64) NOT NULL,
+    event_hash CHAR(64) NOT NULL,
+    server_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX idx_audit_entity ON audit_events (business_id, entity_type, entity_id, server_timestamp);
+5.3 Views, Triggers, Stored Procedures & Multi-DB Portability Matrix
+Views (Parameterized Application Rollups Only): Zero ALTER VIEW mutations. Read-only materialized rollup tables (kpi_rollups_daily, vw_stock_health_summary, vw_khata_aging_summary) always require WHERE business_id = ?.
+
+Triggers: Minimal, portable safety triggers only:
+
+trg_audit_events_no_update_delete: Blocks UPDATE/DELETE on audit_events and stock_movements at DB level.
+
+trg_sync_watermark_guard: Adapted from MintPOS update_modified_column()—prevents infinite sync loops by bumping sync_cursor only when non-sync columns change.
+
+Stored Procedures Policy: Business logic stored procedures (Candela's 291 T-SQL procs) are strictly rejected to preserve 3-engine SQL portability and automated Pest testing. Only atomic row-locked sequence allocation (SELECT last_seq FROM numbering_sequences WHERE ... FOR UPDATE) runs inside Laravel DB transactions.
+
+Multi-DB Engine Type Parity Matrix:
+
+Logical Type	MariaDB 10.11 / MySQL 8.4	PostgreSQL 16	SQL Server 2022	MongoDB 7+ (Replica Set Only)
+ULID PK	CHAR(26)	CHAR(26)	NCHAR(26)	string (_id)
+Money (Minor)	BIGINT	BIGINT	BIGINT	Int64 (NumberLong)
+Quantity	DECIMAL(18,4)	NUMERIC(18,4)	DECIMAL(18,4)	Decimal128
+JSON Metadata	JSON (LONGTEXT check)	JSONB (GIN indexed)	NVARCHAR(MAX) + ISJSON	Native BSON Document
+ACID Multi-Row Lock	SELECT ... FOR UPDATE	SELECT ... FOR UPDATE	WITH (UPDLOCK, ROWLOCK)	Multi-doc ACID Session (Replica Set mandatory)
+ARTIFACT 06: API SPECIFICATION (OPENAPI 3.1.0)
+6.1 Global OpenAPI 3.1.0 Contract Rules
+Base URL: [https://api.haseebautos.com/v1](https://api.haseebautos.com/v1) (598+ operations across 476+ paths + Stage 1 Expansion Groups).
+
+Standard Response Envelope: { "data": {...}, "meta": { "cursor": "...", "has_more": true, "policy_revision": "sha256:..." }, "error": null }.
+
+Mandatory Headers: Authorization: Bearer <JWT|hbc_live_*>, X-Business-Id, X-Branch-Id, X-Device-Id, Idempotency-Key (mandatory on all POST/PUT financial/stock mutations), If-Match / If-None-Match (optimistic locking & ETag 304), X-HBC-Api-Version: 2026-12-01.
+
+Error Contract: RFC 7807 JSON Problem Details + machine-readable remediation (e.g., HTTP 423 Locked { "code": "SHOP_SESSION_CLOSED", "remediation": "OPEN_SHOP" }).
+
+Webhook Signing: All 64 outbound events across 13 families signed with X-HBC-Signature: t=<unix>,v1=HMAC_SHA256(secret, timestamp + "." + raw_body) with exponential backoff (10s, 60s, 5m, 30m, 2h) and Dead Letter Queue replay.
+
+6.2 Exhaustive Endpoint Specifications (Full API Documentation Rule)
+API 01: Commit POS Sale (Online & Offline Replay)
+Endpoint: /api/v1/pos/sales
+
+Method: POST
+
+Headers: Authorization, X-Business-Id, X-Branch-Id, X-Device-Id, Idempotency-Key (required), Content-Type: application/json
+
+Request:
+
+JSON
+{
+  "shop_session_id": "01JEX9A1B2C3D4E5F6G7H8J9K0",
+  "offline_temp_ref": "TMP-MC-POS01-00042",
+  "customer_id": "01JEX000000000000000000012",
+  "referral_mechanic_id": "01JEX000000000000000000088",
+  "lines": [
+    { "product_id": "01JEXPROD001", "qty": 2, "unit_code": "PC", "unit_price_minor": 185000, "discount_minor": 5000 }
+  ],
+  "payments": [
+    { "method": "CASH", "amount_minor": 200000 },
+    { "method": "JAZZCASH", "amount_minor": 165000, "reference": "JC-998123" }
+  ],
+  "override_token": null
+}
+Response (201 Created):
+
+JSON
+{
+  "data": {
+    "invoice_id": "01JEXINV0001",
+    "invoice_no": "INV-MC-26-00412",
+    "offline_temp_ref": "TMP-MC-POS01-00042",
+    "net_total_minor": 365000,
+    "fiscal_status": "QUEUED",
+    "fbr_uin": null,
+    "warranty_qr_url": "https://haseebautos.com/w/01JEXINV0001",
+    "commission_accrued_minor": 7300
+  },
+  "meta": { "idempotent_replay": false },
+  "error": null
+}
+Validation: Active OPEN shop session; sum(payments) >= net_total; product blocked_for_sale == false; margin floor & discount guardrails unless valid override_token; customer credit limit check for KHATA payment leg.
+
+Errors: 401 Unauthorized, 403 Forbidden (missing pos.sell or discount ceiling breach), 422 Unprocessable Entity (validation/stock shortage), 423 Locked (SHOP_SESSION_CLOSED), 409 Conflict (idempotency payload mismatch).
+
+Permissions: pos.sell (+ optional pos.override_discount_ceiling via override_token).
+
+Events: SaleCompleted, StockLevelChanged, ReferralCommissionAccrued, FiscalInvoiceQueued.
+
+Rate Limits: 300 req/min per enrolled POS terminal.
+
+Usage: Called by WEB-POS on checkout and by Dexie 4 outbox worker during offline O1 reconnect replay.
+
+API 02: Auto-Load PO into Physical GRN & Post
+Endpoint: /api/v1/grns
+
+Method: POST
+
+Headers: Authorization, X-Business-Id, X-Branch-Id, Idempotency-Key
+
+Request:
+
+JSON
+{
+  "purchase_order_id": "01JEXPO00045",
+  "gate_entry_id": "01JEXGE00019",
+  "supplier_bill_no": "SUP-INV-7741",
+  "landed_costs": { "freight_minor": 450000, "loading_minor": 100000, "other_minor": 50000, "allocation_basis": "VALUE" },
+  "lines": [
+    { "po_line_id": "01JEXPOL01", "accepted_qty": 170, "damaged_qty": 5, "short_qty": 10, "bonus_qty": 10, "damage_reason": "CRUSHED_BOX", "bin_id": "01JEXBIN_A04" }
+  ]
+}
+Response (201 Created): Returns grn_no, status (PARTIAL_GRN / COMPLETED), updated weighted_avg_cost_minor per SKU, quarantine_movement_ids, and matched_demand_ids ready for bilingual WhatsApp arrival alerts.
+
+Validation: PO must be APPROVED/SENT/PARTIAL_GRN; damaged_qty > 0 requires damage_reason; bin_id must belong to branch MAIN_WAREHOUSE.
+
+Errors: 403 Forbidden, 404 Not Found, 409 Conflict (PO already fully received), 422 Unprocessable Entity.
+
+Permissions: purchasing.grn.receive, purchasing.grn.post.
+
+Events: GrnPosted, LandedCostAllocated, DemandStockArrived, StockLevelChanged.
+
+Rate Limits: 60 req/min per user.
+
+Usage: Called by SCR-PUR-WORKSPACE (Auto-Load GRN tab) and /wh/receive mobile app.
+
+API 03: Submit Non-Silent Van End-of-Day Settlement
+Endpoint: /api/v1/field/eod-settlement/{vanSessionId}/submit
+
+Method: POST
+
+Headers: Authorization, X-Business-Id, X-Branch-Id, Idempotency-Key
+
+Request: { "counted_lines": [{ "product_id": "01JEXPROD001", "physical_closing_qty": 185 }], "cash_handed_over_minor": 14200000, "discrepancy_disposition": "INVESTIGATION_REQUIRED", "supervisor_override_token": "..." }
+
+Response (200 OK): Returns immutable #DS settlement ID, exact formula breakdown (Expected 205 vs Counted 185 = -20 SHORTAGE_DISCREPANCY), cash variance, and net route profitability.
+
+Validation: All offline field transactions synced; if any stock or cash discrepancy exists, discrepancy_disposition + supervisor token mandatory.
+
+Errors: 403 Forbidden, 409 Conflict (pending offline sync), 422 Unprocessable Entity (unexplained shortage).
+
+Permissions: field.eod.reconcile, field.eod.approve_discrepancy.
+
+Events: VanEodSettled, VanShortageFlagged.
+
+Rate Limits: 30 req/min per user.
+
+Usage: Called by SCR-VAN-EOD to close daily supply van sessions.
+
+API 04: Invoke Embedded Contextual AI (4-Step Zero-Cost Router)
+Endpoint: /api/v1/ai/invoke
+
+Method: POST
+
+Headers: Authorization, X-Business-Id, X-Branch-Id
+
+Request: { "touchpoint": "INV_PRICING_CALC", "entity_type": "product", "entity_id": "01JEXPROD001", "prompt": "Suggest competitive Daraz FBD price keeping 18% net margin", "preferred_tier": "ZERO_COST_FIRST" }
+
+Response (200 OK): Returns { "draft_id": "01JEXDRF01", "tier_executed": "LOCAL_OLLAMA", "cost_pkr_minor": 0, "confidence": 0.94, "citations": ["marketplace_fee_schedules:daraz_2026", "competitor_price_feeds:01JEX..."], "draft_payload": { "suggested_daraz_price_minor": 295000, "net_margin_pct": 18.2 } }.
+
+Validation: Prompt injection sanitizer; strips cost_price from context if caller lacks catalogue.view_cost_margin; checks monthly token/PKR cap.
+
+Errors: 403 Forbidden, 429 Too Many Requests (AI budget cap reached), 503 Service Unavailable (fallback to Step 1 deterministic rules).
+
+Permissions: ai.use_inline.
+
+Events: AiDraftGenerated.
+
+Rate Limits: 60 req/min per user (subject to tenant token ledger).
+
+Usage: Invoked by all 17 inline ✨ AI touchpoints across the ERP.
+
+API 05: Live Marketplace Fee, Tax & Net Margin Calculator
+Endpoint: /api/v1/pricing/marketplace-margin
+
+Method: POST
+
+Headers: Authorization, X-Business-Id, X-Branch-Id
+
+Request: { "cost_price_minor": 120000, "target_margin_pct": 20.0, "channel": "DARAZ_FBD", "category_id": "01JEXCAT_BRAKES", "is_atl_filer": true, "province": "PUNJAB" }
+
+Response (200 OK): Returns exact breakdown: commission_pct, fbd_pick_pack_minor, provincial_gst_pct (16%), fbr_sec6a_wht_pct, suggested_selling_price_minor, net_profit_minor, competitor_lowest_minor, and undercut_warning.
+
+Validation: cost_price_minor >= 0; valid channel enum (DARAZ_FBM, DARAZ_FBD, SHOPIFY, WOOCOMMERCE, AMAZON_FBA, PAKWHEELS, OLX).
+
+Errors: 403 Forbidden (if caller lacks catalogue.view_cost_margin), 422 Unprocessable Entity.
+
+Permissions: catalogue.view_cost_margin.
+
+Events: None (stateless read calculation).
+
+Rate Limits: 120 req/min per user.
+
+Usage: Called live inside SCR-PROD-DETAIL and SCR-INV-PRICING.
+
+ARTIFACT 07: PLUGIN SDK SPECIFICATION
+7.1 Declarative Plugin Manifest (plugin.json)
+Every internal optional module, Country Pack (e.g., Pakistan FBR/PRA/KPRA/SRB), Industry Pack (e.g., Haseeb Autos Auto-Parts), external marketplace connector, and third-party addon registers via a signed plugin.json manifest:
+
+JSON
+{
+  "plugin_id": "hbc.pack.pakistan-fiscal",
+  "name": "Pakistan Multi-Authority Fiscal Pack (FBR / PRA / KPRA / SRB)",
+  "version": "1.2.0",
+  "type": "country_pack",
+  "min_core_version": "3.3.5",
+  "author": "Haseeb Autos Platform Team",
+  "signature_ed25519": "base64:...",
+  "required_permissions": ["finance.tax.configure", "sales.invoices.read"],
+  "api_token_scopes": ["fiscal:write", "invoices:read"],
+  "events_subscribed": ["SaleCompleted", "RmaCompleted"],
+  "events_emitted": ["FiscalInvoiceCleared", "FiscalInvoiceRejected"],
+  "dexie_namespace": "plg_pk_fiscal_",
+  "ui_slots": [
+    {
+      "slot_id": "pos.receipt.footer",
+      "component": "FbrQrFooterBlock",
+      "should_render": { "policy": "tax.fbr_enabled == true" }
+    },
+    {
+      "slot_id": "settings.tax.tabs",
+      "component": "PakistanTaxAuthoritiesTab",
+      "should_render": { "permission": "finance.tax.configure" }
+    }
+  ],
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "authority": { "type": "string", "enum": ["FBR", "PRA", "KPRA", "SRB"] },
+      "pos_id": { "type": "string" },
+      "pct_default": { "type": "string" },
+      "offline_max_hours": { "type": "integer", "default": 24 }
+    }
+  }
+}
+7.2 4-Stage Non-Destructive Plugin Lifecycle & Security Sandbox
+Install (POST /api/v1/plugins/install): Verifies Ed25519 bundle signature, checks min_core_version & SaaS plan entitlements, provisions App ID + scoped hbc_live_* Bearer token (shown once, stored SHA-256 hashed) + HMAC-SHA256 webhook secret, runs isolated plugin migrations (plg_* tables), and registers UI slots.
+
+Disable (POST /api/v1/plugins/{id}/disable): Immediately revokes active routes, UI slots, and webhook subscriptions while 100% preserving all historical transactions, invoices, and ledgers (D-103).
+
+Uninstall (DELETE /api/v1/plugins/{id}): Removes runtime registration and tokens while retaining archived business data for 7-year compliance.
+
+Purge Data (Owner Step-Up Only): Explicitly drops plg_* isolated tables only after 2FA Owner confirmation and pre-purge AES-256 backup snapshot.
+
+Zero Arbitrary Code Execution (D-39): Admin GUI plugins render strictly from declarative settings_schema, JSON workflow rules, and pre-compiled signed UI slot bundles—no eval() or raw PHP injection.
+
+7.3 Official TypeScript Client & Plugin SDK (packages/api-client & packages/plugin-sdk)
+Auto-Generated OpenAPI Client: openapi-typescript generates strongly-typed fetch/TanStack Query hooks from Laravel Scramble's OpenAPI 3.1.0 schema in CI.
+
+Plugin SDK Primitives: Exports defineHbcPlugin(), useHbcSlotContext(), useHbcPolicy(), createPluginDexieStore('plg_<appId>_'), and verifyHbcWebhookSignature(rawBody, header, secret).
+
+ARTIFACT 08: IMPLEMENTATION ROADMAP
+8.1 Phased Delivery Plan & Verified Execution Order
+Phase / Milestone	Duration	Exact Deliverables & Modules Built	Mandatory Exit Quality Gate
+Milestone 0: Core Engine & Multi-Tenant Foundation	Weeks 1–3	Layer 1 Laravel 13.x 15-Module Skeleton; Day-1 business_id Tenant Isolation + Hybrid DB Connection Resolver; Stateless RS256 JWT + __Host- Cookie Auth; Pure-JSON AccessPolicyConfig (ADR-012/013); Immutable Hash-Chained audit_events; Auto-Numbering Engine; OpenAPI 3.1.0 Scramble CI Pipeline; MariaDB 10.11 + PG 16 + MySQL 8.4 CI Portability Suite.	Cross-Tenant Isolation CI Test Gate (Tenant A vs. Tenant B returns 404/0 rows across 100% of endpoints); Pest Architecture Test blocking cross-module Model imports.
+Milestone 1: Theme/Skin Engine & Core UI Primitives	Weeks 4–6	-HBC- Theme/Skin Token Engine (4 Structural Themes × 8 Flagship Skins Light/Dark + 4 Language Modes + <bdi dir="ltr"> + 16px+ mobile floors + Motion Sliders); Core Primitives (DataAwareTable, SearchableMultiSelect, DedicatedBulkScanner, QuickViewDrawer 200ms, ActionGuardModal LIFO dismiss.ts, ActionButton, CopyableValue, ContactActionPopover, HoverActionTrigger ⌄/⋮, DirtyStatusBar + Dexie 4 Auto-Draft, UniversalOutputBar).	A1–A15 Playwright shell & primitive conformance tests; ≤120KB shell JS budget; WCAG 2.2 AA contrast verification on all 8 skins.
+Milestone 2: Zero-Trust Shell, Shop Gate & Module #1 SaaS	Weeks 7–9	-HBC-Core-OS Shell (movable panels, docks, Chrome-style multi-tabs, Ctrl+K, 9-dot switcher) + switchable -HBC-Classic-Desk; Zero-Trust Login, Silent Device Telemetry (SCR-SEC-DEVICES), Terminal Lock; Mandatory Shop Open/Close Gate (SCR-SHOP-GATE, SCR-SHOP-SUMMARY with PKR blind denomination count); 10-Scope Owner Power Panel; Module #1 SaaS-Control (Business -> Plan -> PlanSubscribe).	HTTP 423 Shop Gate verified across all write endpoints; Blind variance Manager step-up verified; Policy Draft→Diff→Publish→Rollback verified.
+Milestone 3: Core Operational Workspaces & Real Data	Weeks 10–14	Real 423-SKU + 445-barcode clean seeding (sci-notation fixed); Unified Inventory Workspace (SCR-STOCK + Item 360° + Adjust/Transfer + Live Daraz/GST/Sec 6A Margin Calculator); Counter POS Terminal (SCR-POS 8-tab multi-cart, F2–F10, Split Payment, Offline O1 TMP- queue, Mechanic Referral QR, pos_deleted_line_logs, 80mm receipt); Connected Demand → Bulk PO → Auto-Load GRN (SCR-PUR-WORKSPACE + 8-stage physical GRN + Landed Cost).	5-line POS checkout ≤20s; 4-hour offline outage 100% replay with 0 duplicates; Concurrent Coupon SELECT FOR UPDATE lock test; 180-unit GRN canonical split test (170 good / 5 quarantine / 10 short).
+Milestone 4: WMS, Field Vans, Finance, Tax & Design Studios	Weeks 15–19	Dedicated Mobile-First /wh/* App (4-stage flow + Empty-Start 2-Col Pick Gate); Field Sales & Supply Van Management (/field/*, /driver/*, 14-step Custody Issue, Pluggable Map Adapter, 10-step Non-Silent Van EOD Settlement #DS); Finance & Double-Entry GL (4-Level COA BS/P&L notes, Bank Recon, PDC Bounce→Khata Reopen, GMROI); Pakistan Country Pack (FBR/PRA/KPRA/SRB offline queue); 12-Output Visual Design Studios (SCR-STD-*); Backup Hub & OpenSpout Import/Export.	Canonical Van EOD test (320-120+10-5=205 vs 185 = explicit 20 SHORTAGE_DISCREPANCY); PDC bounce auto-reopens Khata; 50k-row CSV import runs in O(1) memory; FBR QR verified.
+Milestone 5: Storefront, 10-Channel Sync, Messenger, 15-Agent AI & OCR	Weeks 20–24	Decoupled WEB-STORE (My Garage Fitment, Stateless Guest Cart Merge) + PORTAL-VENDOR + 10-Channel Marketplace Connectors (#MP no-auto-PO) + Competitor Price-Tracking MV3 Extension; 3-Mode Contextual Messenger (Amber Internal vs. Blue External lane isolation, WhatsApp/IG API, Visual Automation Canvas); 15-Agent AI Control Center (SCR-AI-CONTROL + 4-Step Zero-Cost Router + ERP MCP Server + Self-Learning KB) + 3-Tier Hybrid OCR; Schema Intelligence & 9-Step Controlled DB Migration Studio; Capacitor 8.6 & Tauri 2.12 native builds.	Zero internal-note leak across API serializers; 15 agents pass One-Way Intelligence Law audit; Tier C OCR extracts Urdu/handwritten supplier chits; 9-step MariaDB→PostgreSQL controlled migration verified with 0 row loss; all 82 Acceptance Sentences green.
+8.2 Deployment Profiles & Team Workstream Ownership
+Profile 1 (Shared Hosting / Low-Spec Local Shop): PHP 8.4 + MariaDB 10.11.19 + DB Queue (cron) + DB Cache + MySQL FULLTEXT + Conditional Polling/SSE + Tier A WASM OCR + Step 1–2 Zero-Cost AI (Local Vector + WebLLM).
+
+Profile 2 (Enterprise SaaS Linux VPS): Docker Compose behind Caddy + Redis & Laravel Horizon + Meilisearch & Scout + Laravel Reverb WebSockets + Local Ollama + PaddleOCR PP-StructureV3/Qwen3-VL + Linux auditd & eBPF FIM + Automated Multi-Target AES-256 Backups.
+
+Workstream Ownership: Backend Core Team (Laravel 13 + OpenAPI + Multi-DB) · Frontend & Design Systems Team (React 19 + -HBC-Core-OS + Dexie 4) · Mobile/Desktop Team (Capacitor 8.6 + Tauri 2.12 + Local Device Agent) · Extension Team (Manifest V3

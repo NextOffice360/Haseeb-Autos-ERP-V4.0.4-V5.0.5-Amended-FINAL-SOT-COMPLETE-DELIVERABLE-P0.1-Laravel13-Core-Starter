@@ -1,0 +1,23 @@
+%% Screen Flow - POS Family
+%% Source document: /03-UX/Screen-Flows.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SF-POS.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    pos(SCR-POS main)
+    cho(SCR-POS-CHOOSER)
+    cus(SCR-POS-CUSTOMER)
+    dem(SCR-POS-DEMANDS)
+    held(SCR-POS-HELD)
+    pay(SCR-POS-PAY)
+    rec(SCR-POS-RECEIPT)
+    ret(SCR-RETURN)
+    ses(SCR-CASH session)
+    pos -- "ambiguous scan" --> cho
+    pos -- "F2" --> cus
+    pos -- "outstanding" --> dem
+    pos -- "F4" --> held
+    pos -- "F9" --> pay
+    pay --> rec
+    pos --> ret
+    ses -- "open shift" --> pos
+    rec -- "close shift" --> ses

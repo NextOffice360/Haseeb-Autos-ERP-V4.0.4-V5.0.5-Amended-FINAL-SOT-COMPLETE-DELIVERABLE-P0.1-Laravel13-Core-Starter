@@ -1,0 +1,43 @@
+%% Modular Monolith - 15 Domain Modules
+%% Source document: /04-ARCHITECTURE/Master-SAD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-MODMONO.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph LR;
+    gw[Caddy TLS + WAF]
+    api[Laravel 13 modular monolith]
+    m1(Identity)
+    m2(Catalogue)
+    m3(Pricing)
+    m4(Inventory)
+    m5(Purchasing)
+    m6(Sales)
+    m7(Customers)
+    m8(Field)
+    m9(Finance)
+    m10(Growth)
+    m11(Messaging)
+    m12(AI)
+    m13(Platform)
+    m14(Integrations)
+    m15(Vendor)
+    bus[(Outbox + event rows (same TX))]
+    gw --> api
+    m1 -- "published interface only" --> api
+    m2 --> api
+    m3 --> api
+    m4 --> api
+    m5 --> api
+    m6 --> api
+    m7 --> api
+    m8 --> api
+    m9 --> api
+    m10 --> api
+    m11 --> api
+    m12 --> api
+    m13 --> api
+    m14 --> api
+    m15 --> api
+    m6 -- "domain events" --> bus
+    m5 --> bus
+    m4 --> bus
+    m9 --> bus

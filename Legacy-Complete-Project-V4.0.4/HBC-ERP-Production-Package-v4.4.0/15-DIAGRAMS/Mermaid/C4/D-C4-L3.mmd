@@ -1,0 +1,28 @@
+%% C4 Components - Level 3 (inside the API)
+%% Source document: /04-ARCHITECTURE/Component-Architecture.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-C4-L3.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    ten[Tenant context resolver]
+    authz[Policy + field-level permission engine]
+    price[Pricing resolution service]
+    tax[Tax resolution service]
+    stock[Stock posting service]
+    post[Journal poster - balanced only]
+    sync[Sync ingest + conflict classifier]
+    qar[Quarantine manager - 423 disputes]
+    bg[Break-glass governor]
+    aud[Audit recorder]
+    ntf[Notification dispatcher]
+    plug[Plugin host]
+    trc[ULID trace middleware]
+    ten --> authz
+    authz --> price
+    authz --> stock
+    authz --> post
+    stock --> sync
+    sync --> qar
+    qar -- "escalation path" --> bg
+    post --> aud
+    plug -- "declared scopes" --> authz
+    trc -- "mints + propagates X-Request-Id" --> ten

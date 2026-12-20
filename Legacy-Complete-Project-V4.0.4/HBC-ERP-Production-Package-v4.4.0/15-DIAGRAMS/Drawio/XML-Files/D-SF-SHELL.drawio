@@ -1,0 +1,29 @@
+<mxfile host="app.diagrams.net" version="24.7.5">
+  <diagram id="D-SF-SHELL" name="Screen Flow - Shell + Navigation">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n_login" value="SCR-LOGIN" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="900" y="40" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_shell" value="SCR-SHELL app shell" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="900" y="190" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_search" value="SCR-SEARCH" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="30" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_cmd" value="SCR-CMD palette" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="320" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_notif" value="SCR-NOTIF" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="610" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_sync" value="SCR-SYNC centre" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="900" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_conf" value="SCR-CONFLICT resolution" style="rounded=1;arcSize=18;fillColor=#F8CECC;strokeColor=#B85450;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="900" y="490" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_scan" value="SCR-SCAN universal scanner" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="1190" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_myw" value="SCR-MYWORK queue" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="1480" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_dash" value="SCR-DASH owner dashboard" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="1770" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_login" target="n_shell"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1" value="global" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_shell" target="n_search"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_shell" target="n_cmd"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_shell" target="n_notif"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_shell" target="n_sync"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="MG + OW only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_sync" target="n_conf"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_shell" target="n_scan"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_shell" target="n_myw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_shell" target="n_dash"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

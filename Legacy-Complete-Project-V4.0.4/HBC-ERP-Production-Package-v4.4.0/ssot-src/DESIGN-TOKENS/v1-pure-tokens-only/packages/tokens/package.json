@@ -1,0 +1,9 @@
+{
+  "name": "@haseeb-erp/tokens",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "description": "Shared design token contracts, WCAG contrast validators, and runtime CSS token binder for Haseeb Autos ERP theme packages."
+}

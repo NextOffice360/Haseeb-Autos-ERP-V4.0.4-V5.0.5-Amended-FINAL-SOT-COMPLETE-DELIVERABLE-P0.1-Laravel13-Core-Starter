@@ -1,0 +1,31 @@
+%% POS Checkout Flow
+%% Source document: /02-PRODUCT/Master-PRD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-WF-POS.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    scan(Scan / search - always-focused field)
+    amb{Ambiguous barcode}
+    cho[Chooser - candidates with fitment + stock]
+    cart[Cart line add - 8 named carts, QTY*CODE multiplier]
+    cust[Customer chip - balance + credit + price level]
+    dem[Open demands shown at checkout]
+    pay[Payment - method tiles + split + change helper]
+    cred{Credit limit exceeded}
+    appr[Supervisor approval route]
+    post[Complete sale - idempotent, posts state]
+    rec[Receipt - 58/80mm + A4, fiscal QR when cleared]
+    off[Offline sale - provisional marker, sync later]
+    scan --> amb
+    amb -- "yes" --> cho
+    amb -- "no" --> cart
+    cho --> cart
+    cart --> cust
+    cust --> dem
+    dem --> pay
+    pay --> cred
+    cred -- "yes" --> appr
+    cred -- "no" --> post
+    appr --> post
+    post --> rec
+    post -- "network down" --> off
+    off -- "provisional" --> rec

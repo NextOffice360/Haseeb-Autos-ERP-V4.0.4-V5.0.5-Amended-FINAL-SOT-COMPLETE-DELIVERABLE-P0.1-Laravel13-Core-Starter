@@ -1,0 +1,44 @@
+%% Master System Blueprint
+%% Source document: /04-ARCHITECTURE/Master-SAD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-MASTER.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    pwa(PWA client - React 19 + react-table v9)
+    desk(Desktop shell - Tauri 2.x)
+    mob(Mobile shell - Capacitor 8)
+    localai(Local AI runtime - WebLLM / Ollama)
+    ux(4-layer UX stack + 10 SURF surfaces)
+    vce(VCE voice-first Urdu intent parsing)
+    auth(Identity + RBAC - server-enforced)
+    item(Catalogue + Pricing)
+    stock(Inventory ledger - stock_movements only)
+    sale(Sales + POS engine)
+    jrn(Finance journal - balanced-only posting)
+    syn(Sync kernel - outbox + change feed + 423 quarantine)
+    aud(Audit trail - append-only)
+    proc(Purchasing + GRN 8-stage)
+    van(Field + Van custody)
+    packs(Country / Industry / Plugin packs)
+    db[(MariaDB 10.11+ source of truth)]
+    redis[(Redis queues + locks (from P2))]
+    idb[(IndexedDB per device - Dexie 4)]
+    pwa --> ux
+    desk --> ux
+    mob --> ux
+    localai -- "device probe gate" --> pwa
+    ux --> vce
+    vce --> sale
+    sale --> stock
+    sale --> jrn
+    proc --> stock
+    van --> stock
+    stock --> syn
+    syn --> db
+    sale -- "idempotent write" --> db
+    auth --> aud
+    packs -- "manifest permissions" --> auth
+    item -- "price resolution" --> sale
+    jrn --> db
+    stock --> db
+    pwa -- "offline first" --> idb
+    idb -- "sync on reconnect" --> syn

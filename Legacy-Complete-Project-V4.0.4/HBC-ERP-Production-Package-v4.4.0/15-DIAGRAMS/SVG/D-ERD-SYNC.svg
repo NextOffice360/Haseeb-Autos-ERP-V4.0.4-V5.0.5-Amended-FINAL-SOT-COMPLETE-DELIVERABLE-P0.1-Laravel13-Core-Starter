@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 592" font-family="DejaVu Sans, sans-serif">
+<title>Sync, Quarantine + Webhooks ERD</title>
+<desc>Source: /05-DATABASE/ERD.md</desc>
+<rect width="870" height="592" fill="#ffffff"/>
+<line x1="160" y1="102" x2="470" y2="102" stroke="#888" stroke-width="1.2"/>
+<text x="315" y="71" font-size="9" fill="#666" text-anchor="middle">guards replays</text>
+<line x1="160" y1="102" x2="780" y2="102" stroke="#888" stroke-width="1.2"/>
+<text x="470" y="71" font-size="9" fill="#666" text-anchor="middle">pulls</text>
+<line x1="780" y1="111" x2="160" y2="295" stroke="#888" stroke-width="1.2"/>
+<text x="470" y="168" font-size="9" fill="#666" text-anchor="middle">retires into</text>
+<line x1="160" y1="470" x2="470" y2="470" stroke="#888" stroke-width="1.2"/>
+<text x="315" y="439" font-size="9" fill="#666" text-anchor="middle">produces</text>
+<rect x="40" y="40" width="260" height="124" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="40" y="40" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="170" y="57" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">devices</text>
+<text x="48" y="74" font-size="10" fill="#333">device_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="92" font-size="10" fill="#333">device_code UK <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="110" font-size="10" fill="#333">tier <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="128" font-size="10" fill="#333">user_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="146" font-size="10" fill="#333">writer_epoch <tspan fill="#777">: bigint</tspan></text>
+<rect x="350" y="40" width="260" height="106" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="350" y="40" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="480" y="57" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">idempotency_keys</text>
+<text x="358" y="74" font-size="10" fill="#333">key PK <tspan fill="#777">: varchar</tspan></text>
+<text x="358" y="92" font-size="10" fill="#333">device_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="110" font-size="10" fill="#333">stored_response <tspan fill="#777">: json</tspan></text>
+<text x="358" y="128" font-size="10" fill="#333">created_at <tspan fill="#777">: timestamp</tspan></text>
+<rect x="660" y="40" width="260" height="142" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="660" y="40" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="790" y="57" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">sync_change_feed</text>
+<text x="668" y="74" font-size="10" fill="#333">change_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="92" font-size="10" fill="#333">business_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="110" font-size="10" fill="#333">entity <tspan fill="#777">: varchar</tspan></text>
+<text x="668" y="128" font-size="10" fill="#333">entity_id <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="146" font-size="10" fill="#333">epoch <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="164" font-size="10" fill="#333">payload <tspan fill="#777">: json</tspan></text>
+<rect x="40" y="224" width="260" height="106" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="40" y="224" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="170" y="241" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">sync_tombstones</text>
+<text x="48" y="258" font-size="10" fill="#333">tombstone_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="276" font-size="10" fill="#333">entity <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="294" font-size="10" fill="#333">entity_id <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="312" font-size="10" fill="#333">deleted_at <tspan fill="#777">: timestamp</tspan></text>
+<rect x="350" y="224" width="260" height="88" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="350" y="224" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="480" y="241" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">sync_shared_keys</text>
+<text x="358" y="258" font-size="10" fill="#333">key_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="276" font-size="10" fill="#333">scope <tspan fill="#777">: varchar</tspan></text>
+<text x="358" y="294" font-size="10" fill="#333">secret_blob <tspan fill="#777">: json</tspan></text>
+<rect x="660" y="224" width="260" height="142" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="660" y="224" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="790" y="241" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">quarantine_disputes</text>
+<text x="668" y="258" font-size="10" fill="#333">dispute_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="276" font-size="10" fill="#333">entity_class <tspan fill="#777">: varchar</tspan></text>
+<text x="668" y="294" font-size="10" fill="#333">node_a_claim <tspan fill="#777">: json</tspan></text>
+<text x="668" y="312" font-size="10" fill="#333">node_b_claim <tspan fill="#777">: json</tspan></text>
+<text x="668" y="330" font-size="10" fill="#333">state <tspan fill="#777">: varchar</tspan></text>
+<text x="668" y="348" font-size="10" fill="#333">resolved_by FK <tspan fill="#777">: bigint</tspan></text>
+<rect x="40" y="408" width="260" height="124" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="40" y="408" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="170" y="425" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">webhook_endpoints</text>
+<text x="48" y="442" font-size="10" fill="#333">endpoint_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="460" font-size="10" fill="#333">business_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="478" font-size="10" fill="#333">url <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="496" font-size="10" fill="#333">event_types <tspan fill="#777">: json</tspan></text>
+<text x="48" y="514" font-size="10" fill="#333">secret <tspan fill="#777">: varchar</tspan></text>
+<rect x="350" y="408" width="260" height="124" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="350" y="408" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="480" y="425" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">webhook_deliveries</text>
+<text x="358" y="442" font-size="10" fill="#333">delivery_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="460" font-size="10" fill="#333">endpoint_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="478" font-size="10" fill="#333">event_type <tspan fill="#777">: varchar</tspan></text>
+<text x="358" y="496" font-size="10" fill="#333">state <tspan fill="#777">: varchar</tspan></text>
+<text x="358" y="514" font-size="10" fill="#333">attempts <tspan fill="#777">: int</tspan></text>
+</svg>

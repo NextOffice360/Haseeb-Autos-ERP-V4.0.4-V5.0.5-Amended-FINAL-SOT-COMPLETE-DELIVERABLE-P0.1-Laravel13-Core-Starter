@@ -1,0 +1,63 @@
+%% Sync, Quarantine + Webhooks ERD
+%% Source document: /05-DATABASE/ERD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-ERD-SYNC.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+erDiagram
+    devices idempotency_keys ||--o{ : "guards replays"
+    devices sync_change_feed ||--o{ : "pulls"
+    sync_change_feed sync_tombstones ||--o{ : "retires into"
+    webhook_endpoints webhook_deliveries ||--o{ : "produces"
+    devices {
+        bigint device_id PK
+        varchar device_code UK
+        varchar tier
+        bigint user_id FK
+        bigint writer_epoch
+    }
+    idempotency_keys {
+        varchar key PK
+        bigint device_id FK
+        json stored_response
+        timestamp created_at
+    }
+    sync_change_feed {
+        bigint change_id PK
+        bigint business_id FK
+        varchar entity
+        bigint entity_id
+        bigint epoch
+        json payload
+    }
+    sync_tombstones {
+        bigint tombstone_id PK
+        varchar entity
+        bigint entity_id
+        timestamp deleted_at
+    }
+    sync_shared_keys {
+        bigint key_id PK
+        varchar scope
+        json secret_blob
+    }
+    quarantine_disputes {
+        bigint dispute_id PK
+        varchar entity_class
+        json node_a_claim
+        json node_b_claim
+        varchar state
+        bigint resolved_by FK
+    }
+    webhook_endpoints {
+        bigint endpoint_id PK
+        bigint business_id FK
+        varchar url
+        json event_types
+        varchar secret
+    }
+    webhook_deliveries {
+        bigint delivery_id PK
+        bigint endpoint_id FK
+        varchar event_type
+        varchar state
+        int attempts
+    }

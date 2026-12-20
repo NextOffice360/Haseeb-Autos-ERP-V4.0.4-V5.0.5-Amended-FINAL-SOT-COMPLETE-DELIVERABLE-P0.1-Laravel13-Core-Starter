@@ -1,0 +1,26 @@
+%% Extraction Seams - Future Microservice Cut
+%% Source document: /04-ARCHITECTURE/Master-SAD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-MICRO.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph LR;
+    gw(API gateway)
+    id(Identity svc)
+    inv(Inventory svc)
+    sal(Sales svc)
+    pur(Purchasing svc)
+    fin(Finance svc)
+    syn(Sync svc)
+    ai(AI svc)
+    msg(Messaging svc)
+    bus[(Event bus)]
+    gw --> id
+    gw --> inv
+    gw --> sal
+    gw --> pur
+    sal --> bus
+    pur --> bus
+    inv --> bus
+    bus --> fin
+    bus --> syn
+    bus --> msg
+    bus --> ai

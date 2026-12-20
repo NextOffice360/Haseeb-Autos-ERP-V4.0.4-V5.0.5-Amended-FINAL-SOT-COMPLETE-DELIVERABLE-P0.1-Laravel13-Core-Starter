@@ -1,0 +1,73 @@
+%% Procurement + GRN ERD
+%% Source document: /05-DATABASE/ERD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-ERD-PROC.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+erDiagram
+    suppliers purchase_orders ||--o{ : "receives"
+    purchase_requisitions purchase_orders ||--o{ : "converted to"
+    purchase_orders purchase_order_lines ||--o{ : "has"
+    purchase_orders goods_receipts ||--o{ : "fulfilled by"
+    gate_entries goods_receipts ||--o{ : "stages into"
+    goods_receipts goods_receipt_lines ||--o{ : "has"
+    goods_receipts supplier_invoices ||--o{ : "matched by"
+    suppliers {
+        bigint supplier_id PK
+        bigint business_id FK
+        varchar name
+        varchar phone UK
+        json payment_terms
+    }
+    purchase_requisitions {
+        bigint req_id PK
+        varchar doc_no UK
+        bigint demand_id FK
+        varchar state
+    }
+    purchase_orders {
+        bigint po_id PK
+        varchar doc_no UK
+        bigint supplier_id FK
+        varchar state
+        varchar request_ulid
+    }
+    purchase_order_lines {
+        bigint line_id PK
+        bigint po_id FK
+        bigint product_id FK
+        decimal qty_ordered
+        decimal qty_received
+    }
+    gate_entries {
+        bigint ge_id PK
+        varchar doc_no UK
+        bigint po_id FK
+        timestamp entered_at
+    }
+    goods_receipts {
+        bigint grn_id PK
+        varchar doc_no UK
+        bigint po_id FK
+        varchar stage
+        varchar state
+    }
+    goods_receipt_lines {
+        bigint grn_line_id PK
+        bigint grn_id FK
+        bigint product_id FK
+        decimal qty_accepted
+        decimal qty_damaged
+        decimal qty_short
+    }
+    supplier_invoices {
+        bigint si_id PK
+        varchar doc_no UK
+        bigint grn_id FK
+        decimal total
+        varchar match_state
+    }
+    landed_costs {
+        bigint lc_id PK
+        bigint grn_id FK
+        varchar component
+        decimal amount
+    }

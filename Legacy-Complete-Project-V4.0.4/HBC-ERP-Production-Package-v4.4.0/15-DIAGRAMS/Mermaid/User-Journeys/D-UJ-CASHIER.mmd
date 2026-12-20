@@ -1,0 +1,18 @@
+%% Cashier Day Journey
+%% Source document: /02-PRODUCT/User-Journeys.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-UJ-CASHIER.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+journey
+    title Cashier Day Journey
+    section Opening
+        Open shift session (SCR-CASH): 5: Cashier
+        Count opening float + verify: 4: Cashier
+    section Selling
+        Scan-driven sale (SCR-POS): 5: Cashier
+        Resolve ambiguous barcode in chooser: 3: Cashier
+        Pick customer + check credit: 4: Cashier
+        Hold bill for waiting customer: 4: Cashier
+    section Closing
+        Split payment + receipt: 5: Cashier
+        Offline sale mode during outage: 3: Cashier
+        EOD Z-report + cash declare: 4: Cashier

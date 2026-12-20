@@ -1,0 +1,18 @@
+%% Screen Flow - Catalogue Family
+%% Source document: /03-UX/Screen-Flows.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SF-PRODUCT.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    list(SCR-PROD-LIST)
+    det(SCR-PROD-DETAIL)
+    pri(SCR-PROD-PRICING)
+    bulk(SCR-PROD-BULK)
+    bar(SCR-BARCODE)
+    set(SCR-SET-CATALOG)
+    fit(SCR-FITMENT)
+    list -- "row click" --> det
+    det -- "pricing tab" --> pri
+    det -- "labels" --> bar
+    list -- "bulk tools" --> bulk
+    set -- "categories / brands / units" --> list
+    list -- "vehicle finder" --> fit

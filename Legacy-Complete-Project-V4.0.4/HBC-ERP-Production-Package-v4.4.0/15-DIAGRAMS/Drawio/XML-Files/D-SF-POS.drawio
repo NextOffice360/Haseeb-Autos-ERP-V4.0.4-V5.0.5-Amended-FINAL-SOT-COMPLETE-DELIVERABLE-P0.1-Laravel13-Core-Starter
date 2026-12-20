@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net" version="24.7.5">
+  <diagram id="D-SF-POS" name="Screen Flow - POS Family">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n_pos" value="SCR-POS main" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="610" y="490" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_cho" value="SCR-POS-CHOOSER" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="30" y="640" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_cus" value="SCR-POS-CUSTOMER" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="320" y="640" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_dem" value="SCR-POS-DEMANDS" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="610" y="640" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_held" value="SCR-POS-HELD" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="900" y="640" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_pay" value="SCR-POS-PAY" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="610" y="40" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_rec" value="SCR-POS-RECEIPT" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="610" y="190" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_ret" value="SCR-RETURN" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="1190" y="640" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_ses" value="SCR-CASH session" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="610" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="e0" value="ambiguous scan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_pos" target="n_cho"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1" value="F2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_pos" target="n_cus"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="outstanding" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_pos" target="n_dem"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="F4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_pos" target="n_held"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="F9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_pos" target="n_pay"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_pay" target="n_rec"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_pos" target="n_ret"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="open shift" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_ses" target="n_pos"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="close shift" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;dashed=1" edge="1" parent="1" source="n_rec" target="n_ses"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

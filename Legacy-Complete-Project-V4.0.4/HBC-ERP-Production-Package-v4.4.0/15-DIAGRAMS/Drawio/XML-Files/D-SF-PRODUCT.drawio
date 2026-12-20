@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net" version="24.7.5">
+  <diagram id="D-SF-PRODUCT" name="Screen Flow - Catalogue Family">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n_list" value="SCR-PROD-LIST" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="320" y="190" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_det" value="SCR-PROD-DETAIL" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="30" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_pri" value="SCR-PROD-PRICING" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="490" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_bulk" value="SCR-PROD-BULK" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="320" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_bar" value="SCR-BARCODE" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="465" y="490" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_set" value="SCR-SET-CATALOG" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="320" y="40" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_fit" value="SCR-FITMENT" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="610" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="e0" value="row click" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_list" target="n_det"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1" value="pricing tab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_det" target="n_pri"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="labels" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_det" target="n_bar"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="bulk tools" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_list" target="n_bulk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="categories / brands / units" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;dashed=1" edge="1" parent="1" source="n_set" target="n_list"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="vehicle finder" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_list" target="n_fit"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

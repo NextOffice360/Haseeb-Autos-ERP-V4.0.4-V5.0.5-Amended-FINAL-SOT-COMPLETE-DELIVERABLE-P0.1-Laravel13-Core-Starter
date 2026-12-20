@@ -1,0 +1,24 @@
+{
+  "id": "enterprise-classic",
+  "name": "Enterprise Classic",
+  "status": "ACTIVE_DEFAULT_PRODUCTION",
+  "isDefault": true,
+  "maintained": true,
+  "supported": true,
+  "noMajorUxChanges": true,
+  "purpose": [
+    "Active Default",
+    "Frozen Production",
+    "Migration Safety"
+  ],
+  "version": "3.6.0",
+  "paradigm": "Classic Multi-Tab IDE ERP Shell & Surface Views",
+  "description": "Active default frozen production theme preserving the proven IdeShell, MainErpSurface, and MobileWorkspaceSurface for mission-critical daily ERP operations.",
+  "entrySurfaces": {
+    "main": "../../src/surfaces/main/MainErpSurface.tsx",
+    "mobile": "../../src/surfaces/mobile/MobileWorkspaceSurface.tsx",
+    "shell": "../../src/components/shell/IdeShell.tsx"
+  },
+  "defaultEntryRoute": "/app/dashboard",
+  "recommendedSkinId": "hbc-atlas"
+}

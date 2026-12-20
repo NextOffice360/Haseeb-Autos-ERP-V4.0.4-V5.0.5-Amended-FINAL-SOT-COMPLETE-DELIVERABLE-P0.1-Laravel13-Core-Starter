@@ -1,0 +1,29 @@
+%% Offline Sync - Context-Aware Conflict Resolution
+%% Source document: /08-MOBILE/Offline-Sync.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-WF-SYNC.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    ls(Local sale / capture on device)
+    q[(Dexie outbox queue - device is source of record)]
+    up[Batch upload on reconnect - local sales first]
+    vld[Server validate + replay idempotency keys]
+    ok[Post to kernel - change feed + outbox]
+    cls{Entity class check}
+    low[Low-risk metadata fields - LWW auto-resolve]
+    high[High-risk stock / pricing / financial fields]
+    q423(HTTP 423 Locked + quarantine queue)
+    dash[Managerial dispute dashboard - Node A vs Node B evidence]
+    hum{Human decides - winner / back-order / split}
+    fix[Resolution posts + audit trail]
+    ls --> q
+    q -- "connection restored" --> up
+    up --> vld
+    vld -- "conflict detected" --> cls
+    vld -- "no conflict" --> ok
+    cls -- "low risk" --> low
+    cls -- "critical entity" --> high
+    high --> q423
+    q423 --> dash
+    dash --> hum
+    hum --> fix
+    ok -- "change feed back to device" --> q

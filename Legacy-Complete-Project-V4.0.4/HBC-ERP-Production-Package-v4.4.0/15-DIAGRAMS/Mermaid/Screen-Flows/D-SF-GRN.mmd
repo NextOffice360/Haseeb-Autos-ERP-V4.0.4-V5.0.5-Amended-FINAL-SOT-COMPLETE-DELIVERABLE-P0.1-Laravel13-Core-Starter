@@ -1,0 +1,18 @@
+%% Screen Flow - Receiving Family
+%% Source document: /03-UX/Screen-Flows.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SF-GRN.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    polist(SCR-PO-LIST)
+    podet(SCR-PO-DETAIL)
+    grn(SCR-GRN receiving)
+    match(SCR-PO-MATCH invoice matching)
+    appr(SCR-APPROVALS queue)
+    pret(SCR-PUR-RETURN)
+    cmp(SCR-SUP-COMPARE)
+    polist --> podet
+    podet -- "release to receiving" --> grn
+    grn -- "supervisor approval" --> appr
+    grn -- "supplier invoice" --> match
+    polist --> pret
+    polist --> cmp

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 546" width="1170" height="546" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<title>Extraction Seams - Future Microservice Cut</title>
+<desc>Source: /04-ARCHITECTURE/Master-SAD.md</desc>
+<rect width="1170" height="546" fill="#ffffff"/>
+<line x1="135" y1="455" x2="320" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="135" y1="455" x2="320" y2="199" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="250" y1="486" x2="320" y2="348" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="250" y1="486" x2="320" y2="496" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="550" y1="348" x2="620" y2="486" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="550" y1="496" x2="620" y2="486" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="435" y1="230" x2="620" y2="486" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="735" y1="455" x2="920" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="735" y1="455" x2="920" y2="199" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="850" y1="486" x2="920" y2="496" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="850" y1="486" x2="920" y2="348" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="20" y="455.0" width="230" height="61" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+<text x="135" y="486" font-size="11" fill="#1a1a1a" text-anchor="middle">API gateway</text>
+<rect x="320" y="20.0" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="435" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">Identity svc</text>
+<rect x="320" y="168.5" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="435" y="199" font-size="11" fill="#1a1a1a" text-anchor="middle">Inventory svc</text>
+<rect x="320" y="317.0" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="435" y="348" font-size="11" fill="#1a1a1a" text-anchor="middle">Sales svc</text>
+<rect x="320" y="465.50000000000006" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="435" y="496" font-size="11" fill="#1a1a1a" text-anchor="middle">Purchasing svc</text>
+<rect x="920" y="20.0" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="1035" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">Finance svc</text>
+<rect x="920" y="168.5" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="1035" y="199" font-size="11" fill="#1a1a1a" text-anchor="middle">Sync svc</text>
+<rect x="920" y="317.0" width="230" height="61" rx="10" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.4"/>
+<text x="1035" y="348" font-size="11" fill="#1a1a1a" text-anchor="middle">AI svc</text>
+<rect x="920" y="465.50000000000006" width="230" height="61" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="1035" y="496" font-size="11" fill="#1a1a1a" text-anchor="middle">Messaging svc</text>
+<path d="M620,467.0 a115.0,12 0 0,1 230,0 v37 a115.0,12 0 0,1 -230,0 z" fill="#FFE6CC" stroke="#D79B00"/>
+<text x="735" y="486" font-size="11" fill="#1a1a1a" text-anchor="middle">Event bus</text>
+</svg>

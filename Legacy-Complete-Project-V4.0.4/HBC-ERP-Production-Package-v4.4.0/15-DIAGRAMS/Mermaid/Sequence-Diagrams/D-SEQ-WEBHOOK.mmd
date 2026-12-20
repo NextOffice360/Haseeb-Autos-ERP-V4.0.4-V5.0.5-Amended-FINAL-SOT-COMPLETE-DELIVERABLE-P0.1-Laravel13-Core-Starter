@@ -1,0 +1,20 @@
+%% Inbound Webhook -> Quarantine (never direct DB)
+%% Source document: /06-API/Webhooks.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SEQ-WEBHOOK.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+sequenceDiagram
+    autonumber
+    participant Channel
+    participant Endpoint
+    participant Verifier
+    participant Queue
+    participant Worker
+    participant DB
+    Channel->>Endpoint: POST webhook + signature
+    Endpoint->>Verifier: HMAC verify + timestamp window
+    Verifier-->>Endpoint: 400 invalid signature - reject, log source
+    Verifier->>Queue: Raw event persisted - idempotent key
+    Queue->>Worker: Async pickup
+    Worker->>DB: Mapped write through domain service only
+    Worker->>DB: Unmappable event - quarantine row for review
+    DB-->>Worker: Dead-letter after retry budget

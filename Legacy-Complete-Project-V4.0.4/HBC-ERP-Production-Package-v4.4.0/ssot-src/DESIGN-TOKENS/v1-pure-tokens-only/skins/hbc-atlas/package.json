@@ -1,0 +1,9 @@
+{
+  "name": "@haseeb-erp/theme-hbc-atlas",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "description": "Current Prototype Theme (Daylight Garage Studio) bound as a first-class theme package per Frontend PRD 0.8 & 4.1."
+}

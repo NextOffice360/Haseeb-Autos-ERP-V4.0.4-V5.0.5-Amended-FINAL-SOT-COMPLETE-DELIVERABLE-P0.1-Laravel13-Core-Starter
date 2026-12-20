@@ -1,0 +1,9 @@
+{
+  "name": "@haseeb-erp/theme-hbc-aurora",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "description": "Brand-new second theme package: Aurora Emerald & Brass Atelier with Manrope/DM Sans typography and architectural precision geometry."
+}

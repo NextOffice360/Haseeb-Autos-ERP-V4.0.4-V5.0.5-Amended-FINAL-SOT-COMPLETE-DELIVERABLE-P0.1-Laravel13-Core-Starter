@@ -1,0 +1,24 @@
+%% Return + Claim Channels
+%% Source document: /02-PRODUCT/Master-PRD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-WF-RETURN.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    custret(Customer return - counter or delivery)
+    vanret(Unsold van stock return)
+    dmg(Damaged stock - QUARANTINE_DAMAGED)
+    claim(Vendor / customer claim)
+    insp[Return inspection - disposition rules]
+    restock[Restock to sellable location]
+    scrap[Scrap / write-off approval]
+    cred[Credit note / refund / exchange]
+    led[(Ledger + movement rows posted)]
+    custret --> insp
+    vanret --> insp
+    dmg --> insp
+    claim --> insp
+    insp -- "sellable" --> restock
+    insp -- "unusable" --> scrap
+    insp --> cred
+    restock --> led
+    scrap --> led
+    cred --> led

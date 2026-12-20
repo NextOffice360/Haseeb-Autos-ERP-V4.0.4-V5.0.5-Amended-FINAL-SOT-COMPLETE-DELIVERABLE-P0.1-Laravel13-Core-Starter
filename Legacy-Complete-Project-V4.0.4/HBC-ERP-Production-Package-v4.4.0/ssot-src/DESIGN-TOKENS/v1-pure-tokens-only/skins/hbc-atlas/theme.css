@@ -1,0 +1,57 @@
+:root[data-theme="hbc-atlas"] {
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --surface-canvas: #FAF8F4;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F3EFE7;
+  --surface-elevated: #FFFDF9;
+  --rail-bg: #FFFFFF;
+  --rail-text: #334155;
+  --rail-active-bg: #EFF6FF;
+  --header-bg: rgba(255, 255, 255, 0.90);
+  --border-soft: #E6E1D6;
+  --border-strong: #CFC7B8;
+  --text-ink: #18181B;
+  --text-secondary: #3F3F46;
+  --text-muted: #71717A;
+  --brand-primary: #2563EB;
+  --brand-primary-hover: #1D4ED8;
+  --brand-primary-soft: #EFF6FF;
+  --brand-primary-ink: #FFFFFF;
+  --brand-secondary: #F97316;
+  --brand-secondary-soft: #FFF7ED;
+  --brand-violet: #7C3AED;
+  --brand-violet-soft: #F5F3FF;
+  --brand-emerald: #059669;
+  --brand-emerald-soft: #ECFDF5;
+  --brand-amber: #D97706;
+  --brand-amber-soft: #FFFBEB;
+  --brand-rose: #E11D48;
+  --brand-rose-soft: #FFF1F2;
+}
+
+.dark[data-theme="hbc-atlas"] {
+  --surface-canvas: #0A0E17;
+  --surface-card: #111827;
+  --surface-subtle: #172033;
+  --surface-elevated: #1B253B;
+  --rail-bg: #0E1422;
+  --rail-text: #CBD5E1;
+  --rail-active-bg: rgba(59, 130, 246, 0.16);
+  --header-bg: rgba(14, 20, 34, 0.92);
+  --border-soft: #1F293D;
+  --border-strong: #334155;
+  --text-ink: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --brand-primary: #2563EB;
+  --brand-primary-hover: #3B82F6;
+  --brand-primary-soft: rgba(59, 130, 246, 0.16);
+  --brand-primary-ink: #FFFFFF;
+  --brand-secondary: #FB923C;
+  --brand-secondary-soft: rgba(251, 146, 60, 0.16);
+}

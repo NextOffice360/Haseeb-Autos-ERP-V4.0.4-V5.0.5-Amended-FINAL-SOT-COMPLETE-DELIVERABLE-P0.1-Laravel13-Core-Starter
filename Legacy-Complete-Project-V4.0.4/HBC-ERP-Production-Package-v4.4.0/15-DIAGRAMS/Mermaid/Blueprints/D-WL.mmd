@@ -1,0 +1,20 @@
+%% White-Label + Theming View
+%% Source document: /04-ARCHITECTURE/Master-SAD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-WL.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph LR;
+    core[Neutral core - no hardcoded brand]
+    tok(Design tokens - 3 structural themes x 8 skins)
+    typo(Typography studio - 16px+ mobile / 14px+ desktop floors)
+    dom(Domain mapping - custom domains + SSL)
+    lic(Pack licensing on / off per tenant)
+    t1(Tenant brand A)
+    t2(Tenant brand B)
+    hbc(haseebautos.com - canonical)
+    core --> tok
+    tok --> typo
+    core --> dom
+    core --> lic
+    tok --> t1
+    tok --> t2
+    dom --> hbc

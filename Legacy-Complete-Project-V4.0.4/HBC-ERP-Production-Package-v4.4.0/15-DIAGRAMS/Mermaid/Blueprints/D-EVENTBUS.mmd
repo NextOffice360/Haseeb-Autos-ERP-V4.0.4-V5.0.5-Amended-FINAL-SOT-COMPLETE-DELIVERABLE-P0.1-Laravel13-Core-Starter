@@ -1,0 +1,32 @@
+%% Event Bus - 64 Catalogue Events
+%% Source document: /06-API/Event-Catalog.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-EVENTBUS.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph LR;
+    e1(sales.invoice.posted)
+    e2(inventory.stock.moved)
+    e3(purchasing.grn.posted)
+    e4(field.van.custody)
+    e5(sync.conflict.quarantined)
+    e6(finance.journal.imbalance)
+    e7(ai.approval.requested)
+    e8(fiscal.cleared)
+    out[(Outbox dispatcher - signed webhooks, retry + backoff + dead-letter)]
+    wh(Subscriber webhooks per tenant)
+    ntf(Notification dispatcher)
+    aud(Audit sinker)
+    bi(Analytics rollup)
+    ai2(AI agent triggers)
+    e1 --> out
+    e2 --> out
+    e3 --> out
+    e4 --> out
+    e5 --> out
+    e6 --> out
+    e7 --> out
+    e8 --> out
+    out -- "signed + replayable" --> wh
+    out --> ntf
+    out --> aud
+    out --> bi
+    out --> ai2

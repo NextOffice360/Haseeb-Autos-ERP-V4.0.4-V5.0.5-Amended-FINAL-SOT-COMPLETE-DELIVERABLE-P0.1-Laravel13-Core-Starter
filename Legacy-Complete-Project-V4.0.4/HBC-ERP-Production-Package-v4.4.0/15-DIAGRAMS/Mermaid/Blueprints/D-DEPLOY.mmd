@@ -1,0 +1,24 @@
+%% Self-Hosted Deployment View
+%% Source document: /04-ARCHITECTURE/Deployment-Architecture.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-DEPLOY.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    lan(LAN devices - POS, desktop, mobile, scanner)
+    caddy[Caddy - TLS termination + WAF rules]
+    fpm[PHP-FPM 8.4 - Laravel app]
+    ssr[SSE + Reverb realtime channel]
+    wk[Queue worker daemon + scheduler]
+    db[(MariaDB 10.11.19+ - source of truth)]
+    redis[(Redis - queues, locks, cache (P2+))]
+    bak[(Nightly encrypted backup target)]
+    probe(ULID request-id propagation across all hops)
+    lan --> caddy
+    caddy --> fpm
+    caddy --> ssr
+    fpm --> db
+    fpm --> redis
+    wk --> db
+    wk --> redis
+    db -- "PITR + nightly" --> bak
+    probe -- "X-Request-Id header" --> fpm
+    probe -- "True" --> wk

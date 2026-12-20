@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1740 832" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<title>GRN 8-Stage Posting with ULID Trace</title>
+<desc>Source: /02-PRODUCT/Master-PRD.md</desc>
+<rect width="1740" height="832" fill="#ffffff"/>
+<rect x="60" y="50" width="170" height="34" rx="6" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="145" y="71" text-anchor="middle" font-size="12" font-weight="bold">Vendor</text>
+<line x1="145" y1="84" x2="145" y2="792" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="300" y="50" width="170" height="34" rx="6" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="385" y="71" text-anchor="middle" font-size="12" font-weight="bold">Gate</text>
+<line x1="385" y1="84" x2="385" y2="792" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="540" y="50" width="170" height="34" rx="6" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="625" y="71" text-anchor="middle" font-size="12" font-weight="bold">Receiver</text>
+<line x1="625" y1="84" x2="625" y2="792" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="780" y="50" width="170" height="34" rx="6" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="865" y="71" text-anchor="middle" font-size="12" font-weight="bold">QC</text>
+<line x1="865" y1="84" x2="865" y2="792" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="1020" y="50" width="170" height="34" rx="6" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="1105" y="71" text-anchor="middle" font-size="12" font-weight="bold">API</text>
+<line x1="1105" y1="84" x2="1105" y2="792" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="1260" y="50" width="170" height="34" rx="6" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="1345" y="71" text-anchor="middle" font-size="12" font-weight="bold">Stock</text>
+<line x1="1345" y1="84" x2="1345" y2="792" stroke="#999" stroke-dasharray="5 5"/>
+<rect x="1500" y="50" width="170" height="34" rx="6" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="1585" y="71" text-anchor="middle" font-size="12" font-weight="bold">Supervisor</text>
+<line x1="1585" y1="84" x2="1585" y2="792" stroke="#999" stroke-dasharray="5 5"/>
+<line x1="145" y1="106" x2="385" y2="106" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="265" y="100" font-size="10" fill="#333" text-anchor="middle">Arrives with PO papers - gate entry #GE-1001</text>
+<line x1="385" y1="168" x2="1105" y2="168" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="745" y="162" font-size="10" fill="#333" text-anchor="middle">GE created (ULID minted at gateway)</text>
+<line x1="385" y1="230" x2="625" y2="230" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="505" y="224" font-size="10" fill="#333" text-anchor="middle">Bay staging</text>
+<line x1="625" y1="292" x2="1105" y2="292" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="865" y="286" font-size="10" fill="#333" text-anchor="middle">PO match check</text>
+<line x1="625" y1="354" x2="865" y2="354" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="745" y="348" font-size="10" fill="#333" text-anchor="middle">Physical count + discrepancy record</text>
+<line x1="865" y1="416" x2="1105" y2="416" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="985" y="410" font-size="10" fill="#333" text-anchor="middle">GRN draft #GRN-1001 (accepted 96, damaged 4)</text>
+<line x1="1105" y1="478" x2="1585" y2="478" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="1345" y="472" font-size="10" fill="#333" text-anchor="middle">Approval request</text>
+<line x1="1585" y1="540" x2="1105" y2="540" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="1345" y="534" font-size="10" fill="#333" text-anchor="middle">Approve + post</text>
+<line x1="1105" y1="602" x2="1345" y2="602" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="1225" y="596" font-size="10" fill="#333" text-anchor="middle">Accepted to available damaged to QUARANTINE_DAMAGED</text>
+<line x1="1105" y1="664" x2="1345" y2="664" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="1225" y="658" font-size="10" fill="#333" text-anchor="middle">Bin putaway task</text>
+<line x1="1345" y1="726" x2="1585" y2="726" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="1465" y="720" font-size="10" fill="#333" text-anchor="middle">Trace: one ULID shows all 8 stages</text>
+</svg>

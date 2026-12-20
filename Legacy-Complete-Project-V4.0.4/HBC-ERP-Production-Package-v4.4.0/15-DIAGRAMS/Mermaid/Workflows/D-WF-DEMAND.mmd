@@ -1,0 +1,25 @@
+%% Customer Demand to Fulfilment - 9 Steps
+%% Source document: /02-PRODUCT/Master-PRD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-WF-DEMAND.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    cd(1 Customer demand #CD-* - POS / field / portal)
+    ver[2 Demand verification - Available / Partial / Not Available]
+    pr(3 Purchase requisition #PR-*)
+    po(4 Purchase order #PO-*)
+    sup(5 Vendor supplies goods)
+    grn(6 Goods receiving + GRN #GRN-*)
+    inv(7 Inventory updated)
+    sa(8 Stock allocation #SA-*)
+    del(9 Delivery method - counter collection / home delivery)
+    mp(Marketplace order #MP-* - isolated fulfilment)
+    cd --> ver
+    ver -- "not available" --> pr
+    pr --> po
+    po --> sup
+    sup --> grn
+    grn --> inv
+    inv --> sa
+    sa --> del
+    ver -- "available now" --> del
+    mp -- "fulfils from stock only - never auto-PO" --> inv

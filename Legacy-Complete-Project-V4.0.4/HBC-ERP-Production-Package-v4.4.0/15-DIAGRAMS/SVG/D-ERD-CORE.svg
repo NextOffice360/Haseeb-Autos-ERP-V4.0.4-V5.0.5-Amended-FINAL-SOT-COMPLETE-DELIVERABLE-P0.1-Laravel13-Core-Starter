@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1390 1140" font-family="DejaVu Sans, sans-serif">
+<title>Core Kernel ERD - Tenancy, Catalogue, Inventory, Sales, Finance</title>
+<desc>Source: /05-DATABASE/ERD.md</desc>
+<rect width="1390" height="1140" fill="#ffffff"/>
+<line x1="160" y1="102" x2="470" y2="102" stroke="#888" stroke-width="1.2"/>
+<text x="315" y="71" font-size="9" fill="#666" text-anchor="middle">hosts</text>
+<line x1="160" y1="102" x2="780" y2="102" stroke="#888" stroke-width="1.2"/>
+<text x="470" y="71" font-size="9" fill="#666" text-anchor="middle">employs</text>
+<line x1="470" y1="93" x2="160" y2="533" stroke="#888" stroke-width="1.2"/>
+<text x="315" y="286" font-size="9" fill="#666" text-anchor="middle">stock locations</text>
+<line x1="780" y1="93" x2="780" y2="533" stroke="#888" stroke-width="1.2"/>
+<text x="780" y="286" font-size="9" fill="#666" text-anchor="middle">opens</text>
+<line x1="780" y1="93" x2="1090" y2="533" stroke="#888" stroke-width="1.2"/>
+<text x="935" y="286" font-size="9" fill="#666" text-anchor="middle">registers</text>
+<line x1="1090" y1="93" x2="1400" y2="93" stroke="#888" stroke-width="1.2"/>
+<text x="1245" y="66" font-size="9" fill="#666" text-anchor="middle">field-level grants</text>
+<line x1="160" y1="349" x2="470" y2="349" stroke="#888" stroke-width="1.2"/>
+<text x="315" y="304" font-size="9" fill="#666" text-anchor="middle">identifies</text>
+<line x1="160" y1="349" x2="1090" y2="349" stroke="#888" stroke-width="1.2"/>
+<text x="625" y="304" font-size="9" fill="#666" text-anchor="middle">stocked at</text>
+<line x1="160" y1="349" x2="470" y2="789" stroke="#888" stroke-width="1.2"/>
+<text x="315" y="524" font-size="9" fill="#666" text-anchor="middle">sold as</text>
+<line x1="1090" y1="331" x2="1400" y2="331" stroke="#888" stroke-width="1.2"/>
+<text x="1245" y="296" font-size="9" fill="#666" text-anchor="middle">journals</text>
+<line x1="470" y1="551" x2="1400" y2="551" stroke="#888" stroke-width="1.2"/>
+<text x="935" y="516" font-size="9" fill="#666" text-anchor="middle">raises</text>
+<line x1="470" y1="551" x2="160" y2="771" stroke="#888" stroke-width="1.2"/>
+<text x="315" y="626" font-size="9" fill="#666" text-anchor="middle">buys</text>
+<line x1="160" y1="789" x2="470" y2="789" stroke="#888" stroke-width="1.2"/>
+<text x="315" y="744" font-size="9" fill="#666" text-anchor="middle">has</text>
+<line x1="160" y1="789" x2="1090" y2="789" stroke="#888" stroke-width="1.2"/>
+<text x="625" y="744" font-size="9" fill="#666" text-anchor="middle">settled by</text>
+<line x1="1400" y1="771" x2="160" y2="991" stroke="#888" stroke-width="1.2"/>
+<text x="780" y="846" font-size="9" fill="#666" text-anchor="middle">has</text>
+<rect x="40" y="40" width="260" height="124" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="40" y="40" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="170" y="57" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">businesses</text>
+<text x="48" y="74" font-size="10" fill="#333">business_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="92" font-size="10" fill="#333">legal_name <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="110" font-size="10" fill="#333">slug UK <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="128" font-size="10" fill="#333">fiscal_ids_json <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="146" font-size="10" fill="#333">is_active <tspan fill="#777">: boolean</tspan></text>
+<rect x="350" y="40" width="260" height="106" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="350" y="40" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="480" y="57" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">branches</text>
+<text x="358" y="74" font-size="10" fill="#333">branch_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="92" font-size="10" fill="#333">business_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="110" font-size="10" fill="#333">code UK <tspan fill="#777">: varchar</tspan></text>
+<text x="358" y="128" font-size="10" fill="#333">kind <tspan fill="#777">: varchar</tspan></text>
+<rect x="660" y="40" width="260" height="106" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="660" y="40" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="790" y="57" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">users</text>
+<text x="668" y="74" font-size="10" fill="#333">user_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="92" font-size="10" fill="#333">identifier UK <tspan fill="#777">: varchar</tspan></text>
+<text x="668" y="110" font-size="10" fill="#333">password_hash <tspan fill="#777">: varchar</tspan></text>
+<text x="668" y="128" font-size="10" fill="#333">is_active <tspan fill="#777">: boolean</tspan></text>
+<rect x="970" y="40" width="260" height="106" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="970" y="40" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="1100" y="57" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">roles</text>
+<text x="978" y="74" font-size="10" fill="#333">role_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="978" y="92" font-size="10" fill="#333">business_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="978" y="110" font-size="10" fill="#333">role_code UK <tspan fill="#777">: varchar</tspan></text>
+<text x="978" y="128" font-size="10" fill="#333">permission_map <tspan fill="#777">: json</tspan></text>
+<rect x="1280" y="40" width="260" height="106" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="1280" y="40" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="1410" y="57" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">permissions</text>
+<text x="1288" y="74" font-size="10" fill="#333">permission_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="92" font-size="10" fill="#333">role_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="110" font-size="10" fill="#333">scope <tspan fill="#777">: varchar</tspan></text>
+<text x="1288" y="128" font-size="10" fill="#333">field_set_json <tspan fill="#777">: varchar</tspan></text>
+<rect x="40" y="260" width="260" height="178" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="40" y="260" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="170" y="277" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">products</text>
+<text x="48" y="294" font-size="10" fill="#333">product_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="312" font-size="10" fill="#333">business_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="330" font-size="10" fill="#333">sku UK <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="348" font-size="10" fill="#333">part_no <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="366" font-size="10" fill="#333">category_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="384" font-size="10" fill="#333">brand_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="402" font-size="10" fill="#333">base_unit_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="420" font-size="10" fill="#333">is_active <tspan fill="#777">: boolean</tspan></text>
+<rect x="350" y="260" width="260" height="106" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="350" y="260" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="480" y="277" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">barcodes</text>
+<text x="358" y="294" font-size="10" fill="#333">barcode_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="312" font-size="10" fill="#333">product_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="330" font-size="10" fill="#333">barcode UK <tspan fill="#777">: varchar</tspan></text>
+<text x="358" y="348" font-size="10" fill="#333">pack_size <tspan fill="#777">: int</tspan></text>
+<rect x="660" y="260" width="260" height="124" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="660" y="260" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="790" y="277" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">price_lists</text>
+<text x="668" y="294" font-size="10" fill="#333">price_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="312" font-size="10" fill="#333">product_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="330" font-size="10" fill="#333">level <tspan fill="#777">: varchar</tspan></text>
+<text x="668" y="348" font-size="10" fill="#333">unit_price <tspan fill="#777">: decimal</tspan></text>
+<text x="668" y="366" font-size="10" fill="#333">effective_from <tspan fill="#777">: date</tspan></text>
+<rect x="970" y="260" width="260" height="142" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="970" y="260" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="1100" y="277" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">stock_levels</text>
+<text x="978" y="294" font-size="10" fill="#333">stock_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="978" y="312" font-size="10" fill="#333">product_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="978" y="330" font-size="10" fill="#333">location_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="978" y="348" font-size="10" fill="#333">qty_on_hand <tspan fill="#777">: decimal</tspan></text>
+<text x="978" y="366" font-size="10" fill="#333">qty_reserved <tspan fill="#777">: decimal</tspan></text>
+<text x="978" y="384" font-size="10" fill="#333">lot_no <tspan fill="#777">: varchar</tspan></text>
+<rect x="1280" y="260" width="260" height="160" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="1280" y="260" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="1410" y="277" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">stock_movements</text>
+<text x="1288" y="294" font-size="10" fill="#333">movement_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="312" font-size="10" fill="#333">stock_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="330" font-size="10" fill="#333">move_type <tspan fill="#777">: varchar</tspan></text>
+<text x="1288" y="348" font-size="10" fill="#333">delta <tspan fill="#777">: decimal</tspan></text>
+<text x="1288" y="366" font-size="10" fill="#333">ref_doc_type <tspan fill="#777">: varchar</tspan></text>
+<text x="1288" y="384" font-size="10" fill="#333">ref_doc_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="402" font-size="10" fill="#333">request_ulid UK <tspan fill="#777">: varchar</tspan></text>
+<rect x="40" y="480" width="260" height="88" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="40" y="480" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="170" y="497" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">locations</text>
+<text x="48" y="514" font-size="10" fill="#333">location_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="532" font-size="10" fill="#333">code UK <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="550" font-size="10" fill="#333">logical_kind <tspan fill="#777">: varchar</tspan></text>
+<rect x="350" y="480" width="260" height="142" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="350" y="480" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="480" y="497" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">customers</text>
+<text x="358" y="514" font-size="10" fill="#333">customer_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="532" font-size="10" fill="#333">business_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="550" font-size="10" fill="#333">name <tspan fill="#777">: varchar</tspan></text>
+<text x="358" y="568" font-size="10" fill="#333">phone UK <tspan fill="#777">: varchar</tspan></text>
+<text x="358" y="586" font-size="10" fill="#333">price_level <tspan fill="#777">: varchar</tspan></text>
+<text x="358" y="604" font-size="10" fill="#333">credit_limit <tspan fill="#777">: decimal</tspan></text>
+<rect x="660" y="480" width="260" height="106" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="660" y="480" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="790" y="497" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">sessions</text>
+<text x="668" y="514" font-size="10" fill="#333">session_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="532" font-size="10" fill="#333">user_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="550" font-size="10" fill="#333">kind <tspan fill="#777">: varchar</tspan></text>
+<text x="668" y="568" font-size="10" fill="#333">expires_at <tspan fill="#777">: timestamp</tspan></text>
+<rect x="970" y="480" width="260" height="106" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="970" y="480" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="1100" y="497" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">devices</text>
+<text x="978" y="514" font-size="10" fill="#333">device_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="978" y="532" font-size="10" fill="#333">user_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="978" y="550" font-size="10" fill="#333">device_code UK <tspan fill="#777">: varchar</tspan></text>
+<text x="978" y="568" font-size="10" fill="#333">platform <tspan fill="#777">: varchar</tspan></text>
+<rect x="1280" y="480" width="260" height="160" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="1280" y="480" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="1410" y="497" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">customer_demands</text>
+<text x="1288" y="514" font-size="10" fill="#333">demand_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="532" font-size="10" fill="#333">doc_no UK <tspan fill="#777">: varchar</tspan></text>
+<text x="1288" y="550" font-size="10" fill="#333">customer_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="568" font-size="10" fill="#333">product_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="586" font-size="10" fill="#333">qty_required <tspan fill="#777">: decimal</tspan></text>
+<text x="1288" y="604" font-size="10" fill="#333">qty_delivered <tspan fill="#777">: decimal</tspan></text>
+<text x="1288" y="622" font-size="10" fill="#333">state <tspan fill="#777">: varchar</tspan></text>
+<rect x="40" y="700" width="260" height="178" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="40" y="700" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="170" y="717" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">sales_invoices</text>
+<text x="48" y="734" font-size="10" fill="#333">invoice_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="752" font-size="10" fill="#333">doc_no UK <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="770" font-size="10" fill="#333">session_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="788" font-size="10" fill="#333">customer_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="806" font-size="10" fill="#333">total <tspan fill="#777">: decimal</tspan></text>
+<text x="48" y="824" font-size="10" fill="#333">payment_state <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="842" font-size="10" fill="#333">fiscal_state <tspan fill="#777">: varchar</tspan></text>
+<text x="48" y="860" font-size="10" fill="#333">request_ulid <tspan fill="#777">: varchar</tspan></text>
+<rect x="350" y="700" width="260" height="142" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="350" y="700" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="480" y="717" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">sales_invoice_lines</text>
+<text x="358" y="734" font-size="10" fill="#333">line_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="752" font-size="10" fill="#333">invoice_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="770" font-size="10" fill="#333">product_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="358" y="788" font-size="10" fill="#333">qty <tspan fill="#777">: decimal</tspan></text>
+<text x="358" y="806" font-size="10" fill="#333">unit_price <tspan fill="#777">: decimal</tspan></text>
+<text x="358" y="824" font-size="10" fill="#333">posted_snapshot <tspan fill="#777">: json</tspan></text>
+<rect x="660" y="700" width="260" height="142" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="660" y="700" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="790" y="717" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">cash_sessions</text>
+<text x="668" y="734" font-size="10" fill="#333">session_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="752" font-size="10" fill="#333">branch_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="770" font-size="10" fill="#333">user_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="668" y="788" font-size="10" fill="#333">opening_cash <tspan fill="#777">: decimal</tspan></text>
+<text x="668" y="806" font-size="10" fill="#333">closing_cash <tspan fill="#777">: decimal</tspan></text>
+<text x="668" y="824" font-size="10" fill="#333">state <tspan fill="#777">: varchar</tspan></text>
+<rect x="970" y="700" width="260" height="124" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="970" y="700" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="1100" y="717" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">payments</text>
+<text x="978" y="734" font-size="10" fill="#333">payment_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="978" y="752" font-size="10" fill="#333">invoice_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="978" y="770" font-size="10" fill="#333">method <tspan fill="#777">: varchar</tspan></text>
+<text x="978" y="788" font-size="10" fill="#333">amount <tspan fill="#777">: decimal</tspan></text>
+<text x="978" y="806" font-size="10" fill="#333">reference <tspan fill="#777">: varchar</tspan></text>
+<rect x="1280" y="700" width="260" height="142" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="1280" y="700" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="1410" y="717" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">journals</text>
+<text x="1288" y="734" font-size="10" fill="#333">journal_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="752" font-size="10" fill="#333">je_no UK <tspan fill="#777">: varchar</tspan></text>
+<text x="1288" y="770" font-size="10" fill="#333">source_type <tspan fill="#777">: varchar</tspan></text>
+<text x="1288" y="788" font-size="10" fill="#333">source_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="1288" y="806" font-size="10" fill="#333">balanced <tspan fill="#777">: boolean</tspan></text>
+<text x="1288" y="824" font-size="10" fill="#333">posted <tspan fill="#777">: boolean</tspan></text>
+<rect x="40" y="920" width="260" height="124" rx="4" fill="#FFE6CC" stroke="#D79B00"/>
+<rect x="40" y="920" width="260" height="26" rx="4" fill="#D79B00" opacity="0.25"/>
+<text x="170" y="937" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">journal_lines</text>
+<text x="48" y="954" font-size="10" fill="#333">line_id PK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="972" font-size="10" fill="#333">journal_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="990" font-size="10" fill="#333">account_id FK <tspan fill="#777">: bigint</tspan></text>
+<text x="48" y="1008" font-size="10" fill="#333">debit <tspan fill="#777">: decimal</tspan></text>
+<text x="48" y="1026" font-size="10" fill="#333">credit <tspan fill="#777">: decimal</tspan></text>
+</svg>

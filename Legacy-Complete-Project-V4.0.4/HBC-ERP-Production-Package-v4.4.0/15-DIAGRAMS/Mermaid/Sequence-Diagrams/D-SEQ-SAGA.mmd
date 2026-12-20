@@ -1,0 +1,21 @@
+%% Saga Compensation - GRN Success, Inventory Failure
+%% Source document: /02-PRODUCT/Master-PRD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SEQ-SAGA.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+sequenceDiagram
+    autonumber
+    participant Purchasing
+    participant API
+    participant Saga
+    participant Inventory
+    participant OpsDash
+    Purchasing->>API: Stage 7: post GRN (same transaction: GRN row + saga step row)
+    API->>Saga: Step A marked done step B queued
+    Saga->>Inventory: Apply inventory update (event bus consumer)
+    Inventory-->>Saga: 500 service error after retries
+    Saga->>Saga: State compensating run compensating action
+    Saga->>Purchasing: GRN reverted to PENDING_SYNC - held, never posted
+    Saga->>Inventory: Retry under SELECT ... FOR UPDATE row lock
+    Inventory->>Saga: Step B done
+    Saga->>Purchasing: Replay stage 7 posting (idempotent)
+    Saga->>OpsDash: Saga completed full ULID trace visible

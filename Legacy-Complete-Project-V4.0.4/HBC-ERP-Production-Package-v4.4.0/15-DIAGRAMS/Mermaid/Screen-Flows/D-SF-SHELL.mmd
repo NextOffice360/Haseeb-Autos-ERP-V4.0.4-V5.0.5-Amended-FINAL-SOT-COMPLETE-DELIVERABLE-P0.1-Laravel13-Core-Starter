@@ -1,0 +1,24 @@
+%% Screen Flow - Shell + Navigation
+%% Source document: /03-UX/Navigation-Architecture.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SF-SHELL.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    login(SCR-LOGIN)
+    shell(SCR-SHELL app shell)
+    search(SCR-SEARCH)
+    cmd(SCR-CMD palette)
+    notif(SCR-NOTIF)
+    sync(SCR-SYNC centre)
+    conf(SCR-CONFLICT resolution)
+    scan(SCR-SCAN universal scanner)
+    myw(SCR-MYWORK queue)
+    dash(SCR-DASH owner dashboard)
+    login --> shell
+    shell -- "global" --> search
+    shell --> cmd
+    shell --> notif
+    shell --> sync
+    sync -- "MG + OW only" --> conf
+    shell --> scan
+    shell --> myw
+    shell --> dash

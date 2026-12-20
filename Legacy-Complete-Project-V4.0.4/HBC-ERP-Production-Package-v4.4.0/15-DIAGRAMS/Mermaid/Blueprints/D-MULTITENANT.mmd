@@ -1,0 +1,20 @@
+%% Multi-Tenant Isolation View
+%% Source document: /04-ARCHITECTURE/Master-SAD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-MULTITENANT.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    req(Request)
+    res[Tenant resolver - domain / header]
+    ctx[Tenant context - business + branch + warehouse]
+    scope[Row scope - business_id on every business table]
+    quota[Entitlement + quota check]
+    pack(Pack + theme activation per tenant)
+    own[3-way inventory ownership - holder / financial / fulfilment]
+    db[(Shared schema - scoped queries only)]
+    req --> res
+    res --> ctx
+    ctx --> scope
+    scope --> db
+    ctx --> quota
+    ctx --> pack
+    scope --> own

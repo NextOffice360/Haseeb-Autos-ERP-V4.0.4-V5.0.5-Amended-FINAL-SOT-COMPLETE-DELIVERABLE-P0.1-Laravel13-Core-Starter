@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 294" font-family="DejaVu Sans, sans-serif">
+<title>Cashier Day Journey</title>
+<desc>Source: /02-PRODUCT/User-Journeys.md</desc>
+<rect width="880" height="294" fill="#ffffff"/>
+<rect x="40" y="30" width="250" height="132" rx="8" fill="#FFF2CC" stroke="#D6B656"/>
+<text x="165" y="52" text-anchor="middle" font-size="13" font-weight="bold">Opening</text>
+<rect x="54" y="78" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="165" y="93" text-anchor="middle" font-size="10">Open shift session (SCR-CASH)</text>
+<text x="165" y="106" text-anchor="middle" font-size="9" fill="#555">score 5 - Cashier</text>
+<rect x="54" y="124" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="165" y="139" text-anchor="middle" font-size="10">Count opening float + verify</text>
+<text x="165" y="152" text-anchor="middle" font-size="9" fill="#555">score 4 - Cashier</text>
+<rect x="320" y="30" width="250" height="224" rx="8" fill="#FFF2CC" stroke="#D6B656"/>
+<text x="445" y="52" text-anchor="middle" font-size="13" font-weight="bold">Selling</text>
+<rect x="334" y="78" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="445" y="93" text-anchor="middle" font-size="10">Scan-driven sale (SCR-POS)</text>
+<text x="445" y="106" text-anchor="middle" font-size="9" fill="#555">score 5 - Cashier</text>
+<rect x="334" y="124" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="445" y="139" text-anchor="middle" font-size="10">Resolve ambiguous barcode in chooser</text>
+<text x="445" y="152" text-anchor="middle" font-size="9" fill="#555">score 3 - Cashier</text>
+<rect x="334" y="170" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="445" y="185" text-anchor="middle" font-size="10">Pick customer + check credit</text>
+<text x="445" y="198" text-anchor="middle" font-size="9" fill="#555">score 4 - Cashier</text>
+<rect x="334" y="216" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="445" y="231" text-anchor="middle" font-size="10">Hold bill for waiting customer</text>
+<text x="445" y="244" text-anchor="middle" font-size="9" fill="#555">score 4 - Cashier</text>
+<rect x="600" y="30" width="250" height="178" rx="8" fill="#FFF2CC" stroke="#D6B656"/>
+<text x="725" y="52" text-anchor="middle" font-size="13" font-weight="bold">Closing</text>
+<rect x="614" y="78" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="725" y="93" text-anchor="middle" font-size="10">Split payment + receipt</text>
+<text x="725" y="106" text-anchor="middle" font-size="9" fill="#555">score 5 - Cashier</text>
+<rect x="614" y="124" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="725" y="139" text-anchor="middle" font-size="10">Offline sale mode during outage</text>
+<text x="725" y="152" text-anchor="middle" font-size="9" fill="#555">score 3 - Cashier</text>
+<rect x="614" y="170" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="725" y="185" text-anchor="middle" font-size="10">EOD Z-report + cash declare</text>
+<text x="725" y="198" text-anchor="middle" font-size="9" fill="#555">score 4 - Cashier</text>
+</svg>

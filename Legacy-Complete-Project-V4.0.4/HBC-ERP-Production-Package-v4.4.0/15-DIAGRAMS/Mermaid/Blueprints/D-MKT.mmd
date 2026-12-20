@@ -1,0 +1,23 @@
+%% Marketplace Governance View
+%% Source document: /07-PLUGINS/Marketplace-Specification.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-MKT.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph LR;
+    dev(Developer)
+    sub(Submit plugin + manifest)
+    scan[Static scan + sandboxed test run]
+    rev{Approved}
+    pub(Marketplace listing)
+    fb(Feedback + resubmit)
+    inst(Tenant install - R/W/X prompt)
+    slot(UI slot injection only)
+    up(Update + version history)
+    dev --> sub
+    sub --> scan
+    scan --> rev
+    rev -- "yes" --> pub
+    rev -- "no" --> fb
+    fb --> sub
+    pub --> inst
+    inst --> slot
+    pub --> up

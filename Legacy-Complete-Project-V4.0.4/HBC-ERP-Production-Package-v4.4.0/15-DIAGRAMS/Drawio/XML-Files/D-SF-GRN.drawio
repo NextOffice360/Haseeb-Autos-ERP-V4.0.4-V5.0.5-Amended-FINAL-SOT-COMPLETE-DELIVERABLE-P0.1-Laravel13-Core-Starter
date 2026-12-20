@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net" version="24.7.5">
+  <diagram id="D-SF-GRN" name="Screen Flow - Receiving Family">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n_polist" value="SCR-PO-LIST" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="320" y="40" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_podet" value="SCR-PO-DETAIL" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="30" y="190" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_grn" value="SCR-GRN receiving" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="320" y="340" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_match" value="SCR-PO-MATCH invoice matching" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="490" width="230" height="78" as="geometry" /></mxCell>
+        <mxCell id="n_appr" value="SCR-APPROVALS queue" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="465" y="490" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_pret" value="SCR-PUR-RETURN" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="320" y="190" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_cmp" value="SCR-SUP-COMPARE" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="610" y="190" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_polist" target="n_podet"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1" value="release to receiving" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_podet" target="n_grn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="supervisor approval" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_grn" target="n_appr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="supplier invoice" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_grn" target="n_match"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_polist" target="n_pret"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_polist" target="n_cmp"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

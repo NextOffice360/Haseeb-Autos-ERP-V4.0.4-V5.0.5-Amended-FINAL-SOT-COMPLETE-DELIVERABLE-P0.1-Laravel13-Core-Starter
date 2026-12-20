@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4170 118" width="4170" height="118" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<title>Configuration Trace - 10-Scope Inheritance Resolution</title>
+<desc>Source: /04-ARCHITECTURE/Master-SAD.md</desc>
+<rect width="4170" height="118" fill="#ffffff"/>
+<line x1="250" y1="59" x2="320" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="550" y1="50" x2="620" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="850" y1="50" x2="920" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="1150" y1="50" x2="1220" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="1450" y1="50" x2="1520" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="1750" y1="50" x2="1820" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="2050" y1="50" x2="2120" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="2350" y1="50" x2="2420" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="2650" y1="50" x2="2720" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="2950" y1="50" x2="3020" y2="50" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="3250" y1="50" x2="3320" y2="59" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="3550" y1="59" x2="3620" y2="59" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="3850" y1="59" x2="3920" y2="59" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="20" y="20.0" width="230" height="78" rx="2" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+<text x="135" y="51" font-size="11" fill="#1a1a1a" text-anchor="middle">Inspect any field / price</text>
+<text x="135" y="68" font-size="11" fill="#1a1a1a" text-anchor="middle">/ visibility value</text>
+<rect x="320" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="435" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">1 GLOBAL</text>
+<rect x="620" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="735" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">2 BUSINESS</text>
+<rect x="920" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="1035" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">3 BRANCH</text>
+<rect x="1220" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="1335" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">4 MODULE</text>
+<rect x="1520" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="1635" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">5 PAGE_COMPONENT</text>
+<rect x="1820" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="1935" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">6 ROLE</text>
+<rect x="2120" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="2235" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">7 USER</text>
+<rect x="2420" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="2535" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">8 DEVICE</text>
+<rect x="2720" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="2835" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">9 WORKFLOW</text>
+<rect x="3020" y="20.0" width="230" height="61" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.4"/>
+<text x="3135" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">10 RECORD</text>
+<polygon points="3435.0,20.0 3550,59.0 3435.0,98.0 3320,59.0" fill="#FFFFFF" stroke="#333333"/>
+<text x="3435" y="51" font-size="11" fill="#1a1a1a" text-anchor="middle">Effective value + winning</text>
+<text x="3435" y="68" font-size="11" fill="#1a1a1a" text-anchor="middle">layer</text>
+<rect x="3620" y="20.0" width="230" height="78" rx="2" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.4"/>
+<text x="3735" y="51" font-size="11" fill="#1a1a1a" text-anchor="middle">Reason text, set-by,</text>
+<text x="3735" y="68" font-size="11" fill="#1a1a1a" text-anchor="middle">set-at, version</text>
+<rect x="3920" y="20.0" width="230" height="78" rx="2" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+<text x="4035" y="51" font-size="11" fill="#1a1a1a" text-anchor="middle">Trace panel in Owner Power</text>
+<text x="4035" y="68" font-size="11" fill="#1a1a1a" text-anchor="middle">Panel (read-only)</text>
+</svg>

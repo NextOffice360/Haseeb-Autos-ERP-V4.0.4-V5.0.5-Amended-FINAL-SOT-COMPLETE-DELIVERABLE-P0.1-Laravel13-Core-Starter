@@ -1,0 +1,25 @@
+%% Saga Orchestration - Compensating Transactions
+%% Source document: /04-ARCHITECTURE/Master-SAD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SAGA.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    start[Saga started - cross-module workflow (9-step demand chain)]
+    s1(Step A - GRN created (Purchasing))
+    s2(Step B - Inventory update via event bus)
+    ok{Success}
+    c1(Compensate - GRN auto-reverts to PENDING_SYNC (held, not posted))
+    lock[Retry under MariaDB row lock - SELECT ... FOR UPDATE]
+    done(Saga completed - GRN posted + inventory consistent)
+    hold(Max attempts reached - saga HELD + ops alert + no partial state)
+    row[(Saga instance + step rows track every state change)]
+    start --> s1
+    s1 --> s2
+    s2 --> ok
+    ok -- "yes" --> done
+    ok -- "no - step B failed" --> c1
+    c1 --> lock
+    lock -- "re-execute step B" --> s2
+    lock -- "attempts exhausted" --> hold
+    done -- "audit" --> row
+    c1 --> row
+    hold --> row

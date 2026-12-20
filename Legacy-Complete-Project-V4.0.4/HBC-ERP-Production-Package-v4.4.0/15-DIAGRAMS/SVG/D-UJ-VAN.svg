@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 248" font-family="DejaVu Sans, sans-serif">
+<title>Van Salesman Journey</title>
+<desc>Source: /02-PRODUCT/User-Journeys.md</desc>
+<rect width="880" height="248" fill="#ffffff"/>
+<rect x="40" y="30" width="250" height="132" rx="8" fill="#FFF2CC" stroke="#D6B656"/>
+<text x="165" y="52" text-anchor="middle" font-size="13" font-weight="bold">Morning</text>
+<rect x="54" y="78" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="165" y="93" text-anchor="middle" font-size="10">Sign custody handover (#SIV + #GP)</text>
+<text x="165" y="106" text-anchor="middle" font-size="9" fill="#555">score 4 - Van Salesman</text>
+<rect x="54" y="124" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="165" y="139" text-anchor="middle" font-size="10">Load verify by bin</text>
+<text x="165" y="152" text-anchor="middle" font-size="9" fill="#555">score 4 - Van Salesman</text>
+<rect x="320" y="30" width="250" height="178" rx="8" fill="#FFF2CC" stroke="#D6B656"/>
+<text x="445" y="52" text-anchor="middle" font-size="13" font-weight="bold">Route</text>
+<rect x="334" y="78" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="445" y="93" text-anchor="middle" font-size="10">Sell offline at shop stops</text>
+<text x="445" y="106" text-anchor="middle" font-size="9" fill="#555">score 5 - Van Salesman</text>
+<rect x="334" y="124" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="445" y="139" text-anchor="middle" font-size="10">Collect payments offline</text>
+<text x="445" y="152" text-anchor="middle" font-size="9" fill="#555">score 4 - Van Salesman</text>
+<rect x="334" y="170" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="445" y="185" text-anchor="middle" font-size="10">Capture customer returns</text>
+<text x="445" y="198" text-anchor="middle" font-size="9" fill="#555">score 4 - Van Salesman</text>
+<rect x="600" y="30" width="250" height="178" rx="8" fill="#FFF2CC" stroke="#D6B656"/>
+<text x="725" y="52" text-anchor="middle" font-size="13" font-weight="bold">Evening</text>
+<rect x="614" y="78" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="725" y="93" text-anchor="middle" font-size="10">Return unsold stock intake</text>
+<text x="725" y="106" text-anchor="middle" font-size="9" fill="#555">score 3 - Van Salesman</text>
+<rect x="614" y="124" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="725" y="139" text-anchor="middle" font-size="10">EOD reconciliation vs formula</text>
+<text x="725" y="152" text-anchor="middle" font-size="9" fill="#555">score 3 - Van Salesman</text>
+<rect x="614" y="170" width="222" height="36" rx="5" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text x="725" y="185" text-anchor="middle" font-size="10">Sign variance report</text>
+<text x="725" y="198" text-anchor="middle" font-size="9" fill="#555">score 3 - Van Salesman</text>
+</svg>

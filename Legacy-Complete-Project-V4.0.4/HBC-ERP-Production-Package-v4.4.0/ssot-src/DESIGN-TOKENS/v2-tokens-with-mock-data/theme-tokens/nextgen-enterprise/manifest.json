@@ -1,0 +1,18 @@
+{
+  "id": "nextgen-enterprise",
+  "name": "NextGen Enterprise",
+  "status": "OPTIONAL_AVAILABLE",
+  "isDefault": false,
+  "version": "5.0.0",
+  "paradigm": "Full 54-Screen Relationship-Driven Enterprise SaaS Workspace",
+  "description": "Enterprise-grade modern SaaS experience preserving 100% of all 54 ERP screens across 8 pillars, with repaired sub-routes, live upstream/downstream flow companions, real snapshot relationship graphs, Guided vs. Expert workflows, and responsive desktop + mobile parity.",
+  "principles": [
+    "Full 54-Screen ERP Coverage across all 8 Pillars & Business Apps",
+    "Live Upstream -> Current -> Downstream Flow Companion on every screen",
+    "Real Snapshot-Backed Relationship Inspector & 6-Lifecycle Business Flow Map",
+    "Beginner-Friendly Guided Mode with 3-step operational walkthroughs & compact Expert Mode",
+    "Clean 2-Tier SaaS Operations Shell with Split View, Tab Lifecycle, RTL Urdu & Skins"
+  ],
+  "defaultEntryRoute": "/app/dashboard",
+  "recommendedSkinId": "hbc-atlas"
+}

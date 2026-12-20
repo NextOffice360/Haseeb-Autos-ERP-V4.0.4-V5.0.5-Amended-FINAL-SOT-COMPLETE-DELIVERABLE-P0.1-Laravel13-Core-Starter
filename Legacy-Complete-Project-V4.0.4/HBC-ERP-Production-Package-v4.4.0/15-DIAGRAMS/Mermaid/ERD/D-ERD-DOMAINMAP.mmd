@@ -1,0 +1,41 @@
+%% 24-Domain Ownership Map (179 tables)
+%% Source document: /05-DATABASE/Master-DDD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-ERD-DOMAINMAP.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph LR;
+    dm0(Tenancy and identity)
+    dm1(Catalogue and pricing)
+    dm2(Customers and suppliers)
+    dm3(Inventory and warehouse)
+    dm4(Purchasing)
+    dm5(Sales, returns and orders)
+    dm6(Payments, cash and finance)
+    dm7(Documents, messaging, support)
+    dm8(CRM, tasks and growth)
+    dm9(Reporting, data and operations)
+    dm10(Point of sale hardware)
+    dm11(Themes)
+    dm12(Channels, integrations and AI)
+    dm13(Sync and continuity)
+    dm14(Domain & tenant routing)
+    dm15(SLA)
+    dm16(Workflow engine)
+    dm17(Vendor Commerce Ecosystem)
+    dm18(FX)
+    dm19(White label)
+    dm20(Browser extension)
+    dm21(PWA ecosystem)
+    dm22(Abandoned cart)
+    dm23(Returns RMA)
+    dm0 -- "brand / category FKs" --> dm1
+    dm1 -- "price resolution" --> dm2
+    dm2 -- "cart pricing" --> dm5
+    dm4 -- "GRN posts movements" --> dm3
+    dm5 -- "sales post movements" --> dm3
+    dm5 -- "credit exposure" --> dm6
+    dm6 -- "messaging consent" --> dm7
+    dm5 -- "payment events" --> dm7
+    dm12 -- "channel orders in" --> dm5
+    dm16 -- "workflow instances" --> dm5
+    dm11 -- "AI reorder suggestions" --> dm3
+    dm13 -- "change feed mirrors" --> dm3

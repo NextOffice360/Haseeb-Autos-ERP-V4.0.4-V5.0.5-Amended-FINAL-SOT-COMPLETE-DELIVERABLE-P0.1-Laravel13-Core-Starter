@@ -1,0 +1,32 @@
+%% Configuration Trace - 10-Scope Inheritance Resolution
+%% Source document: /04-ARCHITECTURE/Master-SAD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-CFGTRACE.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph LR;
+    q[Inspect any field / price / visibility value]
+    l1(1 GLOBAL)
+    l2(2 BUSINESS)
+    l3(3 BRANCH)
+    l4(4 MODULE)
+    l5(5 PAGE_COMPONENT)
+    l6(6 ROLE)
+    l7(7 USER)
+    l8(8 DEVICE)
+    l9(9 WORKFLOW)
+    l10(10 RECORD)
+    res{Effective value + winning layer}
+    why[Reason text, set-by, set-at, version]
+    ui[Trace panel in Owner Power Panel (read-only)]
+    q --> l1
+    l1 --> l2
+    l2 --> l3
+    l3 --> l4
+    l4 --> l5
+    l5 --> l6
+    l6 --> l7
+    l7 --> l8
+    l8 --> l9
+    l9 --> l10
+    l10 --> res
+    res --> why
+    why --> ui

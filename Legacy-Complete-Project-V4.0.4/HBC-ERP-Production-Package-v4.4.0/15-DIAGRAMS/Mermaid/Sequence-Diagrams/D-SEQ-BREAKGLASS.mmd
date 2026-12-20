@@ -1,0 +1,20 @@
+%% Break-Glass Override with Immutable Owner Alert
+%% Source document: /13-SECURITY/Security-Architecture.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SEQ-BREAKGLASS.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+sequenceDiagram
+    autonumber
+    participant Cashier
+    participant System
+    participant Manager
+    participant OwnerDash
+    participant Audit
+    Cashier->>System: Attempt: view margin to negotiate VIP discount
+    System-->>Cashier: 403 field_denied - break-glass offered (declared trigger)
+    Cashier->>Manager: Escalation ping - VIP waiting 30 min
+    Manager->>System: Step-up auth: PIN + biometric, reason recorded
+    System->>Manager: Temporary scope: margin view, 15 min, single customer
+    System->>Cashier: Margin visible - discount negotiated
+    System->>OwnerDash: Immutable red-flag alert: who / when / why / what
+    System->>Audit: Append-only break-glass row + banner
+    OwnerDash-->>Audit: Post-incident review

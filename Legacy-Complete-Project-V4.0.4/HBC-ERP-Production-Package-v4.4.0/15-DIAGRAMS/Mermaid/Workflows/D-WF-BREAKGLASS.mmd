@@ -1,0 +1,23 @@
+%% Break-Glass Emergency Override
+%% Source document: /13-SECURITY/Security-Architecture.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-WF-BREAKGLASS.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    block(Operation blocked by policy - margin hidden / GRN steps pending)
+    cond{Break-glass condition met}
+    trig(Trigger register - VIP waiting 30 min, authority outage, physical emergency)
+    step[Step-up auth - manager PIN + biometric]
+    scope[Temporary elevated scope - e.g. margin view 15 min / skip GRN 3-6]
+    act[Operation executes - business continues]
+    alert[Immutable owner alert - who / when / why / what bypassed]
+    audit[Red-flag audit entry + dashboard banner]
+    rev(Post-incident review window)
+    block --> cond
+    cond -- "check register" --> trig
+    cond -- "no - stays blocked" --> block
+    trig -- "declared trigger" --> step
+    step --> scope
+    scope --> act
+    act -- "same second, non-dismissable" --> alert
+    alert --> audit
+    audit --> rev

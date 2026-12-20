@@ -1,0 +1,23 @@
+%% Offline Sale -> Sync -> Quarantine Resolution
+%% Source document: /08-MOBILE/Offline-Sync.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SEQ-SALE-SYNC.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+sequenceDiagram
+    autonumber
+    participant POS
+    participant DeviceDB
+    participant API
+    participant Quarantine
+    participant Manager
+    participant Ledger
+    POS->>DeviceDB: Write sale locally - source of record
+    DeviceDB-->>POS: Provisional receipt printed
+    DeviceDB->>API: POST batch (local-sales first, Idempotency-Key)
+    API->>API: Validate + classify entity classes
+    API->>Ledger: Post clean lines (change feed + outbox)
+    API-->>DeviceDB: 423 Locked - stock qty conflict on SKU-1024
+    API->>Quarantine: Park dispute: node A field claim vs node B counter claim
+    Quarantine->>Manager: Dispute dashboard alert
+    Manager->>Quarantine: Decide: honour counter sale + back-order field line
+    Quarantine->>API: Resolution applied + audit row
+    API-->>DeviceDB: Change feed delta - device converges

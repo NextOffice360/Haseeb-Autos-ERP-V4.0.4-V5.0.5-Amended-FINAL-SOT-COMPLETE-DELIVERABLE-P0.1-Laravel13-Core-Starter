@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1001" width="1140" height="1001" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<title>C4 Components - Level 3 (inside the API)</title>
+<desc>Source: /04-ARCHITECTURE/Component-Architecture.md</desc>
+<rect width="1140" height="1001" fill="#ffffff"/>
+<line x1="570" y1="231" x2="570" y2="320" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="455" y1="359" x2="280" y2="470" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="455" y1="359" x2="570" y2="470" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="685" y1="359" x2="745" y2="509" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="455" y1="500" x2="425" y2="620" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="425" y1="698" x2="455" y2="809" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="455" y1="809" x2="570" y2="920" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="471" y="856" width="83" height="14" fill="#ffffff" opacity="0.85"/>
+<text x="512" y="866" font-size="10" fill="#444" text-anchor="middle">escalation path</text>
+<line x1="745" y1="509" x2="715" y2="620" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="715" y1="81" x2="570" y2="320" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="599" y="192" width="87" height="14" fill="#ffffff" opacity="0.85"/>
+<text x="642" y="202" font-size="10" fill="#444" text-anchor="middle">declared scopes</text>
+<line x1="890" y1="50" x2="685" y2="200" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="702" y="116" width="172" height="14" fill="#ffffff" opacity="0.85"/>
+<text x="788" y="128" font-size="10" fill="#444" text-anchor="middle">mints + propagates X-Request-Id</text>
+<rect x="455" y="170" width="230" height="61" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="570" y="200" font-size="11" fill="#1a1a1a" text-anchor="middle">Tenant context resolver</text>
+<rect x="455" y="320" width="230" height="78" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="570" y="351" font-size="11" fill="#1a1a1a" text-anchor="middle">Policy + field-level</text>
+<text x="570" y="368" font-size="11" fill="#1a1a1a" text-anchor="middle">permission engine</text>
+<rect x="165" y="470" width="230" height="61" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="280" y="500" font-size="11" fill="#1a1a1a" text-anchor="middle">Pricing resolution service</text>
+<rect x="20" y="20" width="230" height="61" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="135" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">Tax resolution service</text>
+<rect x="455" y="470" width="230" height="61" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="570" y="500" font-size="11" fill="#1a1a1a" text-anchor="middle">Stock posting service</text>
+<rect x="745" y="470" width="230" height="78" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="860" y="501" font-size="11" fill="#1a1a1a" text-anchor="middle">Journal poster - balanced</text>
+<text x="860" y="518" font-size="11" fill="#1a1a1a" text-anchor="middle">only</text>
+<rect x="310" y="620" width="230" height="78" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="425" y="651" font-size="11" fill="#1a1a1a" text-anchor="middle">Sync ingest + conflict</text>
+<text x="425" y="668" font-size="11" fill="#1a1a1a" text-anchor="middle">classifier</text>
+<rect x="455" y="770" width="230" height="78" rx="2" fill="#F8CECC" stroke="#B85450" stroke-width="1.4"/>
+<text x="570" y="801" font-size="11" fill="#1a1a1a" text-anchor="middle">Quarantine manager - 423</text>
+<text x="570" y="818" font-size="11" fill="#1a1a1a" text-anchor="middle">disputes</text>
+<rect x="455" y="920" width="230" height="61" rx="2" fill="#F8CECC" stroke="#B85450" stroke-width="1.4"/>
+<text x="570" y="950" font-size="11" fill="#1a1a1a" text-anchor="middle">Break-glass governor</text>
+<rect x="600" y="620" width="230" height="61" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="715" y="650" font-size="11" fill="#1a1a1a" text-anchor="middle">Audit recorder</text>
+<rect x="310" y="20" width="230" height="61" rx="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.4"/>
+<text x="425" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">Notification dispatcher</text>
+<rect x="600" y="20" width="230" height="61" rx="2" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.4"/>
+<text x="715" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">Plugin host</text>
+<rect x="890" y="20" width="230" height="61" rx="2" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.4"/>
+<text x="1005" y="50" font-size="11" fill="#1a1a1a" text-anchor="middle">ULID trace middleware</text>
+</svg>

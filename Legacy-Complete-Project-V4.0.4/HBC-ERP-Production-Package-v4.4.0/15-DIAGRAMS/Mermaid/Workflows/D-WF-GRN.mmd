@@ -1,0 +1,26 @@
+%% 8-Stage Physical Receiving + GRN
+%% Source document: /02-PRODUCT/Master-PRD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-WF-GRN.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+graph TD;
+    po(PO #PO-* released for receipt)
+    s1(1 Gate entry #GE-* - gate staff + vendor papers)
+    s2(2 Receiving bay - physical staging)
+    s3(3 PO matching - lines vs ordered)
+    s4(4 Physical counting - units scanned)
+    s5(5 Discrepancy recording - damaged to QUARANTINE_DAMAGED)
+    s6(6 GRN draft #GRN-* - receiving officer)
+    s7(7 Supervisor approval + posting - inventory credited)
+    s8(8 Bin putaway - location assigned)
+    part(PARTIAL_GRN - PO stays open for shortfall)
+    qr(Quick receive - one click)
+    po --> s1
+    s1 --> s2
+    s2 --> s3
+    s3 --> s4
+    s4 --> s5
+    s5 --> s6
+    s6 --> s7
+    s7 --> s8
+    s7 -- "short received" --> part
+    qr -- "server silently replays stages 1-6" --> s7

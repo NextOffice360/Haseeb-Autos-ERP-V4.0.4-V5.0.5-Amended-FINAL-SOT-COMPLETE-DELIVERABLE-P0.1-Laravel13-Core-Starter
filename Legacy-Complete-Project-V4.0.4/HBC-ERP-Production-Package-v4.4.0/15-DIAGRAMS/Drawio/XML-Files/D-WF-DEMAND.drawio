@@ -1,0 +1,30 @@
+<mxfile host="app.diagrams.net" version="24.7.5">
+  <diagram id="D-WF-DEMAND" name="Customer Demand to Fulfilment - 9 Steps">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n_cd" value="1 Customer demand #CD-* - POS / field / portal" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="30" y="40" width="230" height="78" as="geometry" /></mxCell>
+        <mxCell id="n_ver" value="2 Demand verification - Available / Partial / Not Available" style="rounded=0;fillColor=#D5E8D4;strokeColor=#82B366;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="190" width="230" height="95" as="geometry" /></mxCell>
+        <mxCell id="n_pr" value="3 Purchase requisition #PR-*" style="rounded=1;arcSize=18;fillColor=#FFF2CC;strokeColor=#D6B656;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="340" width="230" height="78" as="geometry" /></mxCell>
+        <mxCell id="n_po" value="4 Purchase order #PO-*" style="rounded=1;arcSize=18;fillColor=#FFF2CC;strokeColor=#D6B656;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="490" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_sup" value="5 Vendor supplies goods" style="rounded=1;arcSize=18;fillColor=#F5F5F5;strokeColor=#666666;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="640" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_grn" value="6 Goods receiving + GRN #GRN-*" style="rounded=1;arcSize=18;fillColor=#D5E8D4;strokeColor=#82B366;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="790" width="230" height="78" as="geometry" /></mxCell>
+        <mxCell id="n_inv" value="7 Inventory updated" style="rounded=1;arcSize=18;fillColor=#D5E8D4;strokeColor=#82B366;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="940" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_sa" value="8 Stock allocation #SA-*" style="rounded=1;arcSize=18;fillColor=#D5E8D4;strokeColor=#82B366;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="1090" width="230" height="61" as="geometry" /></mxCell>
+        <mxCell id="n_del" value="9 Delivery method - counter collection / home delivery" style="rounded=1;arcSize=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="175" y="1240" width="230" height="95" as="geometry" /></mxCell>
+        <mxCell id="n_mp" value="Marketplace order #MP-* - isolated fulfilment" style="rounded=1;arcSize=18;fillColor=#FFF2CC;strokeColor=#D6B656;whiteSpace=wrap;html=1;fontSize=11" vertex="1" parent="1"><mxGeometry x="320" y="40" width="230" height="78" as="geometry" /></mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_cd" target="n_ver"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1" value="not available" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_ver" target="n_pr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_pr" target="n_po"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_po" target="n_sup"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_sup" target="n_grn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_grn" target="n_inv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_inv" target="n_sa"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_sa" target="n_del"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="available now" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10" edge="1" parent="1" source="n_ver" target="n_del"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="fulfils from stock only - never auto-PO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;dashed=1" edge="1" parent="1" source="n_mp" target="n_inv"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

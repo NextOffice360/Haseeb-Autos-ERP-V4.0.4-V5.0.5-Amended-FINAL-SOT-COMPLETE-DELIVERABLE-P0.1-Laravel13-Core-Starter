@@ -1,0 +1,24 @@
+%% GRN 8-Stage Posting with ULID Trace
+%% Source document: /02-PRODUCT/Master-PRD.md
+%% Draw.io twin: /15-DIAGRAMS/Drawio/XML-Files/D-SEQ-GRN.drawio
+%% Renditions: SVG + PNG in /15-DIAGRAMS (same model, guaranteed 1:1)
+sequenceDiagram
+    autonumber
+    participant Vendor
+    participant Gate
+    participant Receiver
+    participant QC
+    participant API
+    participant Stock
+    participant Supervisor
+    Vendor->>Gate: Arrives with PO papers - gate entry #GE-1001
+    Gate->>API: GE created (ULID minted at gateway)
+    Gate->>Receiver: Bay staging
+    Receiver->>API: PO match check
+    Receiver->>QC: Physical count + discrepancy record
+    QC->>API: GRN draft #GRN-1001 (accepted 96, damaged 4)
+    API->>Supervisor: Approval request
+    Supervisor->>API: Approve + post
+    API->>Stock: Accepted to available damaged to QUARANTINE_DAMAGED
+    API->>Stock: Bin putaway task
+    Stock-->>Supervisor: Trace: one ULID shows all 8 stages
